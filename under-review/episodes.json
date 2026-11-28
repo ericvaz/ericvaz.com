@@ -238,5 +238,29 @@
     "alt": "Holding a cup of cold coffee while his wife waves goodbye from the front door, he says: I told her she is closer to Nirvana than I am to finding it. She didn't disagree."
    }
   ]
+ },
+ {
+  "n": 11,
+  "slug": "academic-romance",
+  "title": "Academic Romance",
+  "date": "February 2027",
+  "panels": [
+   {
+    "src": "/cartoons/img/ar-1-professions.webp",
+    "alt": "In his office, beside a single red rose in a glass jar on the desk, the professor says: Valentine's Day means different things in different professions."
+   },
+   {
+    "src": "/cartoons/img/ar-2-red-pen.webp",
+    "alt": "Holding a heart-shaped box of chocolates and a red pen, he says, pleased: Some people bring roses. Some bring chocolates. I brought a red pen."
+   },
+   {
+    "src": "/cartoons/img/ar-3-thesis.webp",
+    "alt": "Proudly holding a thick thesis tied with a red ribbon, he says: I told her I would read her thesis very carefully. She seemed politely grateful."
+   },
+   {
+    "src": "/cartoons/img/ar-4-intimate.webp",
+    "alt": "Seated at his desk with the thesis open at the bibliography and a red pen in hand, deadpan, he says: Then I offered to reformat every reference by hand. That, apparently, was too intimate."
+   }
+  ]
  }
 ]
