@@ -87,7 +87,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&family=Patrick+Hand&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
 <style>
@@ -407,6 +407,33 @@
   .btn-ghost:hover {
     border-color: var(--gold-deep, #8a6f1f);
     color: var(--gold-deep, #8a6f1f);
+  }
+  .btn-cartoon {
+    gap: 10px;
+    padding: 5px 18px 5px 5px;
+    font-family: 'Patrick Hand', 'Comic Sans MS', cursive;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    background: #fff;
+    color: var(--navy-deep);
+    border: 2px solid var(--navy-deep);
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 var(--navy-deep);
+    transform: rotate(-1.5deg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+  .btn-cartoon img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--navy-deep);
+    background: #fff;
+    flex-shrink: 0;
+  }
+  .btn-cartoon:hover {
+    transform: rotate(0deg) translate(-1px, -2px);
+    box-shadow: 5px 5px 0 var(--gold-deep, #8a6f1f);
   }
   /* Buttons on dark sections */
   .on-dark .btn-primary {
@@ -2373,7 +2400,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <a href="#engagement" class="btn btn-primary">Advisory &amp; Speaking</a>
           <a href="https://www.torontomu.ca/geography/people/faculty/vaz-eric/" target="_blank" rel="noopener" class="btn btn-ghost">Academic CV</a>
           <a href="#contact" class="btn btn-ghost">Contact</a>
-          <a href="/cartoons/" class="btn btn-ghost">Cartoon Corner</a>
+          <a href="/under-review/" class="btn btn-cartoon"><img src="/under-review/professor-icon.png" alt="" width="32" height="32" />Under Review</a>
         </div>
 
         <div class="hero-meta">
