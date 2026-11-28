@@ -131,6 +131,15 @@ details.transcript ol{margin:10px 0 0;padding-left:20px}
 .share a,.share button{all:unset;cursor:pointer;display:inline-grid;place-items:center;width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;background:var(--white);color:var(--ink);transition:transform .15s,box-shadow .15s,background .15s}
 .share a:hover,.share button:hover{transform:translate(-1px,-2px);box-shadow:3px 3px 0 var(--ink);background:var(--paper)}
 .share svg{width:16px;height:16px;fill:currentColor}
+.promo{margin:44px 0 8px;background:var(--white);border:2px solid var(--ink);border-radius:6px 9px 7px 8px/8px 6px 9px 7px;box-shadow:6px 6px 0 var(--navy);padding:26px 30px;display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center}
+.promo img{width:120px;height:120px;border-radius:50%;border:2px solid var(--ink)}
+.promo h3{font-family:var(--display);font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;color:var(--navy)}
+.promo p{margin:0 0 16px;font-size:16.5px;color:#444}
+.promo .btns{display:flex;flex-wrap:wrap;gap:12px}
+.promo .btns a{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:9px 18px;color:var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.promo .btns a:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.promo .btns a.primary{background:var(--navy);color:var(--paper)}
+.promo .btns a.bmc{background:#FFDD00}
 .between{text-align:center;padding:6px 0 0}
 .between .bubble{font-size:18px;transform:rotate(-1deg)}
 /* archive art + footer */
@@ -189,6 +198,9 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
  footer .wrap{grid-template-columns:1fr;gap:18px}footer img{width:190px}
  .top-btn{right:12px;bottom:12px;font-size:15px;padding:5px 12px}
  .single-nav{flex-direction:column}
+ .promo{grid-template-columns:1fr;gap:14px;padding:20px 18px;box-shadow:4px 4px 0 var(--navy)}
+ .promo img{width:84px;height:84px}
+ .promo .btns a{flex:1 1 100%;text-align:center}
  .lightbox{padding:10px}.lightbox img{max-height:80vh;border-width:2px;box-shadow:4px 4px 0 var(--ink)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -315,9 +327,19 @@ def build_index():
     welcome_img = ('<img src="/under-review/art/welcome.png" alt="The professor welcoming readers" />'
                    if ART['welcome'] else '<img src="/under-review/professor-icon.png" alt="" />')
     chips = ''.join(f'<li><a href="#{e["slug"]}"><b>{e["n"]:03d}</b>{esc(e["title"])}</a></li>' for e in reversed(EPS))
+    promo = ('<aside class="promo" aria-label="Invite Eric to speak">'
+             '<img src="/under-review/art/share-head.png" alt="" width="120" height="120" />'
+             '<div><h3>Enjoying Under Review?</h3>'
+             '<p>The professor in the strip is fictional, but the author gives real talks. I speak on academic life, '
+             'peer review, neurodivergence, hyperfocus, and the future of work, for universities, conferences, and organizations.</p>'
+             '<div class="btns"><a class="primary" href="https://calendly.com/eric-terrasignal/speaking-workshop-inquiry" target="_blank" rel="noopener">Invite Eric to speak</a>'
+             '<a href="/speaking/">Speaking topics</a>'
+             '<a class="bmc" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a></div></div></aside>')
     body = []
     for e in reversed(EPS):
         body.append(strip(e))
+        if e is EPS[-1]:
+            body.append(promo)
         if e['n'] in QUIPS:
             body.append(f'<div class="between"><span class="bubble">{esc(QUIPS[e["n"]])}</span></div>')
     archive = ('<div class="archive"><img src="/under-review/art/archive.png" alt="The professor peering over a tall pile of manuscripts" loading="lazy" />'
