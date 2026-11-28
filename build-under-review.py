@@ -75,6 +75,10 @@ a{color:var(--burgundy)}
 .topbar a.coffee{display:inline-flex;align-items:center;gap:7px;font-family:var(--hand);font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);background:#FFDD00;border:2px solid var(--ink);border-radius:999px;padding:3px 14px 2px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg);transition:transform .2s,box-shadow .2s}
 .topbar a.coffee:hover{background-size:0 0;transform:rotate(0) translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
 .topbar a.coffee .short{display:none}
+.topbar a.shop{display:inline-flex;align-items:center;gap:7px;font-family:var(--hand);font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--paper);background:var(--burgundy);border:2px solid var(--ink);border-radius:999px;padding:3px 14px 2px;box-shadow:3px 3px 0 var(--ink);transform:rotate(1.5deg);transition:transform .2s,box-shadow .2s;text-decoration:none}
+.topbar a.shop:hover{transform:rotate(0) translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.topbar a.shop .short{display:none}
+.promo .btns a.shop{background:var(--burgundy);color:var(--paper)}
 /* masthead */
 .mast{position:relative;padding:58px 0 40px;border-bottom:3px double var(--ink);overflow:hidden}
 .mast .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:end}
@@ -187,6 +191,8 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
  .topbar nav{gap:14px}
  .topbar a.coffee{font-size:15px;padding:2px 10px 1px}
  .topbar a.coffee .long{display:none}.topbar a.coffee .short{display:inline}
+ .topbar a.shop{font-size:15px;padding:2px 10px 1px}
+ .topbar a.shop .long{display:none}.topbar a.shop .short{display:inline}
  .mast{padding:30px 0 26px}
  .mast .wrap{grid-template-columns:1fr 34%;gap:8px;align-items:center}
  .mast h1{font-size:clamp(46px,15vw,72px)}
@@ -282,6 +288,7 @@ def strip(ep, heading='h3', link=True):
 </article>'''
 
 
+SHOP = 'https://eric-vaz-shop.fourthwall.com/'
 DISCLAIMER = ('Under Review is satire. The professor, his colleagues and every situation in these strips are fictional, '
               'and any resemblance to real people, journals, committees or institutions is coincidental. '
               'The views expressed are my own and do not represent Toronto Metropolitan University or any journal '
@@ -365,6 +372,7 @@ def head(title, desc, url, image):
 def topbar():
     return ('<div class="topbar" id="top"><div class="wrap"><a href="/">Eric Vaz &middot; Home</a>'
             '<nav><a href="/under-review/#episodes">Archive</a><a href="/under-review/#about">About</a>'
+            f'<a class="shop" href="{SHOP}" target="_blank" rel="noopener"><span aria-hidden="true">&#128085;</span><span class="long">Buy the t-shirt</span><span class="short">Shop</span></a>'
             '<a class="coffee" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">'
             '<span aria-hidden="true">&#9749;</span><span class="long">Buy the professor a coffee</span><span class="short">Coffee</span></a></nav></div></div>')
 
@@ -375,7 +383,7 @@ def footer():
 <h4>Under Review</h4>
 <p>A comic strip about academic life, by Eric Vaz. New episodes most weeks, also on <a href="https://www.linkedin.com/in/ericnvaz/" target="_blank" rel="noopener">LinkedIn</a>. Have a moment from academic life that deserves a strip? <a href="mailto:noronhavaz@gmail.com?subject=Under%20Review%20idea">Send it to me</a>; I keep sources anonymous.</p>
 <p class="disclaimer">{DISCLAIMER}</p>
-<div class="links"><a href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a><a href="/">ericvaz.com</a><a href="/under-review/">All episodes</a><a href="#top">Back to top</a></div>
+<div class="links"><a href="{SHOP}" target="_blank" rel="noopener">&#128085; Under Review shop</a><a href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a><a href="/">ericvaz.com</a><a href="/under-review/">All episodes</a><a href="#top">Back to top</a></div>
 </div></div></footer>'''
 
 
@@ -399,9 +407,10 @@ def build_index():
     promo = ('<aside class="promo" aria-label="Invite Eric to speak">'
              '<img src="/under-review/art/share-head.png" alt="" width="120" height="120" />'
              '<div><h3>Enjoying Under Review?</h3>'
-             '<p>The professor in the strip is fictional, but the author gives real talks. I speak on academic life, '
+             '<p>Wear the joke: the Under Review shirts, including a Christmas collection, are printed to order and shipped to you. The professor in the strip is fictional, but the author gives real talks. I speak on academic life, '
              'peer review, neurodivergence, hyperfocus, and the future of work, for universities, conferences, and organizations.</p>'
-             '<div class="btns"><a class="primary" href="https://calendly.com/eric-terrasignal/speaking-workshop-inquiry" target="_blank" rel="noopener">Invite Eric to speak</a>'
+             f'<div class="btns"><a class="shop" href="{SHOP}" target="_blank" rel="noopener">&#128085; Buy the Under Review t-shirt</a>'
+             '<a class="primary" href="https://calendly.com/eric-terrasignal/speaking-workshop-inquiry" target="_blank" rel="noopener">Invite Eric to speak</a>'
              '<a href="/speaking/">Speaking topics</a>'
              '<a class="bmc" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a></div></div></aside>')
     body = []
