@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://ericvaz.com/portrait.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@700;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=DM+Sans:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","@id":"https://ericvaz.com/#eric","name":"Eric Vaz","url":"https://ericvaz.com/","jobTitle":["Full Professor of Geography and Environmental Studies","Keynote speaker"],"affiliation":{"@type":"CollegeOrUniversity","name":"Toronto Metropolitan University"},"description":"Full professor, spatial AI researcher, founder, and autistic speaker on neurodivergence, hyperfocus, accessibility, and the future of work.","knowsAbout":["Neurodivergence","Autism","Hyperfocus","Deep work","Pattern recognition","Accessibility","Workplace design","Future of work","Spatial AI","Systems thinking"],"sameAs":["https://scholar.google.com/citations?user=EfpbSEYAAAAJ&hl=en","https://orcid.org/0000-0003-1738-2677","https://www.wikidata.org/wiki/Q140450430","https://www.linkedin.com/in/ericnvaz"]}
 </script>
@@ -60,23 +60,24 @@
   .cta p{font-size:17px;color:var(--text-muted);margin:0 0 24px;max-width:640px;margin-left:auto;margin-right:auto}
   .btn{display:inline-flex;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:15px 28px;border:1px solid var(--gold);background:var(--gold);color:var(--navy-deep);transition:background .25s,color .25s}
   .btn:hover{background:transparent;color:var(--gold)}
-  .nd{margin:64px 0 0;display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
-  .nd figure{margin:0;background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line)}
+  .nd{margin:64px 0 0;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;background:#fff;color:#242424;border:2.5px solid #242424;border-radius:6px 10px 7px 9px/9px 6px 10px 7px;box-shadow:8px 8px 0 var(--gold);padding:30px 32px;font-family:'Source Serif 4',Georgia,serif}
+  .nd figure{margin:0}
   .nd figure img{display:block;width:100%;height:auto}
-  .nd h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(30px,4.2vw,44px);line-height:1.08;margin:12px 0 14px;color:var(--ivory)}
-  .nd p{color:var(--text-muted);font-size:16.5px;line-height:1.65;margin:0 0 16px}
+  .nd .kicker{font-family:'DM Sans',sans-serif;font-weight:700;font-size:12px;letter-spacing:.26em;color:#873C40}
+  .nd h2{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:10px 0 14px;color:#18283F}
+  .nd p{color:#333;font-size:17px;line-height:1.6;margin:0 0 16px}
   .nd ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
-  .nd li a{display:block;text-decoration:none;border:1px solid var(--line);padding:12px 16px;transition:border-color .2s,background .2s}
-  .nd li a:hover{border-color:var(--gold);background:rgba(201,169,97,.06)}
-  .nd li b{display:block;font-weight:500;color:var(--ivory);font-size:16px}
-  .nd li span{color:var(--text-dim);font-size:14px}
-  .nd .note{font-size:13px;color:var(--text-dim)}
+  .nd li a{display:block;text-decoration:none;background:#F8F5ED;border:2px solid #242424;border-radius:14px;padding:10px 16px;box-shadow:3px 3px 0 #242424;transition:transform .15s,box-shadow .15s}
+  .nd li a:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 #242424}
+  .nd li b{display:block;font-family:'Patrick Hand',cursive;font-weight:400;font-size:21px;letter-spacing:.02em;text-transform:uppercase;color:#242424}
+  .nd li span{font-family:'Source Serif 4',Georgia,serif;color:#555;font-size:14.5px}
+  .nd .note{font-size:13.5px;color:#666;margin:0}
+  @media (max-width:900px){.nd{grid-template-columns:1fr;gap:20px;padding:20px 18px;box-shadow:5px 5px 0 var(--gold)}}
   .also{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;font-size:15px;color:var(--text-muted)}
   .also a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ivory);border:1px solid var(--line);border-radius:999px;padding:6px 16px 6px 6px}
   .also a:hover{border-color:var(--gold)}
   .also img{width:34px;height:34px;border-radius:50%;background:#fff}
   .also .bmc{background:#FFDD00;color:#2a2a2a;border-color:#FFDD00;padding:9px 18px}
-  @media (max-width:900px){.nd{grid-template-columns:1fr;gap:26px}}
   footer{max-width:1000px;margin:0 auto;padding:48px 40px 64px;color:var(--text-dim);font-size:13px}
   footer a{color:var(--text-muted);text-decoration:none}
   footer a:hover{color:var(--gold)}
@@ -128,7 +129,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <p class="cred">Relevant training includes Autism Ontario's <em>Strong Minds Through Active Bodies</em> Certificate (awarded June 29, 2026), covering autism and communication, ableism, mental health, physical activity, and accessible program design.</p>
 
   <section class="nd" id="neurodiversity">
-    <figure><img src="/speaking/neurodiversity.png" width="1448" height="1086" alt="A cartoon of a professor and his young son smiling. The professor says: Some brains take the scenic route. The views are wonderful. The boy, hugging a sleepy toy hippo in a graduation cap, says: Soon to come: stories of Folifacio, the sleepy PhD hippo, and his friends." loading="lazy" /></figure>
+    <figure><img src="/speaking/neurodiversity.png?v=2" width="1448" height="1086" alt="A cartoon of a professor and his young son smiling. The professor says: Some brains take the scenic route. The views are wonderful. The boy, hugging a sleepy toy hippo in a graduation cap, says: Soon to come: stories of Folifacio, the sleepy PhD hippo, and his friends." loading="lazy" /></figure>
     <div>
       <span class="kicker">Neurodiversity</span>
       <h2>Eric Vaz is openly neurodivergent.</h2>

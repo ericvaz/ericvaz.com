@@ -83,7 +83,26 @@ a{color:var(--burgundy)}
 .mast .sub{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,26px);margin:0 0 6px}
 .mast .by{font-family:var(--sans);font-size:14px;letter-spacing:.06em;color:#555;margin:0 0 26px}
 .mast .art{position:relative;text-align:center}
-.mast .art img{width:auto;max-width:100%;max-height:430px;height:auto;mix-blend-mode:multiply;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.mast .wrap>div:first-child{grid-row:span 2}
+.mast .art{text-align:center}
+.stage{position:relative;display:inline-block;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.stage>img{display:block;width:auto;max-width:100%;max-height:430px;height:auto;user-select:none;-webkit-user-drag:none}
+.worn{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.12));transition:transform .12s}
+.worn:active{cursor:grabbing}
+.worn.pop{animation:pop .3s ease-out}
+@keyframes pop{0%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(.6)}70%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1.08)}100%{transform:translate(-50%,-50%) rotate(var(--r,0deg)) scale(1)}}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg);opacity:.9}
+.rack{align-self:start;justify-self:center;width:100%;max-width:360px;margin-top:6px}
+.rack-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.rack-label{font-family:var(--hand);font-size:18px;text-transform:uppercase;letter-spacing:.03em}
+.hat-reset{all:unset;cursor:pointer;font-family:var(--sans);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);border-bottom:1.5px solid transparent}
+.hat-reset:hover{border-bottom-color:var(--burgundy)}
+.hats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.hat-btn{all:unset;cursor:grab;touch-action:none;display:grid;place-items:center;aspect-ratio:1;background:var(--white);border:1.5px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.hat-btn:hover,.hat-btn:focus-visible{transform:translate(-1px,-2px) rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}
+.hat-btn.on{background:#FFF4C2}
+.hat-btn img{width:82%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.rack-hint{font-size:12.5px;color:#666;margin:6px 0 0;text-align:center}
 @keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}
 .halftone{position:absolute;width:220px;height:220px;background:radial-gradient(var(--ink) 18%,transparent 19%) 0 0/9px 9px;opacity:.08;border-radius:50%;pointer-events:none}
 .halftone.a{right:-60px;top:-50px}.halftone.b{left:-80px;bottom:-90px}
@@ -173,7 +192,10 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
  .mast h1{font-size:clamp(46px,15vw,72px)}
  .mast .sub{font-size:19px}.mast .by{font-size:12.5px;margin-bottom:16px}
  .mast .bubble{font-size:15px;padding:8px 12px}
- .mast .art img{max-height:250px}
+ .stage>img{max-height:250px}
+ .mast .wrap>div:first-child{grid-row:auto}
+ .rack{grid-column:1/-1;max-width:none;margin-top:14px}
+ .hats{gap:8px}
  .halftone{display:none}
  .bubble{font-size:17px}
  .welcome{padding:32px 0 8px}
@@ -213,6 +235,16 @@ ICONS = {
     'email': '<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v.5l7 4.6 7-4.6V7zm14 2.9-7 4.6-7-4.6V17h14z"/></svg>',
     'copy': '<svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3-3a3 3 0 0 1 4.2 4.2l-2.5 2.5-1.4-1.4 2.5-2.5a1 1 0 0 0-1.4-1.4l-3 3a1 1 0 0 1-1.4 0zm2.8-2.8a1 1 0 0 1 0 1.4l-3 3a3 3 0 0 1-4.2-4.2l2.5-2.5 1.4 1.4-2.5 2.5a1 1 0 0 0 1.4 1.4l3-3a1 1 0 0 1 1.4 0z"/></svg>',
 }
+
+# name, label, width as share of the professor drawing, centre x and y as shares of it, rotation in degrees
+HATS = [
+    ('halo', 'Angel halo', 0.40, 0.47, -0.005, -4),
+    ('horns', 'Devil horns', 0.38, 0.47, 0.055, -4),
+    ('stetson', 'Stetson', 0.58, 0.47, 0.012, -5),
+    ('mortarboard', 'Mortarboard', 0.50, 0.47, 0.012, -5),
+    ('wig', 'Baroque wig', 0.60, 0.49, 0.105, -3),
+    ('sunglasses', 'Sunglasses', 0.30, 0.53, 0.098, -6),
+]
 
 QUIPS = {3: 'Funding pending. Results also pending.', 6: 'Reviewer Two has requested this space.',
          9: 'Please consult the syllabus.'}
@@ -267,6 +299,35 @@ SCRIPT = '''<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-l
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
  var t=document.getElementById('toast');
  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-url');(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(function(){window.prompt('Copy this link',u);}).then(function(){t.classList.add('show');setTimeout(function(){t.classList.remove('show');},1800);});});});
+ var stage=document.getElementById('stage');
+ if(stage){
+  var worn={};
+  function btnFor(n){return document.querySelector('.hat-btn[data-hat="'+n+'"]');}
+  function inStage(x,y){var r=stage.getBoundingClientRect();return x>=r.left-20&&x<=r.right+20&&y>=r.top-60&&y<=r.bottom;}
+  function put(b,cx,cy){
+   var n=b.dataset.hat,el=worn[n];
+   if(!el){el=document.createElement('img');el.src=b.querySelector('img').src;el.alt='';el.className='worn';el.draggable=false;el.dataset.hat=n;stage.appendChild(el);worn[n]=el;startDrag(el,true);}
+   el.style.width=(parseFloat(b.dataset.w)*100)+'%';el.style.left=(cx*100)+'%';el.style.top=(cy*100)+'%';el.style.setProperty('--r',b.dataset.r+'deg');
+   el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');b.classList.add('on');
+  }
+  function remove(n){if(worn[n]){worn[n].remove();delete worn[n];var b=btnFor(n);if(b)b.classList.remove('on');}}
+  function frac(x,y){var r=stage.getBoundingClientRect();return [(x-r.left)/r.width,(y-r.top)/r.height];}
+  function drag(e,src,onDrop){
+   var sx=e.clientX,sy=e.clientY,moved=false,g=null;
+   function mv(ev){if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){moved=true;g=document.createElement('img');g.src=src.src||src.querySelector('img').src;g.className='ghost';g.style.width=Math.max(60,(src.getBoundingClientRect().width))+'px';document.body.appendChild(g);if(src.classList.contains('worn'))src.style.visibility='hidden';}
+    if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';}}
+   function up(ev){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);if(g)g.remove();onDrop(moved,ev.clientX,ev.clientY);}
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  }
+  function startDrag(el){el.addEventListener('pointerdown',function(e){e.preventDefault();drag(e,el,function(moved,x,y){el.style.visibility='';if(!moved)return;if(inStage(x,y)){var f=frac(x,y);el.style.left=(f[0]*100)+'%';el.style.top=(f[1]*100)+'%';}else remove(el.dataset.hat);});});}
+  document.querySelectorAll('.hat-btn').forEach(function(b){
+   b.addEventListener('pointerdown',function(e){e.preventDefault();drag(e,b,function(moved,x,y){
+    if(!moved){if(worn[b.dataset.hat])remove(b.dataset.hat);else put(b,parseFloat(b.dataset.cx),parseFloat(b.dataset.cy));return;}
+    if(inStage(x,y)){var f=frac(x,y);put(b,f[0],f[1]);}});});
+   b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(worn[b.dataset.hat])remove(b.dataset.hat);else put(b,parseFloat(b.dataset.cx),parseFloat(b.dataset.cy));}});
+  });
+  var rs=document.getElementById('hatReset');if(rs)rs.addEventListener('click',function(){Object.keys(worn).forEach(remove);});
+ }
  var tb=document.getElementById('topbtn');window.addEventListener('scroll',function(){tb.classList.toggle('show',window.scrollY>900);},{passive:true});
 })();
 </script>'''
@@ -322,8 +383,16 @@ def build_index():
     latest = EPS[-1]
     og = f"{SITE}/under-review/og.jpg"
     desc = 'Under Review, a comic strip about the absurdities of academic life, by Eric Vaz.'
-    mast_art = ('<div class="art"><img src="/under-review/art/masthead.png" alt="The professor leaning on the masthead holding a manuscript" /></div>'
-                if ART['masthead'] else '<div class="art"></div>')
+    hats = [h for h in HATS if os.path.exists(os.path.join(UR, 'art', 'hats', h[0] + '.png'))]
+    rack = ''
+    if hats:
+        btns = ''.join(f'<button type="button" class="hat-btn" data-hat="{n}" data-w="{w}" data-cx="{cx}" data-cy="{cy}" data-r="{r}" aria-label="{esc(label)}" title="{esc(label)}">'
+                       f'<img src="/under-review/art/hats/{n}.png" alt="" draggable="false" /></button>' for n, label, w, cx, cy, r in hats)
+        rack = (f'<div class="rack" aria-label="Dress the professor"><div class="rack-head"><span class="rack-label">Dress the professor!</span>'
+                f'<button type="button" class="hat-reset" id="hatReset">Reset</button></div><div class="hats">{btns}</div>'
+                f'<p class="rack-hint">Tap a hat, or drag it onto his head. Drag it away to take it off.</p></div>')
+    mast_art = ('<div class="art"><div class="stage" id="stage"><img src="/under-review/art/masthead.png?v=2" alt="The professor leaning on the masthead holding a manuscript" draggable="false" /></div></div>'
+                + rack if ART['masthead'] else '<div class="art"></div>')
     welcome_img = ('<img src="/under-review/art/welcome.png" alt="The professor welcoming readers" />'
                    if ART['welcome'] else '<img src="/under-review/professor-icon.png" alt="" />')
     chips = ''.join(f'<li><a href="#{e["slug"]}"><b>{e["n"]:03d}</b>{esc(e["title"])}</a></li>' for e in reversed(EPS))
