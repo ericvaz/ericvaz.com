@@ -71,7 +71,10 @@ a{color:var(--burgundy)}
 .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:54px;font-family:var(--sans);font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase}
 .topbar a{color:var(--ink);text-decoration:none;padding:4px 0;background:linear-gradient(var(--burgundy),var(--burgundy)) 0 100%/0 2px no-repeat;transition:background-size .25s}
 .topbar a:hover{background-size:100% 2px}
-.topbar nav{display:flex;gap:26px}
+.topbar nav{display:flex;gap:26px;align-items:center}
+.topbar a.coffee{display:inline-flex;align-items:center;gap:7px;font-family:var(--hand);font-size:17px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink);background:#FFDD00;border:2px solid var(--ink);border-radius:999px;padding:3px 14px 2px;box-shadow:3px 3px 0 var(--ink);transform:rotate(-1.5deg);transition:transform .2s,box-shadow .2s}
+.topbar a.coffee:hover{background-size:0 0;transform:rotate(0) translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.topbar a.coffee .short{display:none}
 /* masthead */
 .mast{position:relative;padding:58px 0 40px;border-bottom:3px double var(--ink);overflow:hidden}
 .mast .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;align-items:end}
@@ -153,7 +156,9 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
  body{font-size:17px}
  .wrap{padding:0 18px}
  .topbar .wrap{height:48px;font-size:11px;letter-spacing:.12em}
- .topbar nav{gap:16px}
+ .topbar nav{gap:14px}
+ .topbar a.coffee{font-size:15px;padding:2px 10px 1px}
+ .topbar a.coffee .long{display:none}.topbar a.coffee .short{display:inline}
  .mast{padding:30px 0 26px}
  .mast .wrap{grid-template-columns:1fr 34%;gap:8px;align-items:center}
  .mast h1{font-size:clamp(46px,15vw,72px)}
@@ -286,7 +291,9 @@ def head(title, desc, url, image):
 
 def topbar():
     return ('<div class="topbar" id="top"><div class="wrap"><a href="/">Eric Vaz &middot; Home</a>'
-            '<nav><a href="/under-review/#episodes">Archive</a><a href="/under-review/#about">About</a></nav></div></div>')
+            '<nav><a href="/under-review/#episodes">Archive</a><a href="/under-review/#about">About</a>'
+            '<a class="coffee" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">'
+            '<span aria-hidden="true">&#9749;</span><span class="long">Buy the professor a coffee</span><span class="short">Coffee</span></a></nav></div></div>')
 
 
 def footer():
@@ -295,7 +302,7 @@ def footer():
 <h4>Under Review</h4>
 <p>A comic strip about academic life, by Eric Vaz. New episodes most weeks, also on <a href="https://www.linkedin.com/in/ericnvaz/" target="_blank" rel="noopener">LinkedIn</a>. Have a moment from academic life that deserves a strip? <a href="mailto:noronhavaz@gmail.com?subject=Under%20Review%20idea">Send it to me</a>; I keep sources anonymous.</p>
 <p class="disclaimer">{DISCLAIMER}</p>
-<div class="links"><a href="/">ericvaz.com</a><a href="/under-review/">All episodes</a><a href="#top">Back to top</a></div>
+<div class="links"><a href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a><a href="/">ericvaz.com</a><a href="/under-review/">All episodes</a><a href="#top">Back to top</a></div>
 </div></div></footer>'''
 
 
