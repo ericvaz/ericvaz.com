@@ -214,5 +214,29 @@
     "alt": "Deadpan beside a laptop showing Subject: when is the final exam, he says: The subject line of my email was: when is the final exam."
    }
   ]
+ },
+ {
+  "n": 10,
+  "slug": "the-citation",
+  "title": "The Citation",
+  "date": "January 2027",
+  "panels": [
+   {
+    "src": "/cartoons/img/ct-1-nurse.webp",
+    "alt": "At a kitchen table with a laptop, papers and toast, the professor says: My wife is a nurse. She has questions about what I do all day. Behind him, his wife, in scrubs, pours coffee into a travel mug."
+   },
+   {
+    "src": "/cartoons/img/ct-2-shift.webp",
+    "alt": "Putting on her coat with her bag in hand, his wife asks: Twelve-hour shift. What about you? Still at the laptop, he says: I'm looking for a reference."
+   },
+   {
+    "src": "/cartoons/img/ct-3-tuesday.webp",
+    "alt": "Alone at the table, pointing gravely at his laptop among scattered papers, he says: One sentence in my introduction. I've been looking since Tuesday."
+   },
+   {
+    "src": "/cartoons/img/ct-4-nirvana.webp",
+    "alt": "Holding a cup of cold coffee while his wife waves goodbye from the front door, he says: I told her she is closer to Nirvana than I am to finding it. She didn't disagree."
+   }
+  ]
  }
 ]
