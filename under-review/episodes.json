@@ -1,0 +1,218 @@
+[
+ {
+  "n": 1,
+  "slug": "revise-and-resubmit",
+  "title": "Revise and Resubmit",
+  "date": "November 2026",
+  "panels": [
+   {
+    "src": "/cartoons/img/rr-1-persistence.webp",
+    "alt": "Standing by a desk piled with manuscripts, the professor says: People occasionally ask me what the secret to an academic career is. Persistence."
+   },
+   {
+    "src": "/cartoons/img/rr-2-rejected.webp",
+    "alt": "At his desk beside two rejection letters, the professor says: You submit a paper. Somebody rejects it. You improve it. Somebody else rejects it."
+   },
+   {
+    "src": "/cartoons/img/rr-3-excellence.webp",
+    "alt": "The professor tells a weary journal editor: Eventually, you find someone who dislikes it slightly less than the previous person. This is called academic excellence."
+   },
+   {
+    "src": "/cartoons/img/rr-4-published.webp",
+    "alt": "A professor holds a published journal article: And when the paper finally gets published, you celebrate by writing another one. He thinks: Sometimes I wonder whether academia is an elaborate behavioural experiment."
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "slug": "committee-of-one",
+  "title": "Committee of One",
+  "date": "November 2026",
+  "panels": [
+   {
+    "src": "/cartoons/img/c1-1-appreciate.webp",
+    "alt": "At a meeting table, the professor tells colleagues: I have come to appreciate the importance of committee meetings in academic life."
+   },
+   {
+    "src": "/cartoons/img/c1-2-formed.webp",
+    "alt": "Beside a chart of the rising number of committees, the professor says: Recently, we formed a committee to determine whether we had too many committees."
+   },
+   {
+    "src": "/cartoons/img/c1-3-subcommittees.webp",
+    "alt": "Holding his head next to an organization chart, the professor says: The committee concluded that further investigation was necessary and recommended the establishment of three subcommittees."
+   },
+   {
+    "src": "/cartoons/img/c1-4-myself.webp",
+    "alt": "Alone at a long boardroom table with his hand raised, the professor says: I now hold meetings with myself, disagree with my own recommendations, and defer decisions until our next meeting. Caption: Attendance has been excellent. Progress has been limited."
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "slug": "the-research-grant",
+  "title": "The Research Grant",
+  "date": "December 2026",
+  "panels": [
+   {
+    "src": "/cartoons/img/rg-1-essential.webp",
+    "alt": "In his office, the professor says: In academia, research funding is essential. It allows us to dedicate more time to research."
+   },
+   {
+    "src": "/cartoons/img/rg-2-three-months.webp",
+    "alt": "He says: I recently spent three months writing a grant application requesting funding for six months of research."
+   },
+   {
+    "src": "/cartoons/img/rg-3-unsuccessful.webp",
+    "alt": "At his desk holding a rejection, he says: The application was unsuccessful. The reviewers suggested that I demonstrate a stronger record of research productivity."
+   },
+   {
+    "src": "/cartoons/img/rg-4-writing.webp",
+    "alt": "In a corridor outside the research office, holding his grant application, he says: I would have done so, but I was writing the grant application."
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "slug": "the-sabbatical",
+  "title": "The Sabbatical",
+  "date": "December 2026",
+  "panels": [
+   {
+    "src": "/cartoons/img/sb-1-privilege.webp",
+    "alt": "Outside the university, the professor says: A sabbatical is one of the great privileges of academic life. A whole year to think, read and write."
+   },
+   {
+    "src": "/cartoons/img/sb-2-garden.webp",
+    "alt": "Relaxing in a garden chair with a book and coffee, he says: I made only one mistake. I told my colleagues I was going on sabbatical."
+   },
+   {
+    "src": "/cartoons/img/sb-3-latin.webp",
+    "alt": "Buried in manuscripts at his kitchen table with a ringing phone, he says: Apparently, I'm on sabbatical is academic Latin for I have nothing to do and would love to help."
+   },
+   {
+    "src": "/cartoons/img/sb-4-break.webp",
+    "alt": "Pulling a suitcase stuffed with papers back to the university, he says: I'm really looking forward to getting back to work. I could use a break."
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "slug": "the-editor",
+  "title": "The Editor",
+  "date": "December 2026",
+  "panels": [
+   {
+    "src": "/cartoons/img/ed-1-simple.webp",
+    "alt": "At a desk with an Editor-in-Chief nameplate, the professor says: As a journal editor, my job is simple. I find two experts to review each paper."
+   },
+   {
+    "src": "/cartoons/img/ed-2-fourteen.webp",
+    "alt": "Looking worried at a laptop that reads Reviewer invitations sent: 14, he says: For this paper, I have invited fourteen."
+   },
+   {
+    "src": "/cartoons/img/ed-3-declined.webp",
+    "alt": "Holding replies stamped Declined beside a printer, one marked On sabbatical, he says: Twelve declined. One is on sabbatical. One agreed and has not been heard from since."
+   },
+   {
+    "src": "/cartoons/img/ed-4-six.webp",
+    "alt": "Back at his desk reading an email, deadpan, he says: This morning the author asked why the review is taking so long. He was invitation number six."
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "slug": "reviewer-two",
+  "title": "Reviewer Two",
+  "date": "December 2026",
+  "panels": [
+   {
+    "src": "/cartoons/img/r2-1-cornerstone.webp",
+    "alt": "In his office, the professor says: Peer review is the cornerstone of science. Independent experts improve your work."
+   },
+   {
+    "src": "/cartoons/img/r2-2-reviewer-one.webp",
+    "alt": "At his desk holding a short page marked Reviewer 1, he says: Reviewer One found three typos and wished me well."
+   },
+   {
+    "src": "/cartoons/img/r2-3-reviewer-two.webp",
+    "alt": "Holding a report marked Reviewer 2 that unrolls to the floor, he says: Reviewer Two suggested I cite eleven papers, all by the same author."
+   },
+   {
+    "src": "/cartoons/img/r2-4-h-index.webp",
+    "alt": "In a library aisle, deadpan, he says: I have no idea who Reviewer Two is. But he has a very impressive h-index."
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "slug": "the-conference",
+  "title": "The Conference",
+  "date": "December 2026",
+  "panels": [
+   {
+    "src": "/cartoons/img/cf-1-gate.webp",
+    "alt": "At an airport gate with a poster tube, the professor says: Conferences are where ideas meet. I flew fourteen hours to present my research."
+   },
+   {
+    "src": "/cartoons/img/cf-2-slot.webp",
+    "alt": "In the audience checking his watch under a slide reading 87 of 112, he says: My slot was twelve minutes. The session before mine ran over by nine."
+   },
+   {
+    "src": "/cartoons/img/cf-3-podium.webp",
+    "alt": "At the podium while the chair holds up a card reading 1 min, he says: I presented forty slides in three minutes. The chair called it very efficient."
+   },
+   {
+    "src": "/cartoons/img/cf-4-wifi.webp",
+    "alt": "In the hallway as an attendee approaches with a phone, he says: Afterwards, someone came up with a question. It was about the Wi-Fi password."
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "slug": "artificial-intelligence",
+  "title": "Artificial Intelligence",
+  "date": "January 2027",
+  "panels": [
+   {
+    "src": "/cartoons/img/ai-1-transforming.webp",
+    "alt": "In his office, smiling, the professor says: Artificial intelligence is transforming academia. It saves us an enormous amount of time."
+   },
+   {
+    "src": "/cartoons/img/ai-2-bullets.webp",
+    "alt": "At his laptop showing a long email, with a sticky note of three bullet points, he says: I now use AI to turn three bullet points into a polite two-page email."
+   },
+   {
+    "src": "/cartoons/img/ai-3-back.webp",
+    "alt": "Looking at a reply that is just three bullet points, he says: My colleague uses AI to turn my two-page email back into three bullet points."
+   },
+   {
+    "src": "/cartoons/img/ai-4-efficiently.webp",
+    "alt": "In a corridor, he and his colleague both shrug, and he says: We have never communicated more efficiently. Neither of us knows what was said."
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "slug": "the-student-email",
+  "title": "The Student Email",
+  "date": "January 2027",
+  "panels": [
+   {
+    "src": "/cartoons/img/se-1-syllabus.webp",
+    "alt": "At a lectern in front of a slide reading Syllabus, the professor says: I believe in clear communication with students. Everything is in the syllabus."
+   },
+   {
+    "src": "/cartoons/img/se-2-course-page.webp",
+    "alt": "Pointing at a course web page headed Exam dates, he says: It is also on the course page, in the first lecture and in my weekly email."
+   },
+   {
+    "src": "/cartoons/img/se-3-asked.webp",
+    "alt": "At his desk reading his laptop, he says: This morning a student asked when the final exam is."
+   },
+   {
+    "src": "/cartoons/img/se-4-subject.webp",
+    "alt": "Deadpan beside a laptop showing Subject: when is the final exam, he says: The subject line of my email was: when is the final exam."
+   }
+  ]
+ }
+]
