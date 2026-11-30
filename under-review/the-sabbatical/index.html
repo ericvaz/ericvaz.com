@@ -52,7 +52,7 @@ a{color:var(--burgundy)}
 .mast .by{font-family:var(--sans);font-size:14px;letter-spacing:.06em;color:#555;margin:0 0 26px}
 .mast .art{position:relative;text-align:center}
 .mast .wrap>div:first-child{grid-row:span 2}
-.mast .art{text-align:center}
+.mast .art{text-align:center;padding-top:22px}
 .stage{position:relative;display:inline-block;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
 .stage>img{display:block;width:auto;max-width:100%;max-height:430px;height:auto;user-select:none;-webkit-user-drag:none}
 .worn{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.12));transition:transform .12s}
@@ -120,6 +120,8 @@ details.transcript ol{margin:10px 0 0;padding-left:20px}
 .share svg{width:16px;height:16px;fill:currentColor}
 .promo{margin:44px 0 8px;background:var(--white);border:2px solid var(--ink);border-radius:6px 9px 7px 8px/8px 6px 9px 7px;box-shadow:6px 6px 0 var(--navy);padding:26px 30px;display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center}
 .promo img{width:120px;height:120px;border-radius:50%;border:2px solid var(--ink)}
+.promo img.talk{grid-column:1/-1;width:100%;height:auto;border-radius:0;border:0;mix-blend-mode:multiply}
+.mast h1 img{display:block;width:100%;max-width:640px;height:auto}
 .promo h3{font-family:var(--display);font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;color:var(--navy)}
 .promo p{margin:0 0 16px;font-size:16.5px;color:#444}
 .promo .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -192,6 +194,7 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
  .single-nav{flex-direction:column}
  .promo{grid-template-columns:1fr;gap:14px;padding:20px 18px;box-shadow:4px 4px 0 var(--navy)}
  .promo img{width:84px;height:84px}
+ .promo img.talk{width:100%;height:auto}
  .promo .btns a{flex:1 1 100%;text-align:center}
  .lightbox{padding:10px}.lightbox img{max-height:80vh;border-width:2px;box-shadow:4px 4px 0 var(--ink)}
 }

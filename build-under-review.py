@@ -88,7 +88,7 @@ a{color:var(--burgundy)}
 .mast .by{font-family:var(--sans);font-size:14px;letter-spacing:.06em;color:#555;margin:0 0 26px}
 .mast .art{position:relative;text-align:center}
 .mast .wrap>div:first-child{grid-row:span 2}
-.mast .art{text-align:center}
+.mast .art{text-align:center;padding-top:22px}
 .stage{position:relative;display:inline-block;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
 .stage>img{display:block;width:auto;max-width:100%;max-height:430px;height:auto;user-select:none;-webkit-user-drag:none}
 .worn{position:absolute;transform:translate(-50%,-50%) rotate(var(--r,0deg));cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.12));transition:transform .12s}
@@ -156,6 +156,8 @@ details.transcript ol{margin:10px 0 0;padding-left:20px}
 .share svg{width:16px;height:16px;fill:currentColor}
 .promo{margin:44px 0 8px;background:var(--white);border:2px solid var(--ink);border-radius:6px 9px 7px 8px/8px 6px 9px 7px;box-shadow:6px 6px 0 var(--navy);padding:26px 30px;display:grid;grid-template-columns:120px 1fr;gap:26px;align-items:center}
 .promo img{width:120px;height:120px;border-radius:50%;border:2px solid var(--ink)}
+.promo img.talk{grid-column:1/-1;width:100%;height:auto;border-radius:0;border:0;mix-blend-mode:multiply}
+.mast h1 img{display:block;width:100%;max-width:640px;height:auto}
 .promo h3{font-family:var(--display);font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;color:var(--navy)}
 .promo p{margin:0 0 16px;font-size:16.5px;color:#444}
 .promo .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -228,6 +230,7 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
  .single-nav{flex-direction:column}
  .promo{grid-template-columns:1fr;gap:14px;padding:20px 18px;box-shadow:4px 4px 0 var(--navy)}
  .promo img{width:84px;height:84px}
+ .promo img.talk{width:100%;height:auto}
  .promo .btns a{flex:1 1 100%;text-align:center}
  .lightbox{padding:10px}.lightbox img{max-height:80vh;border-width:2px;box-shadow:4px 4px 0 var(--ink)}
 }
@@ -244,12 +247,12 @@ ICONS = {
 
 # name, label, width as share of the professor drawing, centre x and y as shares of it, rotation in degrees
 HATS = [
-    ('halo', 'Angel halo', 0.40, 0.47, -0.005, -4),
-    ('horns', 'Devil horns', 0.38, 0.47, 0.055, -4),
-    ('stetson', 'Stetson', 0.58, 0.47, 0.012, -5),
-    ('mortarboard', 'Mortarboard', 0.50, 0.47, 0.012, -5),
-    ('wig', 'Baroque wig', 0.60, 0.49, 0.105, -3),
-    ('sunglasses', 'Sunglasses', 0.30, 0.53, 0.098, -6),
+    ('halo', 'Angel halo', 0.30, 0.20, 0.180, -12),
+    ('horns', 'Devil horns', 0.26, 0.195, 0.222, -12),
+    ('stetson', 'Stetson', 0.40, 0.20, 0.188, -12),
+    ('mortarboard', 'Mortarboard', 0.34, 0.205, 0.192, -12),
+    ('wig', 'Baroque wig', 0.40, 0.20, 0.265, -10),
+    ('sunglasses', 'Sunglasses', 0.21, 0.245, 0.245, -14),
 ]
 
 QUIPS = {3: 'Funding pending. Results also pending.', 6: 'Reviewer Two has requested this space.',
@@ -399,15 +402,16 @@ def build_index():
         rack = (f'<div class="rack" aria-label="Dress the professor"><div class="rack-head"><span class="rack-label">Dress the professor!</span>'
                 f'<button type="button" class="hat-reset" id="hatReset">Reset</button></div><div class="hats">{btns}</div>'
                 f'<p class="rack-hint">Tap a hat, or drag it onto his head. Drag it away to take it off.</p></div>')
-    mast_art = ('<div class="art"><div class="stage" id="stage"><img src="/under-review/art/masthead.png?v=2" alt="The professor leaning on the masthead holding a manuscript" draggable="false" /></div></div>'
+    mast_art = ('<div class="art"><div class="stage" id="stage"><img src="/under-review/art/masthead-duo.png" alt="The professor holding a manuscript, looking up at Dr. Eric Vaz, who stands a foot taller with a hand on his shoulder and gives a thumbs up" draggable="false" /></div></div>'
                 + rack if ART['masthead'] else '<div class="art"></div>')
     welcome_img = ('<img src="/under-review/art/welcome.png" alt="The professor welcoming readers" />'
                    if ART['welcome'] else '<img src="/under-review/professor-icon.png" alt="" />')
     chips = ''.join(f'<li><a href="#{e["slug"]}"><b>{e["n"]:03d}</b>{esc(e["title"])}</a></li>' for e in reversed(EPS))
     promo = ('<aside class="promo" aria-label="Invite Eric to speak">'
+             '<img class="talk" src="/under-review/art/time-to-talk.jpg" alt="Two panels. Dr. Eric Vaz leans back with his feet on the desk while the professor fans him with a paper. Then Eric heads for the door with his briefcase: Alright, Prof, time to go talk! The professor, still fanning: Good luck, Eric!" width="1600" height="800" loading="lazy" />'
              '<img src="/under-review/art/share-head.png" alt="" width="120" height="120" />'
              '<div><h3>Enjoying Under Review?</h3>'
-             '<p>Wear the joke: the Under Review shirts, including a Christmas collection, are printed to order and shipped to you. The professor in the strip is fictional, but the author gives real talks. I speak on academic life, '
+             '<p>Wear the joke: the Under Review shirts, including a Christmas collection, are printed to order and shipped to you. The professor in the strip is fictional. His author, Dr. Eric Vaz, is real and speaks on academic life, '
              'peer review, neurodivergence, hyperfocus, and the future of work, for universities, conferences, and organizations.</p>'
              f'<div class="btns"><a class="shop" href="{SHOP}" target="_blank" rel="noopener">&#128085; Buy the Under Review t-shirt</a>'
              '<a class="primary" href="https://calendly.com/eric-terrasignal/speaking-workshop-inquiry" target="_blank" rel="noopener">Invite Eric to speak</a>'
@@ -428,7 +432,7 @@ def build_index():
 {topbar()}
 <header class="mast"><span class="halftone a"></span><span class="halftone b"></span><div class="wrap"><div>
 <div class="kicker">The lighter side of academia</div>
-<h1>Under Review</h1>
+<h1><img src="/under-review/art/title.png" alt="Under Review" width="1400" height="300" /></h1>
 <p class="sub">The absurdities of academic life.</p>
 <p class="by">A comic strip by Eric Vaz &middot; {len(EPS)} episodes and counting</p>
 <span class="bubble">Everything on this page is subject to revision.</span>
