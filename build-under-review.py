@@ -185,6 +185,28 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
 .lightbox.open{display:flex}
 .lightbox img{max-width:min(1100px,100%);max-height:88vh;background:var(--white);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
 .lightbox button{position:absolute;top:18px;right:22px;font-family:var(--hand);font-size:22px;text-transform:uppercase;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:4px 14px;cursor:pointer}
+/* licensing */
+.lic{padding:44px 0 10px;max-width:860px}
+.lic h2{font-family:var(--display);font-size:clamp(26px,3.4vw,34px);color:var(--navy);margin:44px 0 10px}
+.lic p{margin:0 0 14px}
+.lic .lead{font-size:clamp(19px,2.2vw,22px);line-height:1.5}
+.rates{width:100%;border-collapse:collapse;margin:14px 0 8px;background:var(--white);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--parch)}
+.rates th,.rates td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--parch);vertical-align:top}
+.rates tr:last-child td{border-bottom:0}
+.rates th{font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--burgundy);border-bottom:1.5px solid var(--ink)}
+.rates td:last-child,.rates th:last-child{text-align:right;white-space:nowrap;font-family:var(--sans);font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.rates td small{display:block;font-size:14.5px;color:#555;margin-top:2px}
+.lic .fine{font-size:15px;color:#555}
+.lic ul{margin:0 0 14px;padding-left:22px}
+.lic li{margin:0 0 6px}
+.lic .sample{margin:22px 0 6px}
+.lic .sample img{display:block;width:100%;height:auto}
+.cta{margin:44px 0 8px;background:var(--white);border:2px solid var(--ink);border-radius:6px 9px 7px 8px/8px 6px 9px 7px;box-shadow:6px 6px 0 var(--navy);padding:26px 30px}
+.cta h2{margin:0 0 6px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.cta .btns a{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:9px 18px;color:var(--ink);background:var(--paper);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.cta .btns a:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.cta .btns a.primary{background:var(--navy);color:var(--paper)}
 .single-nav{display:flex;justify-content:space-between;gap:16px;font-family:var(--sans);font-size:14px;letter-spacing:.06em;padding:26px 0 0}
 @media (max-width:760px){
  body{font-size:17px}
@@ -228,6 +250,11 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
  footer .wrap{grid-template-columns:1fr;gap:18px}footer img{width:190px}
  .top-btn{right:12px;bottom:12px;font-size:15px;padding:5px 12px}
  .single-nav{flex-direction:column}
+ .topbar a.lic-link{display:none}
+ .rates th,.rates td{padding:10px 12px}
+ .rates td:last-child,.rates th:last-child{white-space:normal}
+ .cta{padding:20px 18px;box-shadow:4px 4px 0 var(--navy)}
+ .cta .btns a{flex:1 1 100%;text-align:center}
  .promo{grid-template-columns:1fr;gap:14px;padding:20px 18px;box-shadow:4px 4px 0 var(--navy)}
  .promo img{width:84px;height:84px}
  .promo img.talk{width:100%;height:auto}
@@ -294,7 +321,7 @@ def strip(ep, heading='h3', link=True):
 SHOP = 'https://eric-vaz-shop.fourthwall.com/'
 DISCLAIMER = ('Under Review is satire. The professor, his colleagues and every situation in these strips are fictional, '
               'and any resemblance to real people, journals, committees or institutions is coincidental. '
-              'The views expressed are my own and do not represent Toronto Metropolitan University or any journal '
+              'The views expressed are my own and do not represent my employer or any journal '
               'or organization I am affiliated with. Strips are written by me and illustrated with AI assistance.')
 
 SCRIPT = '''<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged panel"><button type="button" id="lbx">Close</button><img alt="" id="lbi" /></div>
@@ -374,7 +401,7 @@ def head(title, desc, url, image):
 
 def topbar():
     return ('<div class="topbar" id="top"><div class="wrap"><a href="/">Eric Vaz &middot; Home</a>'
-            '<nav><a href="/under-review/#episodes">Archive</a><a href="/under-review/#about">About</a>'
+            '<nav><a href="/under-review/#episodes">Archive</a><a href="/under-review/#about">About</a><a class="lic-link" href="/under-review/licensing/">Licensing</a>'
             f'<a class="shop" href="{SHOP}" target="_blank" rel="noopener"><span aria-hidden="true">&#128085;</span><span class="long">Buy the t-shirt</span><span class="short">Shop</span></a>'
             '<a class="coffee" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">'
             '<span aria-hidden="true">&#9749;</span><span class="long">Buy the professor a coffee</span><span class="short">Coffee</span></a></nav></div></div>')
@@ -386,7 +413,7 @@ def footer():
 <h4>Under Review</h4>
 <p>A comic strip about academic life, by Eric Vaz. New episodes most weeks, also on <a href="https://www.linkedin.com/in/ericnvaz/" target="_blank" rel="noopener">LinkedIn</a>. Have a moment from academic life that deserves a strip? <a href="mailto:noronhavaz@gmail.com?subject=Under%20Review%20idea">Send it to me</a>; I keep sources anonymous.</p>
 <p class="disclaimer">{DISCLAIMER}</p>
-<div class="links"><a href="{SHOP}" target="_blank" rel="noopener">&#128085; Under Review shop</a><a href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a><a href="/">ericvaz.com</a><a href="/under-review/">All episodes</a><a href="#top">Back to top</a></div>
+<div class="links"><a href="{SHOP}" target="_blank" rel="noopener">&#128085; Under Review shop</a><a href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a><a href="/under-review/licensing/">Licensing and commissions</a><a href="/">ericvaz.com</a><a href="/under-review/">All episodes</a><a href="#top">Back to top</a></div>
 </div></div></footer>'''
 
 
@@ -416,6 +443,7 @@ def build_index():
              f'<div class="btns"><a class="shop" href="{SHOP}" target="_blank" rel="noopener">&#128085; Buy the Under Review t-shirt</a>'
              '<a class="primary" href="https://calendly.com/eric-terrasignal/speaking-workshop-inquiry" target="_blank" rel="noopener">Invite Eric to speak</a>'
              '<a href="/speaking/">Speaking topics</a>'
+             '<a href="/under-review/licensing/">License or commission a strip</a>'
              '<a class="bmc" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a></div></div></aside>')
     body = []
     for e in reversed(EPS):
@@ -481,9 +509,94 @@ def build_episode(ep, prev, nxt):
 '''
     open(os.path.join(d, 'index.html'), 'w').write(page)
 
+ENQUIRY = 'mailto:noronhavaz@gmail.com?subject=Under%20Review%20licensing%20enquiry'
+
+LICENCES = [
+    ('A single strip', 'One existing strip for a presentation, a newsletter issue, or an event.', 'from $150'),
+    ('Department, centre, or faculty association', 'Twelve strips a year for your newsletter, website, and internal communications.', '$750 a year'),
+    ('Department, centre, or faculty association, every strip', 'All 52 weekly strips, delivered each Wednesday.', '$1,500 a year'),
+    ('Campus-wide', 'Every strip, for any unit of one university or college.', '$2,500 a year'),
+    ('National association or several institutions', 'Every strip, for your publications and your members.', 'from $4,000 a year'),
+    ('Publisher or company', 'Every strip, for your editorial and internal channels.', 'from $5,000 a year'),
+]
+
+COMMISSIONS = [
+    ('A strip for your association or conference', 'An original four-panel strip on your theme, yours to print, project, and share.', '$750'),
+    ('A strip for your company', 'An original four-panel strip for your campaign, newsletter, or event.', '$1,500'),
+    ('A three-strip campaign', 'Three original strips that run as a series.', '$4,000'),
+]
+
+
+def rate_table(caption, rows):
+    body = ''.join(f'<tr><td>{esc(a)}<small>{esc(b)}</small></td><td>{esc(c)}</td></tr>' for a, b, c in rows)
+    return f'<table class="rates"><thead><tr><th scope="col">{esc(caption)}</th><th scope="col">Fee (CAD)</th></tr></thead><tbody>{body}</tbody></table>'
+
+
+def build_licensing():
+    d = os.path.join(UR, 'licensing')
+    os.makedirs(d, exist_ok=True)
+    url = SITE + '/under-review/licensing/'
+    desc = ('License Under Review, the weekly comic strip about academic life, for your newsletter, association, '
+            'or campus, or commission an original strip for your conference or organization.')
+    welcome_img = ('<img src="/under-review/art/welcome.png" alt="The professor welcoming readers" />'
+                   if ART['welcome'] else '<img src="/under-review/professor-icon.png" alt="" />')
+    page = f"""{head('License or commission Under Review, by Eric Vaz', desc, url, SITE + '/under-review/og.jpg')}
+<body>
+{topbar()}
+<header class="mast" style="padding:34px 0 26px"><div class="wrap" style="grid-template-columns:1fr"><div>
+<div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; Licensing and commissions</div>
+<h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">License or commission Under Review</h1>
+<p class="sub">A weekly strip about academic life, ready for your readers.</p>
+</div></div></header>
+<section class="welcome"><div class="wrap">{welcome_img}<div>
+<span class="bubble">Reprints are available. No second round of review is required.</span>
+<p class="note">Under Review is a four-panel comic strip about the absurdities of academic life, from Reviewer 2 and committee meetings to grant deadlines and sabbaticals. A new strip appears every Wednesday.</p>
+</div></div></section>
+<main class="wrap"><div class="lic">
+<p class="lead">You can reprint the strip in your own publications under a licence, or commission an original strip drawn for your organization. Both are set out below, with fees in Canadian dollars.</p>
+<div class="frame sample"><img src="/under-review/samples/revise-and-resubmit.jpg" width="1442" height="1092" alt="Under Review, episode 1, Revise and Resubmit: the professor explains that the secret to an academic career is persistence, through rejection after rejection, until a paper is published and he celebrates by writing another one." loading="lazy" /></div>
+<p class="fine">Episode 1, Revise and Resubmit. <a href="/under-review/">Read every episode</a>.</p>
+
+<h2>Licences</h2>
+<p>A licence lets you reproduce existing strips in the newsletters, websites, presentations, and internal communications you name. Strips arrive by email in print and digital formats.</p>
+{rate_table('Licence', LICENCES)}
+<p class="fine">Fees are in Canadian dollars, plus applicable taxes. Non-profit academic publications can ask about editorial rates and a short trial.</p>
+
+<h2>Commissions</h2>
+<p>A commissioned strip is written and drawn for you, on your theme, with the same professor and the same pen-and-ink look.</p>
+{rate_table('Commission', COMMISSIONS)}
+<p class="fine">Each commission includes one round of revisions and the usage we agree on. A 50% deposit confirms the work. Advertising use is quoted separately.</p>
+
+<h2>What a licence covers</h2>
+<ul>
+<li>Reproduction is non-exclusive and limited to the channels named in the agreement.</li>
+<li>Each strip carries the credit &ldquo;Under Review by Eric Vaz&rdquo; and a link to the series.</li>
+<li>Copyright, the characters, and the Under Review name stay with me.</li>
+<li>Merchandise, advertising, changes to the artwork, and passing strips to third parties need a separate agreement.</li>
+</ul>
+
+<h2>Talks</h2>
+<p>I also speak on academic life, peer review, neurodivergence, and the future of work, and a talk can be paired with a strip drawn for your event. See the <a href="/speaking/">speaking topics</a>.</p>
+
+<div class="cta">
+<h2>Start with an email</h2>
+<p>Tell me who your readers are, where the strip would run, and how often. I reply with a short agreement and an invoice.</p>
+<div class="btns"><a class="primary" href="{ENQUIRY}">Email a licensing enquiry</a><a href="/under-review/">Read the strip</a></div>
+</div>
+
+<p class="fine" style="margin-top:30px">Under Review is my own work, offered through my private practice. I do not license or sell to students in my courses or to authors whose manuscripts I am handling as an editor.</p>
+</div></main>
+{footer()}
+{SCRIPT}
+</body>
+</html>
+"""
+    open(os.path.join(d, 'index.html'), 'w').write(page)
+
 
 if __name__ == '__main__':
     for i, e in enumerate(EPS):
         build_episode(e, EPS[i - 1] if i else None, EPS[i + 1] if i + 1 < len(EPS) else None)
     build_index()
+    build_licensing()
     print('built', len(EPS), 'episodes; art:', ART)
