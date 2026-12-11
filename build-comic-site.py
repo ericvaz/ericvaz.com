@@ -24,6 +24,8 @@ OLD = 'https://ericvaz.com'
 # (the form must accept a field called "email"). While it is empty, the
 # block offers the RSS feed and LinkedIn instead of an email box.
 SUBSCRIBE_ACTION = ''
+# The Substack sign-up form, shown in a frame when set.
+SUBSTACK = 'https://underreviewcomic.substack.com'
 LINKEDIN = 'https://www.linkedin.com/in/ericnvaz/'
 YOUTUBE = 'https://www.youtube.com/@underreviewbyericvaz'
 
@@ -33,7 +35,13 @@ SKIP = {'episodes.json', 'email-signature.png', 'signature-button.png'}
 
 
 def subscribe_block():
-    if SUBSCRIBE_ACTION:
+    if SUBSTACK:
+        text = 'One new strip a week, sent to your inbox the morning it comes out. No other email, and you can leave any time.'
+        form = ('<iframe src="%s/embed" title="Subscribe to Under Review by email" loading="lazy" '
+                'style="width:100%%;height:150px;border:0;background:transparent;margin-top:10px" frameborder="0" scrolling="no"></iframe>'
+                '<div class="btns"><a href="%s">Under Review TV on YouTube</a><a href="%s">Follow on LinkedIn</a>'
+                '<a href="/feed.xml">RSS feed</a></div>' % (SUBSTACK, YOUTUBE, LINKEDIN))
+    elif SUBSCRIBE_ACTION:
         text = 'One new strip a week, sent to your inbox the morning it comes out. No other email, and you can leave any time.'
         form = ('<form action="%s" method="post" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'
                 '<input type="email" name="email" required placeholder="you@university.edu" aria-label="Email address" '
