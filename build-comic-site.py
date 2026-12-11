@@ -3,7 +3,9 @@
 
 Run build-under-review.py first. This script copies the pages it wrote under
 /under-review/ to the root of a second site, rewrites the links, and adds a
-subscribe block, an RSS feed, a sitemap and the CNAME file.
+subscribe block, an RSS feed, a sitemap and the CNAME file. It then replaces
+those pages in this repo with redirects to the new site, so always run both
+scripts together.
 
     python3 build-under-review.py && python3 build-comic-site.py
 """
@@ -144,7 +146,25 @@ def write_extras(pages):
         '<a href="/">Read the latest strip</a>.</p></body></html>\n')
 
 
+def write_redirects(pages):
+    """Replace the old pages under ericvaz.com/under-review/ with redirects to the new site.
+
+    Images and other assets stay where they are, because emails and posts link to them.
+    """
+    for rel in pages:
+        target = NEW + '/' + rel.replace('index.html', '')
+        open(os.path.join(UR, rel), 'w').write(
+            '<!doctype html>\n<html lang="en"><head><meta charset="utf-8" />\n'
+            '<title>Under Review has moved</title>\n'
+            '<link rel="canonical" href="%s" />\n<meta name="robots" content="noindex" />\n'
+            '<meta http-equiv="refresh" content="0; url=%s" />\n'
+            '<script>location.replace(%s + location.hash)</script>\n</head>\n'
+            '<body><p>Under Review has moved to <a href="%s">underreviewcomic.com</a>.</p></body></html>\n'
+            % (target, target, json.dumps(target), target))
+
+
 if __name__ == '__main__':
     pages = copy_site()
     write_extras(pages)
+    write_redirects(pages)
     print('wrote %d pages to %s' % (len(pages), OUT))

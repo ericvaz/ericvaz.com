@@ -222,6 +222,24 @@
   }
   .nav-menu::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
   .has-menu:last-child .nav-menu, .has-menu.menu-right .nav-menu { left: auto; right: 0; }
+  .nav-ur a {
+    display: inline-flex; align-items: center; gap: 7px; background: #7a2e2e; color: #f5f1e8 !important;
+    border: 1px solid #1b2440; padding: 5px 14px 5px 8px; border-radius: 999px; opacity: 1 !important;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    box-shadow: 2px 2px 0 #1b2440; transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .nav-ur a img { width: 22px; height: 22px; border-radius: 50%; background: #f5f1e8; }
+  .nav-ur a:hover { transform: translate(-1px, -2px); box-shadow: 4px 4px 0 #1b2440; }
+  .ur-banner { display: none; }
+  @media (max-width: 1024px) {
+    .nav-ur { display: none; }
+    .ur-banner { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; padding: 9px 13px;
+      border-radius: 10px; background: #7a2e2e; color: #f5f1e8; border: 1px solid #1b2440;
+      text-decoration: none; font-size: 13px; line-height: 1.35; box-shadow: 3px 3px 0 #1b2440; }
+    .ur-banner img { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #f5f1e8; }
+    .ur-banner b { color: #ffdd00; }
+    .ur-banner span:last-child { margin-left: auto; flex: none; opacity: 0.85; }
+  }
   .nav-terra a {
     border: 1px solid var(--gold-deep, #8a6f1f); color: var(--gold-deep, #8a6f1f);
     padding: 7px 14px; border-radius: 999px; opacity: 1; font-size: 11px;
@@ -2368,6 +2386,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <li><a href="https://ericvazshow.substack.com/" target="_blank" rel="noopener">Substack &#8599;</a></li>
       </ul>
     </li>
+    <li class="nav-ur"><a href="https://underreviewcomic.com/" title="Under Review, my weekly comic strip about academic life"><img src="/under-review/professor-icon.png?v=2" alt="" width="22" height="22" />Under Review &#8599;</a></li>
     <li class="nav-terra"><a href="/terra/" title="Eric's retro System-7 desktop portfolio">Terra OS &#8599;</a></li>
   </ul>
 </nav>
@@ -2376,6 +2395,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
   <div class="hero-inner">
     <div class="hero-split">
       <div class="hero-text">
+        <a class="ur-banner" href="https://underreviewcomic.com/"><img src="/under-review/professor-icon.png?v=2" alt="" width="30" height="30" /><span>Read <b>Under Review</b>, my weekly comic strip about academic life</span><span>&#8599;</span></a>
         <div class="beta-banner" id="betaBanner">
           <a class="beta-link" href="https://testflight.apple.com/join/drXHZxnx" target="_blank" rel="noopener">
             <span class="beta-tag">Beta</span>
@@ -2400,7 +2420,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
           <a href="#engagement" class="btn btn-primary">Advisory &amp; Speaking</a>
           <a href="https://www.torontomu.ca/geography/people/faculty/vaz-eric/" target="_blank" rel="noopener" class="btn btn-ghost">Academic CV</a>
           <a href="#contact" class="btn btn-ghost">Contact</a>
-          <a href="/under-review/" class="btn btn-cartoon"><img src="/under-review/professor-icon.png?v=2" alt="" width="32" height="32" />Under Review</a>
+          <a href="https://underreviewcomic.com/" class="btn btn-cartoon"><img src="/under-review/professor-icon.png?v=2" alt="" width="32" height="32" />Under Review</a>
         </div>
 
         <div class="hero-meta">
