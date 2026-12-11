@@ -128,6 +128,16 @@ a{color:var(--burgundy)}
 .chips a{display:inline-flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--white);border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-family:var(--serif);font-size:15px;transition:transform .15s,box-shadow .15s}
 .chips a b{font-family:var(--sans);font-size:11px;color:var(--burgundy);letter-spacing:.08em}
 .chips a:hover{transform:translate(-1px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:0 0 20px;padding:0;list-style:none}
+.thumbs a{display:block;text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:16px;line-height:1.3}
+.thumbs a b{display:block;font-family:var(--sans);font-size:11px;color:var(--burgundy);letter-spacing:.08em}
+.thumbs img{display:block;width:100%;height:auto;border:2px solid var(--ink);background:var(--white);margin-bottom:8px;box-shadow:4px 4px 0 var(--parch)}
+.thumbs a:hover img{transform:translate(-1px,-2px);box-shadow:6px 6px 0 var(--navy)}
+.more{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}
+.more a{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 18px;color:var(--ink);background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.more a.hot{background:var(--burgundy);color:var(--paper)}
+.mast.slim{padding:26px 0 20px}.mast.slim .wrap{grid-template-columns:1fr;text-align:center}.mast.slim h1{margin:0 auto .1em}.mast.slim h1 img{max-width:440px;margin:0 auto}.mast.slim .by{margin:0}
+.play{padding:30px 0 10px;border-top:1px solid var(--ink);margin-top:34px}.play .wrap{display:flex;flex-direction:column;align-items:center;text-align:center}
 /* strips */
 .strip{padding:56px 0 50px;border-bottom:3px double var(--ink)}
 .strip:last-of-type{border-bottom:0}
@@ -331,7 +341,7 @@ def strip(ep, heading='h3', link=True):
     title = f'<a href="/under-review/{ep["slug"]}/">{esc(ep["title"])}</a>' if link else esc(ep['title'])
     trans = ''.join(f'<li>{esc(p["alt"])}</li>' for p in ep['panels'])
     return f'''<article class="strip" id="{ep['slug']}">
-  <div class="ep-head"><div><div class="ep-no">Episode {ep['n']:03d}</div><{heading}>{title}</{heading}></div><div class="ep-date">{esc(ep['date'])}</div></div>
+  <div class="ep-head"><div><div class="ep-no">Episode {ep['n']:03d}</div><{heading}>{title}</{heading}></div></div>
   <div class="frame"><div class="panels">{''.join(panels)}</div></div>
   <div class="strip-foot"><details class="transcript"><summary>Read the transcript</summary><ol>{trans}</ol></details>{share_bar(ep)}</div>
 </article>'''
@@ -341,7 +351,8 @@ SHOP = 'https://eric-vaz-shop.fourthwall.com/'
 DISCLAIMER = ('Under Review is satire. The professor, his colleagues and every situation in these strips are fictional, '
               'and any resemblance to real people, journals, committees or institutions is coincidental. '
               'The views expressed are my own and do not represent my employer or any journal '
-              'or organization I am affiliated with. Strips are written by me and illustrated with AI assistance.')
+              'or organization I am affiliated with. '
+              '&copy; 2026 Eric Vaz. All rights reserved.')
 
 SCRIPT = '''<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged panel"><button type="button" id="lbx">Close</button><img alt="" id="lbi" /></div>
 <div class="toast" id="toast" role="status">Successfully disseminated.</div>
@@ -420,7 +431,7 @@ def head(title, desc, url, image):
 
 def topbar():
     return ('<div class="topbar" id="top"><div class="wrap"><a href="/">Eric Vaz &middot; Home</a>'
-            '<nav><a href="/under-review/#episodes">Archive</a><a href="/under-review/#about">About</a><a class="lic-link" href="/under-review/licensing/">Licensing</a>'
+            '<nav><a href="/under-review/archive/">Archive</a><a href="/under-review/#about">About</a><a class="lic-link" href="/under-review/licensing/">Licensing</a>'
             f'<a class="shop" href="{SHOP}" target="_blank" rel="noopener"><span aria-hidden="true">&#128085;</span><span class="long">Buy the t-shirt</span><span class="short">Shop</span></a>'
             '<a class="coffee" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">'
             '<span aria-hidden="true">&#9749;</span><span class="long">Buy the professor a coffee</span><span class="short">Coffee</span></a></nav></div></div>')
@@ -430,9 +441,9 @@ def footer():
     img = '<img src="/under-review/art/footer.png" alt="The professor asleep at his desk on a stack of papers" loading="lazy" />' if ART['footer'] else '<div></div>'
     return f'''<footer id="about"><div class="wrap">{img}<div>
 <h4>Under Review</h4>
-<p>A comic strip about academic life, by Eric Vaz. New episodes most weeks, also on <a href="https://www.linkedin.com/in/ericnvaz/" target="_blank" rel="noopener">LinkedIn</a>. Have a moment from academic life that deserves a strip? <a href="mailto:noronhavaz@gmail.com?subject=Under%20Review%20idea">Send it to me</a>; I keep sources anonymous.</p>
-<p class="disclaimer">{DISCLAIMER}</p>
-<div class="links"><a href="{SHOP}" target="_blank" rel="noopener">&#128085; Under Review shop</a><a href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a><a href="/under-review/licensing/">Licensing and commissions</a><a href="/">ericvaz.com</a><a href="/under-review/">All episodes</a><a href="#top">Back to top</a></div>
+<p>A comic strip about academic life, by Eric Vaz. Have a moment that deserves a strip? <a href="mailto:noronhavaz@gmail.com?subject=Under%20Review%20idea">Send it to me</a>. I keep sources anonymous.</p>
+<p class="disclaimer">{DISCLAIMER} <a href="/under-review/about/">About and legal</a>.</p>
+<div class="links"><a href="{SHOP}" target="_blank" rel="noopener">&#128085; Under Review shop</a><a href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a><a href="/under-review/licensing/">Licensing and commissions</a><a href="/">ericvaz.com</a><a href="/under-review/archive/">All episodes</a><a href="#top">Back to top</a></div>
 </div></div></footer>'''
 
 
@@ -474,20 +485,40 @@ def build_index():
     archive = ('<div class="archive"><img src="/under-review/art/archive.png" alt="The professor peering over a tall pile of manuscripts" loading="lazy" />'
                '<div class="between"><span class="bubble">That is every episode so far. The rest are still under review.</span></div></div>'
                if ART['archive'] else '')
+    thumbs = ''.join(
+        f'<li><a href="/under-review/{e["slug"]}/"><img src="{e["panels"][0]["src"]}" alt="" loading="lazy" /><b>{e["n"]:03d}</b>{esc(e["title"])}</a></li>'
+        for e in list(reversed(EPS))[1:4])
     page = f'''{head('Under Review, a comic strip by Eric Vaz', desc, SITE + '/under-review/', og)}
 <body>
 {topbar()}
-<header class="mast"><span class="halftone a"></span><span class="halftone b"></span><div class="wrap"><div>
-<div class="kicker">The lighter side of academia</div>
+<header class="mast slim"><div class="wrap"><div>
 <h1><img src="/under-review/art/title.png" alt="Under Review" width="1400" height="300" /></h1>
 <p class="sub">The absurdities of academic life.</p>
-<p class="by">A comic strip by Eric Vaz &middot; {len(EPS)} episodes and counting</p>
-<span class="bubble">Everything on this page is subject to revision.</span>
-</div>{mast_art}</div></header>
-<section class="welcome"><div class="wrap">{welcome_img}<div>
-<span class="bubble">Welcome. Each week I report, with complete sincerity, from inside the university. Peer review is ongoing.</span>
-<p class="note">Start with the latest episode, <a href="#{latest['slug']}">{esc(latest['title'])}</a>, or pick one below. Every strip has its own link, so you can share the one that hits closest to home.</p>
-</div></div></section>
+<p class="by">A comic strip by Eric Vaz</p>
+</div></div></header>
+<main class="wrap" id="latest">
+{strip(latest, heading='h2')}
+</main>
+<section class="index"><div class="wrap"><h2>Earlier episodes</h2><ul class="thumbs">{thumbs}</ul>
+<p class="more"><a href="/under-review/archive/">All {len(EPS)} episodes</a><a class="hot" href="/under-review/next-generation/">Students and graduates: get featured, free</a></p></div></section>
+<section class="play"><div class="wrap">{mast_art}</div></section>
+{footer()}
+{SCRIPT}
+</body>
+</html>
+'''
+    open(os.path.join(UR, 'index.html'), 'w').write(page)
+
+    d = os.path.join(UR, 'archive')
+    os.makedirs(d, exist_ok=True)
+    page = f'''{head('Every episode of Under Review, by Eric Vaz', desc, SITE + '/under-review/archive/', og)}
+<body>
+{topbar()}
+<header class="mast" style="padding:34px 0 26px"><div class="wrap" style="grid-template-columns:1fr"><div>
+<div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; Archive</div>
+<h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">Every episode</h1>
+<p class="sub">{len(EPS)} episodes and counting, newest first.</p>
+</div></div></header>
 <section class="index"><div class="wrap"><h2>Previously published findings</h2><ul class="chips">{chips}</ul></div></section>
 <main class="wrap" id="episodes">
 {''.join(body)}
@@ -498,7 +529,7 @@ def build_index():
 </body>
 </html>
 '''
-    open(os.path.join(UR, 'index.html'), 'w').write(page)
+    open(os.path.join(d, 'index.html'), 'w').write(page)
 
 
 def build_episode(ep, prev, nxt):
@@ -508,7 +539,7 @@ def build_episode(ep, prev, nxt):
     desc = f"Episode {ep['n']} of Under Review, a comic strip about academic life by Eric Vaz."
     nav = '<div class="single-nav">'
     nav += f'<a href="/under-review/{prev["slug"]}/">&larr; Episode {prev["n"]}: {esc(prev["title"])}</a>' if prev else '<span></span>'
-    nav += f'<a href="/under-review/{nxt["slug"]}/">Episode {nxt["n"]}: {esc(nxt["title"])} &rarr;</a>' if nxt else '<a href="/under-review/">All episodes &rarr;</a>'
+    nav += f'<a href="/under-review/{nxt["slug"]}/">Episode {nxt["n"]}: {esc(nxt["title"])} &rarr;</a>' if nxt else '<a href="/under-review/archive/">All episodes &rarr;</a>'
     nav += '</div>'
     page = f'''{head(f"{ep['title']}, Under Review episode {ep['n']}, by Eric Vaz", desc, ep_url(ep), og)}
 <body>
@@ -565,19 +596,18 @@ def build_licensing():
 <header class="mast" style="padding:34px 0 26px"><div class="wrap" style="grid-template-columns:1fr"><div>
 <div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; Licensing and commissions</div>
 <h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">License or commission Under Review</h1>
-<p class="sub">A weekly strip about academic life, ready for your readers.</p>
+<p class="sub">Reprint the strip, or have one drawn for your organization.</p>
 </div></div></header>
 <section class="welcome"><div class="wrap">{welcome_img}<div>
 <span class="bubble">Reprints are available. No second round of review is required.</span>
-<p class="note">Under Review is a four-panel comic strip about the absurdities of academic life, from Reviewer 2 and committee meetings to grant deadlines and sabbaticals. A new strip appears every Wednesday.</p>
+
 </div></div></section>
 <main class="wrap"><div class="lic">
-<p class="lead">You can reprint the strip in your own publications under a licence, or commission an original strip drawn for your organization. Both are set out below, with fees in Canadian dollars.</p>
 <div class="frame sample"><img src="/under-review/samples/revise-and-resubmit.jpg" width="1442" height="1092" alt="Under Review, episode 1, Revise and Resubmit: the professor explains that the secret to an academic career is persistence, through rejection after rejection, until a paper is published and he celebrates by writing another one." loading="lazy" /></div>
 <p class="fine">Episode 1, Revise and Resubmit. <a href="/under-review/">Read every episode</a>.</p>
 
 <h2>Licences</h2>
-<p>A licence lets you reproduce existing strips in the newsletters, websites, presentations, and internal communications you name. Strips arrive by email in print and digital formats.</p>
+<p>A licence lets you reprint existing strips in the channels you name. Strips arrive by email, in print and digital formats.</p>
 {rate_table('Licence', LICENCES)}
 <p class="fine">Fees are in Canadian dollars, plus applicable taxes. Non-profit academic publications can ask about editorial rates and a short trial.</p>
 
@@ -595,15 +625,15 @@ def build_licensing():
 </ul>
 
 <h2>Talks</h2>
-<p>I also speak on academic life, peer review, neurodivergence, and the future of work, and a talk can be paired with a strip drawn for your event. See the <a href="/speaking/">speaking topics</a>.</p>
+<p>I also give talks, and a talk can come with a strip drawn for your event. See the <a href="/speaking/">speaking topics</a>.</p>
 
 <div class="cta">
 <h2>Start with an email</h2>
 <p>Tell me who your readers are, where the strip would run, and how often. I reply with a short agreement and an invoice.</p>
-<div class="btns"><a class="primary" href="{ENQUIRY}">Email a licensing enquiry</a><a href="/under-review/">Read the strip</a></div>
+<div class="btns"><a class="primary" href="{ENQUIRY}">Email me about a licence</a><a href="/under-review/">Read the strip</a></div>
 </div>
 
-<p class="fine" style="margin-top:30px">Under Review is my own work, offered through my private practice. I do not license or sell to students in my courses or to authors whose manuscripts I am handling as an editor.</p>
+<p class="fine" style="margin-top:30px">Under Review is my own work, offered through my private practice. The strips are written by me and illustrated with AI assistance. I do not license or sell to students in my courses or to authors whose manuscripts I am handling as an editor.</p>
 </div></main>
 {footer()}
 {SCRIPT}
@@ -614,7 +644,7 @@ def build_licensing():
 
 
 NG_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSefnZRyULxjCtBv4z_soWRUwYzLdo_kkbpTOE6yig-fU93yTw/formResponse'
-NG_CONSENT = 'v2 2026-12-11 LinkedIn photo'
+NG_CONSENT = 'v3 2026-12-11 AI tools, LinkedIn photo only'
 
 
 def build_next_generation():
@@ -630,21 +660,22 @@ def build_next_generation():
 <div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; The Next Generation</div>
 <h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">Let us get you noticed</h1>
 <p class="sub">Talent should not need a 47-page CV to get noticed.</p>
-<p style="margin:18px 0 0"><a href="#apply" style="font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;color:var(--paper);background:var(--navy);box-shadow:3px 3px 0 var(--ink);display:inline-block">Apply now</a></p>
+<p style="margin:18px 0 0"><a href="#apply" style="font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;color:var(--paper);background:var(--navy);box-shadow:3px 3px 0 var(--ink);display:inline-block">Apply, it is free</a></p>
 </div></div></header>
 <main class="wrap"><div class="lic">
 <div class="frame sample"><img src="/under-review/art/next-generation.jpg" width="1448" height="1086" alt="The professor tells a student holding a one-page CV, beside a towering stack of paper, that talent should not need a 47-page CV to get noticed. He then makes a heart with his hands and says: one talent every week, let us get you noticed." /></div>
-<p class="lead" style="margin-top:26px">I pick one student or recent graduate who is looking for their next step, draw them as an Under Review cartoon, and introduce them to the readers of the strip, most of whom are professors, researchers, and people who hire. The strip drew close to 150,000 views on LinkedIn in the past four weeks, and a single episode passed 100,000 on its own.</p>
-<p>The Next Generation starts as a pilot, with one person featured a month in January, February, and March 2027. If the pilot goes well, the feature becomes weekly, as the professor promises above.</p>
+<p class="lead" style="margin-top:26px">Each month I pick one student or recent graduate, draw them as an Under Review cartoon, and introduce them to my readers. My posts drew close to 150,000 views on LinkedIn in the past four weeks, and one episode passed 100,000.</p>
+<p>This is a pilot, with one person a month in January, February, and March 2027. It goes weekly if it works.</p>
 
 <h2>How it works</h2>
 <ul>
-<li>You fill in the form below and tell me, in up to 200 words, why Under Review should feature you.</li>
-<li>I choose one person a month during the pilot, for what they have done, how they tell it, and what they are looking for.</li>
-<li>If I choose you, I draw your cartoon from the photograph on your LinkedIn profile, and send you the cartoon and the text for approval. You have nothing to upload.</li>
-<li>Once you approve, the feature appears here and on LinkedIn with a link to your profile.</li>
+<li>Fill in the form and tell me, in up to 200 words, why I should feature you.</li>
+<li>I choose one person a month, for what they have done, how they tell it, and what they want next.</li>
+<li>I draw the cartoon from your LinkedIn photo. You upload nothing.</li>
+<li>You approve the cartoon and the text before anything is posted.</li>
+<li>The feature runs here and on LinkedIn, with a link to your profile.</li>
 </ul>
-<p>Applying is free, and so is being featured. Undergraduates, graduate students, postdoctoral fellows, and graduates of the last two years are welcome, from any field and any country, provided you are 18 or older.</p>
+<p>Applying is free, and so is being featured. Open to undergraduates, graduate students, postdoctoral fellows, and graduates of the last two years, in any field and any country. You must be 18 or older.</p>
 
 <h2 id="apply">Apply</h2>
 <form class="ng-form" id="ngf" action="{NG_FORM}" method="post" target="ngsink" novalidate>
@@ -661,7 +692,7 @@ def build_next_generation():
 <label for="ng6">Why should Under Review feature you? <small>(up to 200 words)</small></label>
 <textarea id="ng6" name="entry.586325945" required></textarea>
 <div class="count" id="ngc">0 of 200 words</div>
-<label class="check"><input type="checkbox" id="ng7" required /><span>I am 18 or older. If I am selected, I agree that Under Review may draw an AI-assisted cartoon of me from the photograph on my LinkedIn profile, and publish the cartoon, my name, a short profile, and my LinkedIn link on this website and on its social media channels, once I have approved them.</span></label>
+<label class="check"><input type="checkbox" id="ng7" required /><span>I am 18 or older. By applying, I give Eric Vaz permission, if I am selected, to use AI tools to create my cartoon from my LinkedIn profile photograph, to write a short profile from this application, and to edit both. Only my profile photograph is used for the drawing, and only to capture my likeness and expression. Nothing is published until I approve it. Once I approve, Under Review may publish the cartoon, my name, the profile, and my LinkedIn link on this website and on its social media channels.</span></label>
 <input type="hidden" name="entry.109249950" id="ng8" value="" />
 <input class="hp" type="text" id="ng9" tabindex="-1" autocomplete="off" aria-hidden="true" />
 <div class="err" id="nge" role="alert"></div>
@@ -674,15 +705,15 @@ def build_next_generation():
 <div class="btns"><a class="primary" href="/under-review/">Read the strip</a></div>
 </div>
 
-<h2>What happens to your information</h2>
+<h2>Your information</h2>
 <ul>
-<li>Your application is read only by me and is never published. Only the person selected is featured, and only after approving the cartoon and the text.</li>
-<li>I use a LinkedIn profile photograph only for the person selected, only to draw the cartoon, and I keep no copy once the cartoon is approved.</li>
-<li>Applications that are not selected are deleted after twelve months. You can ask me to delete yours sooner.</li>
-<li>If you are featured and later want the feature taken down, I remove it from this website and from my own channels. Copies shared by other people may stay online.</li>
+<li>Only I read your application, and it is never published.</li>
+<li>I use a LinkedIn photo only for the person selected, only to draw the cartoon. I keep no copy once it is approved.</li>
+<li>Applications not selected are deleted after twelve months, or sooner if you ask.</li>
+<li>If you are featured and want it taken down, I remove it from this site and my own channels. Copies shared by others may stay online.</li>
 </ul>
 
-<p class="fine" style="margin-top:30px">Under Review: The Next Generation is my own independent initiative. It is not affiliated with or endorsed by any university, and a feature is not a job offer or a promise of employment. To keep the selection fair, I do not feature students who are currently in my courses or under my supervision.</p>
+<p class="fine" style="margin-top:30px">This is my own project and is not affiliated with or endorsed by any university. A feature is not a job offer or a promise of employment. I do not feature students in my courses or under my supervision.</p>
 </div></main>
 {footer()}
 {SCRIPT}
@@ -718,9 +749,9 @@ document.getElementById('ngsink').addEventListener('load',function(){{
 PAY_SPOTLIGHT = ''
 PAY_STRIP = ''
 STUDIO = [
-    ('A personal cartoon', 'You, or someone you want to celebrate, drawn as an Under Review character in one panel, ready to print and frame.', '$295'),
-    ('A personal four-panel strip', 'A full Under Review strip that tells a funny true story about one person: a thesis defence, a retirement, a first grant, a new job.', '$595'),
-    ('A date of your choice', 'Work is normally delivered in the next open week. A fixed date, such as a convocation or a retirement party, adds 25%.', '+25%'),
+    ('A personal cartoon', 'One person in one panel, ready to print and frame.', '$295'),
+    ('A personal four-panel strip', 'A funny true story about one person, in four panels.', '$595'),
+    ('A date of your choice', 'Delivery is normally the next open week. A set date, such as a convocation, adds 25%.', '+25%'),
 ]
 
 
@@ -731,39 +762,100 @@ def build_studio():
     desc = ('Commission a personal Under Review cartoon or a four-panel strip about a graduate, a colleague, '
             'a supervisor, or yourself, drawn by Eric Vaz.')
     enquiry = ENQUIRY.replace('licensing%20enquiry', 'personal%20cartoon')
-    def pay(link, label):
-        return f'<a class="primary" href="{link}">{label}</a>' if link else f'<a class="primary" href="{enquiry}">{label} by email</a>'
+    def pay(link, label, subject):
+        mail = enquiry.replace('personal%20cartoon', subject)
+        return f'<a class="primary" href="{link}">{label}</a>' if link else f'<a class="primary" href="{mail}">{label}</a>'
     page = f"""{head('Under Review Studio: personal cartoons and strips', desc, url, SITE + '/under-review/og.jpg')}
 <body>
 {topbar()}
 <header class="mast" style="padding:34px 0 26px"><div class="wrap" style="grid-template-columns:1fr"><div>
 <div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; Studio</div>
 <h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">Put someone in the strip</h1>
-<p class="sub">A personal cartoon or a full strip, for a graduation, a defence, a retirement, or a new hire.</p>
+<p class="sub">A cartoon or a full strip as a gift, for a graduation, a defence, a retirement, or a new hire.</p>
 </div></div></header>
 <main class="wrap"><div class="lic">
-<p class="lead">A commission suits a department celebrating its graduates, a supervisor marking the day a student finally submitted, or a family with its first doctor in the house. I draw the person in the same pen-and-ink style as the weekly strip, and the piece is theirs to print, frame, and share.</p>
+<p class="lead">The person is drawn in the same pen-and-ink style as the weekly strip, with AI-assisted illustration that I direct and finish myself. The piece is theirs to print, frame, and share.</p>
 {rate_table('Personal commission', STUDIO)}
-<p class="fine">Fees are in Canadian dollars, plus applicable taxes. I take one cartoon and one strip a week, so places are booked in the order payments arrive.</p>
+<p class="fine">Fees are in Canadian dollars, plus applicable taxes. I take one cartoon and one strip a week, booked in the order payments arrive.</p>
 
 <h2>How it works</h2>
 <ul>
-<li>You pay to book the next open place, then send me a photograph and a few lines about the person. For a strip, you also send the story.</li>
-<li>I send the drawing for approval, with one round of changes included.</li>
-<li>You receive print and screen files, yours to frame, give, and share.</li>
-<li>If I cannot take the work, I refund the payment in full.</li>
+<li>You pay to book the next open place, then send a photograph and a few lines about the person. For a strip, send the story too.</li>
+<li>I send the drawing for approval. One round of changes is included.</li>
+<li>You get print and screen files.</li>
+<li>If I cannot take the work, I refund you in full.</li>
 </ul>
 
 <div class="cta">
 <h2>Book a place</h2>
-<p>{'Payment is by card through Stripe. I write to you within two working days to collect the photograph and the details.' if PAY_SPOTLIGHT and PAY_STRIP else 'Write to me with the occasion and the date. I reply within two working days with the next open place and a payment link.'}</p>
-<div class="btns">{pay(PAY_SPOTLIGHT, 'Book a personal cartoon, $295')}{pay(PAY_STRIP, 'Book a four-panel strip, $595')}<a href="{enquiry}">Ask about a fixed date</a></div>
+<p>{'Payment is by card through Stripe. I write to you within two working days to collect the photograph and the details.' if PAY_SPOTLIGHT and PAY_STRIP else 'Email me the occasion and the date. I reply within two working days with the next open place and a payment link.'}</p>
+<div class="btns">{pay(PAY_SPOTLIGHT, 'Book a cartoon, $295', 'personal%20cartoon')}{pay(PAY_STRIP, 'Book a strip, $595', 'personal%20strip')}</div>
 </div>
 
-<h2>For departments, associations, and employers</h2>
-<p>A strip for a whole graduating class, an award, or a conference is a commission under an organizational licence. Fees for those are on the <a href="/under-review/licensing/">licensing and commissions</a> page.</p>
+<h2>Ordering for an organization?</h2>
+<p>A strip for a graduating class, an award, or a conference needs an organizational licence. See <a href="/under-review/licensing/">licensing and commissions</a>.</p>
 
-<p class="fine" style="margin-top:30px">A personal commission is a drawing made as a gift or a keepsake. It does not include promotion on my channels, and it is separate from <a href="/under-review/next-generation/">The Next Generation</a>, whose selection is free, made on merit, and cannot be bought. The personal-use licence covers printing and sharing by the person drawn and the buyer; advertising and merchandise need a separate agreement. Under Review is my own work, offered through my private practice, and I do not take commissions from students in my courses or under my supervision.</p>
+<p class="fine" style="margin-top:30px">A personal commission is a gift or a keepsake, with no promotion on my channels. <a href="/under-review/next-generation/">The Next Generation</a> is separate, free, chosen on merit, and cannot be bought. The personal-use licence covers printing and sharing by the buyer and the person drawn. Advertising and merchandise need a separate agreement. Under Review is my own work, offered through my private practice. I do not take commissions from students in my courses or under my supervision.</p>
+</div></main>
+{footer()}
+{SCRIPT}
+</body>
+</html>
+"""
+    open(os.path.join(d, 'index.html'), 'w').write(page)
+
+
+def build_about():
+    d = os.path.join(UR, 'about')
+    os.makedirs(d, exist_ok=True)
+    url = SITE + '/under-review/about/'
+    desc = 'About Under Review, the comic strip by Eric Vaz: ownership, copyright, fictional characters, and whose views these are.'
+    page = f"""{head('About Under Review and legal notice', desc, url, SITE + '/under-review/og.jpg')}
+<body>
+{topbar()}
+<header class="mast" style="padding:34px 0 26px"><div class="wrap" style="grid-template-columns:1fr"><div>
+<div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; About</div>
+<h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">About</h1>
+<p class="sub">Who makes the strip, why, and the small print.</p>
+</div></div></header>
+<main class="wrap"><div class="lic">
+<img src="/under-review/art/professor-heart.jpg" width="650" height="511" alt="The professor smiling and making a heart with his hands" style="display:block;width:min(100%,360px);height:auto;margin:0 auto 6px;mix-blend-mode:multiply" />
+<h2 style="margin-top:14px">Hello</h2>
+<p class="lead">I'm Eric Vaz, Comedian-in-Chief of Under Review.</p>
+<p>I started this strip during a hard stretch in my own academic life, and found that a smile, a laugh, and a little hope did more for me than most remedies.</p>
+<p>I love academia, the generous people in it, and the joy of learning something new. Under Review teases a world I care about.</p>
+<p>I am also autistic. I tend to notice what others take for granted, and many of these strips begin with exactly those observations.</p>
+<p>I hope they make you smile, remind you that you are in good company, and brighten someone else's day.</p>
+<p><em>Support neurodivergence. Give your students hope and the opportunity to grow. Always.</em></p>
+
+<h2>The small print</h2>
+<p>Under Review is a comic strip about academic life, written and published by Eric Vaz. It is a personal creative project.</p>
+
+<h2>Ownership and copyright</h2>
+<p>&copy; 2026 Eric Vaz. All rights reserved. The Under Review name and title lettering, the Professor and the other characters, the scripts, the strips, and the contents of this website belong to Eric Vaz.</p>
+<ul>
+<li>You are welcome to share a link to any strip, or to repost a whole, unaltered strip on social media with the credit &ldquo;Under Review by Eric Vaz&rdquo; and a link to this site.</li>
+<li>Any other use needs my written permission. That includes reprinting in a publication, newsletter, or presentation, commercial or promotional use, merchandise, editing or adapting a strip or a character, and use in training or building software or artificial intelligence systems.</li>
+<li>Licences are described on the <a href="/under-review/licensing/">licensing</a> page.</li>
+</ul>
+
+<h2>Fiction and satire</h2>
+<p>Under Review is a work of satire and fiction. The Professor, his colleagues, his students, and every name, journal, committee, institution, and event in the strips are invented. Any resemblance to actual persons, living or dead, or to actual organizations or events is coincidental and unintended.</p>
+<p>There are two exceptions. I sometimes appear in the strip as a cartoon of myself, and people featured in <a href="/under-review/next-generation/">The Next Generation</a> or drawn on commission are real people who are shown with their consent.</p>
+
+<h2>Views and affiliation</h2>
+<p>The opinions and content on this website are mine alone. They do not represent the views of my employer, or of any university, journal, publisher, professional association, or other organization I work with or belong to. Under Review is not affiliated with, sponsored by, or endorsed by any of them, and it is produced on my own time and with my own resources.</p>
+
+<h2>How the strips are made</h2>
+<p>The characters, the writing, and the ideas are my own. I use digital tools, including artificial intelligence, to help illustrate, animate, and refine the strips, and I direct and edit every one.</p>
+
+<h2>No advice, no warranty</h2>
+<p>The strips are humour. Nothing on this website is professional, academic, legal, or career advice, and the website is provided as it is, without warranties of any kind. Links to other websites are offered for convenience, and I am not responsible for their content.</p>
+
+<h2>Corrections and removal</h2>
+<p>If you believe something here infringes your rights or concerns you personally, <a href="{ENQUIRY.replace('licensing%20enquiry', 'notice')}">write to me</a> and I will look at it promptly.</p>
+
+<p class="fine" style="margin-top:30px">This notice is governed by the laws of Ontario and the federal laws of Canada that apply there. Last updated December 2026.</p>
 </div></main>
 {footer()}
 {SCRIPT}
@@ -780,4 +872,5 @@ if __name__ == '__main__':
     build_licensing()
     build_next_generation()
     build_studio()
+    build_about()
     print('built', len(EPS), 'episodes; art:', ART)

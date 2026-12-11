@@ -37,7 +37,7 @@ JUMP_CSS = ('<style>.jump{border-bottom:1.5px solid var(--ink);background:var(--
             'html{scroll-behavior:smooth}#latest,#episodes,#subscribe,#apply{scroll-margin-top:70px}'
             '@media(max-width:760px){.jump .wrap{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.jump a{font-size:11.5px;padding:4px 10px;white-space:nowrap;flex:none}}</style>')
 
-MOBILE_CSS = ('<style>.topbar a.brand{white-space:nowrap;font-weight:700}'
+MOBILE_CSS = ('<style>.topbar a.brand{white-space:nowrap;font-weight:700;margin-right:18px}.topbar nav a{white-space:nowrap}'
               '@media(max-width:760px){.topbar .wrap{letter-spacing:.08em}.topbar nav{gap:10px}'
               '.topbar a.shop,.topbar a.coffee{font-size:14px;padding:2px 8px 1px;box-shadow:2px 2px 0 var(--ink)}'
               '#subscribe .wrap{padding-left:16px;padding-right:16px}}'
@@ -51,11 +51,10 @@ SKIP = {'episodes.json', 'email-signature.png', 'signature-button.png'}
 
 def subscribe_block():
     if SUBSTACK:
-        text = 'One new strip a week, sent to your inbox the morning it comes out. No other email, and you can leave any time.'
+        text = 'One strip in your inbox every Wednesday morning. No other email, and you can leave any time.'
         form = ('<iframe src="%s/embed" title="Subscribe to Under Review by email" loading="lazy" '
                 'style="width:100%%;height:150px;border:0;background:transparent;margin-top:10px" frameborder="0" scrolling="no"></iframe>'
-                '<div class="btns"><a href="%s">Under Review TV on YouTube</a><a href="%s">Follow on LinkedIn</a>'
-                '<a href="/feed.xml">RSS feed</a></div>' % (SUBSTACK, YOUTUBE, LINKEDIN))
+                % SUBSTACK)
     elif SUBSCRIBE_ACTION:
         text = 'One new strip a week, sent to your inbox the morning it comes out. No other email, and you can leave any time.'
         form = ('<form action="%s" method="post" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'
@@ -82,27 +81,21 @@ def rewrite(text, is_home):
     text = text.replace('"/under-review/', '"/')
     # top bar: this site's own name as the home link, and a tighter bar on phones
     text = text.replace('<a href="%s/">Eric Vaz &middot; Home</a>' % OLD, '<a class="brand" href="/">Under Review</a>', 1)
-    text = text.replace('<a href="/#episodes">Archive</a>', '<a class="lic-link" href="/#episodes">Archive</a>', 1)
+    text = text.replace('<a href="/archive/">Archive</a>', '<a class="lic-link" href="/archive/">Archive</a>', 1)
     text = text.replace('</head>', MOBILE_CSS + '</head>', 1)
     text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
-                        '<a href="/licensing/">Licensing and commissions</a> · <a href="%s/">ericvaz.com</a>' % OLD, 1)
+                        '<a href="/licensing/">Licensing and commissions</a>', 1)
     text = text.replace('<a class="lic-link" href="/licensing/">Licensing</a>',
-                        '<a class="lic-link" href="/licensing/">Licensing</a><a href="/#subscribe">Subscribe</a>', 1)
+                        '<a class="lic-link" href="/next-generation/">Next Generation</a><a class="lic-link" href="/studio/">Studio</a>'
+                        '<a href="/#subscribe">Subscribe</a>', 1)
     text = text.replace('<a href="/#about">About</a>', '', 1)
     text = text.replace('</head>', '<link rel="alternate" type="application/rss+xml" title="Under Review" href="/feed.xml" />\n</head>', 1)
     text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
                         '<a href="/licensing/">Licensing and commissions</a> · <a href="%s">YouTube</a>' % YOUTUBE, 1)
-    # quick links under the top bar, so nobody has to scroll to find a section
-    jump = ('<nav class="jump" aria-label="Sections"><div class="wrap">'
-            '<a href="/#latest">Latest strip</a><a href="/#episodes">All episodes</a>'
-            '<a class="hot" href="/next-generation/">The Next Generation</a>'
-            '<a href="/studio/">Personal cartoons</a><a href="/licensing/">Licensing</a><a href="/#subscribe">Subscribe</a></div></nav>')
-    text = text.replace('<header class="mast"', jump + '<header class="mast"', 1)
     text = text.replace('</head>', JUMP_CSS + '</head>', 1)
     text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
-                        '<a href="/next-generation/">The Next Generation</a> · <a href="/licensing/">Licensing and commissions</a>', 1)
+                        '<a href="/next-generation/">The Next Generation</a> · <a href="/studio/">Studio</a> · <a href="/licensing/">Licensing and commissions</a>', 1)
     if is_home:
-        text = text.replace('<section class="welcome"', '<section id="latest" class="welcome"', 1)
         marker = '<section class="index">'
         assert marker in text, 'home page layout changed'
         text = text.replace(marker, subscribe_block() + marker, 1)
