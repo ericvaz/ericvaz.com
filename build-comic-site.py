@@ -47,6 +47,32 @@ YOUTUBE = 'https://www.youtube.com/@underreviewbyericvaz'
 EPS = sorted(json.load(open(os.path.join(UR, 'episodes.json'))), key=lambda e: e['n'])
 KEEP = ('.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico')
 SKIP = {'episodes.json', 'email-signature.png', 'signature-button.png'}
+# Google Search Console ownership file (same Google account as ericvaz.com).
+GOOGLE_VERIFY = 'google77091f53ac4d8351.html'
+BY_SLUG = {e['slug']: e for e in EPS}
+
+
+def structured_data(rel):
+    """JSON-LD so search engines can read the series and each strip."""
+    author = {'@type': 'Person', 'name': 'Eric Vaz', 'url': OLD + '/'}
+    series = {'@type': 'ComicSeries', 'name': 'Under Review', 'url': NEW + '/'}
+    slug = os.path.dirname(rel)
+    if rel == 'index.html':
+        data = {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Under Review', 'url': NEW + '/',
+                'description': 'A comic strip about the absurdities of academic life, by Eric Vaz.',
+                'inLanguage': 'en', 'author': author,
+                'about': dict(series, author=author, genre='Humour')}
+    elif slug in BY_SLUG:
+        e = BY_SLUG[slug]
+        data = {'@context': 'https://schema.org', '@type': 'ComicStory', 'name': e['title'],
+                'headline': '%s, Under Review episode %d' % (e['title'], e['n']),
+                'url': '%s/%s/' % (NEW, slug), 'position': e['n'], 'inLanguage': 'en',
+                'author': author, 'creator': author, 'isPartOf': series, 'genre': 'Humour',
+                'image': [NEW + p['src'] for p in e['panels']],
+                'text': ' '.join(p['alt'] for p in e['panels'])}
+    else:
+        return ''
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
 
 
 def subscribe_block():
@@ -72,7 +98,8 @@ def subscribe_block():
             '<h2>Get the strip every Wednesday</h2><p>' + text + '</p>' + form + '</div></div></section>\n')
 
 
-def rewrite(text, is_home):
+def rewrite(text, rel):
+    is_home = rel == 'index.html'
     text = text.replace('href="/"', 'href="%s/"' % OLD)
     text = text.replace('href="/speaking/"', 'href="%s/speaking/"' % OLD)
     text = text.replace(OLD + '/under-review/', NEW + '/')
@@ -93,6 +120,8 @@ def rewrite(text, is_home):
     text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
                         '<a href="/licensing/">Licensing and commissions</a> · <a href="%s">YouTube</a>' % YOUTUBE, 1)
     text = text.replace('</head>', JUMP_CSS + '</head>', 1)
+    text = text.replace('<meta property="og:site_name" content="Eric Vaz" />', '<meta property="og:site_name" content="Under Review" />', 1)
+    text = text.replace('</head>', structured_data(rel) + '</head>', 1)
     text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
                         '<a href="/next-generation/">The Next Generation</a> · <a href="/studio/">Studio</a> · <a href="/licensing/">Licensing and commissions</a>', 1)
     if is_home:
@@ -120,7 +149,7 @@ def copy_site():
             dst = os.path.join(OUT, rel)
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             if f.endswith('.html'):
-                open(dst, 'w').write(rewrite(open(src).read(), rel == 'index.html'))
+                open(dst, 'w').write(rewrite(open(src).read(), rel))
                 pages.append(rel)
             else:
                 shutil.copy2(src, dst)
@@ -132,9 +161,16 @@ def write_extras(pages):
     open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % NEW)
-    urls = ['  <url><loc>%s/%s</loc></url>' % (NEW, rel.replace('index.html', '')) for rel in sorted(pages)]
+    shutil.copy2(os.path.join(ROOT, GOOGLE_VERIFY), os.path.join(OUT, GOOGLE_VERIFY))
+    urls = []
+    for rel in sorted(pages):
+        e = BY_SLUG.get(os.path.dirname(rel))
+        images = ''.join('<image:image><image:loc>%s%s</image:loc></image:image>' % (NEW, p['src'])
+                         for p in (e['panels'] if e else []))
+        urls.append('  <url><loc>%s/%s</loc>%s</url>' % (NEW, rel.replace('index.html', ''), images))
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+        'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
         + '\n'.join(urls) + '\n</urlset>\n')
     items = []
     for e in reversed(EPS):
