@@ -663,8 +663,8 @@ def build_next_generation():
 <p style="margin:18px 0 0"><a href="#apply" style="font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;color:var(--paper);background:var(--navy);box-shadow:3px 3px 0 var(--ink);display:inline-block">Apply, it is free</a></p>
 </div></div></header>
 <main class="wrap"><div class="lic">
-<div class="frame sample"><img src="/under-review/art/next-generation.jpg" width="1448" height="1086" alt="The professor tells a student holding a one-page CV, beside a towering stack of paper, that talent should not need a 47-page CV to get noticed. He then makes a heart with his hands and says: one talent every week, let us get you noticed." /></div>
-<p class="lead" style="margin-top:26px">Each month I pick one student or recent graduate, draw them as an Under Review cartoon, and introduce them to my readers. My posts drew close to 150,000 views on LinkedIn in the past four weeks, and one episode passed 100,000.</p>
+<div class="frame sample"><img src="/under-review/art/next-generation.jpg" width="1448" height="1086" alt="The professor tells a student holding a one-page CV, beside a towering stack of paper, that talent should not need a 47-page CV to get noticed. He then makes a heart with his hands and says: one talent every month, let us get you noticed." /></div>
+<p class="lead" style="margin-top:26px">Each month I pick one student or recent graduate, draw them as an Under Review cartoon, and introduce them to my readers. My posts drew more than 170,000 views on LinkedIn in the past four weeks, and one episode passed 130,000 within two days.</p>
 <p>This is a pilot, with one person a month in January, February, and March 2027. It goes weekly if it works.</p>
 
 <h2>How it works</h2>
