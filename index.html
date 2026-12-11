@@ -81,8 +81,7 @@
 {"@type":"SoftwareApplication","@id":"https://geo-data.io/#app","name":"geo-data.io","url":"https://geo-data.io","applicationCategory":"DeveloperApplication","description":"A free, CORS-enabled open-geodata API: harmonized census, economic, and environmental variables, starting with India.","creator":{"@id":"https://ericvaz.com/#eric"}},
 {"@type":"SoftwareApplication","@id":"https://www.terraed.ca/#app","name":"TerraEd","url":"https://www.terraed.ca","applicationCategory":"BusinessApplication","description":"Student neighbourhood intelligence for safer, smarter housing decisions.","creator":{"@id":"https://ericvaz.com/#eric"}},
 {"@type":"SoftwareApplication","@id":"https://www.terrasignal.ca/#app","name":"TerraSignal","url":"https://www.terrasignal.ca","applicationCategory":"BusinessApplication","description":"Data-grounded neighbourhood intelligence reports for any address, with cited sources and an analyst's read.","creator":{"@id":"https://ericvaz.com/#eric"}},
-{"@type":"MobileApplication","@id":"https://ericvaz.com/#32parts","name":"32Parts","url":"https://apps.apple.com/us/app/32parts/id6756905451","applicationCategory":"HealthApplication","operatingSystem":"iOS","description":"A minimalist mindfulness and breathwork app inspired by the 32 Parts contemplation.","creator":{"@id":"https://ericvaz.com/#eric"}},
-{"@type":"VideoGame","@id":"https://ericvaz.com/#duat","name":"DUAT","url":"https://testflight.apple.com/join/drXHZxnx","gamePlatform":"iOS","description":"A narrative card game built around authentic Egyptology, pairing play with a genuine educational layer.","author":{"@id":"https://ericvaz.com/#eric"}}
+{"@type":"MobileApplication","@id":"https://ericvaz.com/#32parts","name":"32Parts","url":"https://apps.apple.com/us/app/32parts/id6756905451","applicationCategory":"HealthApplication","operatingSystem":"iOS","description":"A minimalist mindfulness and breathwork app inspired by the 32 Parts contemplation.","creator":{"@id":"https://ericvaz.com/#eric"}}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -240,34 +239,7 @@
     .ur-banner b { color: #ffdd00; }
     .ur-banner span:last-child { margin-left: auto; flex: none; opacity: 0.85; }
   }
-  .nav-terra a {
-    border: 1px solid var(--gold-deep, #8a6f1f); color: var(--gold-deep, #8a6f1f);
-    padding: 7px 14px; border-radius: 999px; opacity: 1; font-size: 11px;
-    letter-spacing: 0.14em; text-transform: uppercase; transition: background 0.2s ease, color 0.2s ease;
-  }
-  .nav-terra a:hover { background: var(--gold-deep, #8a6f1f); color: var(--ivory, #f5f1e8); }
-  nav.scrolled .nav-terra a { border-color: var(--gold); color: var(--gold); }
-  nav.scrolled .nav-terra a:hover { background: var(--gold); color: var(--navy-deep); }
 
-  /* mobile beta-test banner (Duat / TestFlight) */
-  .beta-banner { display: none; }
-  .beta-banner.hidden { display: none !important; }
-  @media (max-width: 760px) {
-    .beta-banner { display: flex; align-items: center; gap: 10px; position: relative;
-      margin: 0 0 24px; padding: 11px 13px; border-radius: 10px;
-      background: var(--navy-deep, #0a1628); color: var(--ivory, #f5f1e8);
-      border: 1px solid var(--gold-deep, #8a6f1f); }
-    .beta-link { display: flex; align-items: center; gap: 9px; flex: 1;
-      color: inherit; text-decoration: none; font-size: 12.5px; line-height: 1.35; }
-    .beta-tag { flex: none; background: var(--gold, #c9a227); color: var(--navy-deep, #0a1628);
-      font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-      padding: 3px 7px; border-radius: 4px; }
-    .beta-txt b { color: var(--gold, #c9a227); }
-    .beta-arrow { margin-left: auto; flex: none; opacity: 0.8; }
-    .beta-x { flex: none; background: none; border: 0; color: var(--ivory, #f5f1e8);
-      opacity: 0.55; font-size: 19px; line-height: 1; padding: 0 2px; cursor: pointer; }
-    .beta-x:hover { opacity: 1; }
-  }
   .has-menu:hover .nav-menu, .has-menu.open .nav-menu { opacity: 1; visibility: visible; transform: translateY(0); }
   .nav-menu a {
     display: block; padding: 9px 14px; border-radius: 3px;
@@ -520,6 +492,10 @@
     transition: transform 1.6s cubic-bezier(0.2, 0.6, 0.2, 1);
   }
   .hero-portrait-frame:hover img { transform: scale(1.025); }
+  .hero-portrait-frame img { transition: transform 1.6s cubic-bezier(0.2, 0.6, 0.2, 1), opacity 0.35s ease; }
+  .hero-portrait-frame img.portrait-cartoon { position: absolute; inset: 0; opacity: 0; }
+  .hero-portrait-frame:hover img.portrait-cartoon { opacity: 1; }
+  .hero-portrait-frame:hover img:not(.portrait-cartoon) { opacity: 0; }
   .hero-portrait-tag { display: none; }
   .hero-portrait-caption {
     margin-top: 18px;
@@ -2387,7 +2363,6 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       </ul>
     </li>
     <li class="nav-ur"><a href="https://underreviewcomic.com/" title="Under Review, my weekly comic strip about academic life"><img src="/under-review/professor-icon.png?v=2" alt="" width="22" height="22" />Under Review &#8599;</a></li>
-    <li class="nav-terra"><a href="/terra/" title="Eric's retro System-7 desktop portfolio">Terra OS &#8599;</a></li>
   </ul>
 </nav>
 
@@ -2396,14 +2371,6 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     <div class="hero-split">
       <div class="hero-text">
         <a class="ur-banner" href="https://underreviewcomic.com/"><img src="/under-review/professor-icon.png?v=2" alt="" width="30" height="30" /><span>Read <b>Under Review</b>, my weekly comic strip about academic life</span><span>&#8599;</span></a>
-        <div class="beta-banner" id="betaBanner">
-          <a class="beta-link" href="https://testflight.apple.com/join/drXHZxnx" target="_blank" rel="noopener">
-            <span class="beta-tag">Beta</span>
-            <span class="beta-txt">Help test <b>Duat</b>, my Egyptology card game, on TestFlight</span>
-            <span class="beta-arrow">&#8599;</span>
-          </a>
-          <button class="beta-x" id="betaX" aria-label="Dismiss">&times;</button>
-        </div>
         <div class="hero-eyebrow">
           <div class="bar"></div>
           <span>Spatial Analysis · Regional Science · GeoAI</span>
@@ -2444,6 +2411,7 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
         <div class="hero-portrait-frame">
           <div class="hero-portrait-tag">Toronto · 2026</div>
           <img src="/portrait.png" alt="Portrait of Eric Vaz" loading="eager" />
+          <img class="portrait-cartoon" src="/portrait-cartoon.png" alt="" aria-hidden="true" loading="lazy" />
         </div>
         <div class="hero-portrait-caption"><span>Note</span>Geography is motion.</div>
       </div>
@@ -2833,18 +2801,6 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       </div>
     </div>
 
-    <div class="ventures-group">
-      <div class="ventures-group-label">Creative Technology</div>
-      <div class="ventures-list">
-        <a class="venture-item" href="https://testflight.apple.com/join/drXHZxnx" target="_blank" rel="noopener">
-          <span class="venture-logo"><img src="/logos/duat.png" alt="DUAT logo"></span>
-          <div class="venture-item-head">
-            <span class="venture-item-name">DUAT</span>
-            <span class="venture-item-link">TestFlight &#8599;</span>
-          </div>
-          <p>A narrative card game built around authentic Egyptology, pairing play with a genuine educational layer. Now in public beta on TestFlight.</p>
-        </a>
-      </div>
     </div>
   </div>
 </section>
@@ -3607,17 +3563,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => { if (!e.target.closest('#nav .has-menu')) closeMenus(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenus(); });
 
-  // Mobile beta-test banner (Duat / TestFlight): dismissible, remembers choice
-  const betaBanner = document.getElementById('betaBanner');
-  if (betaBanner) {
-    try { if (localStorage.getItem('duatBetaDismissed')) betaBanner.classList.add('hidden'); } catch (e) {}
-    const betaX = document.getElementById('betaX');
-    if (betaX) betaX.addEventListener('click', (e) => {
-      e.preventDefault(); e.stopPropagation();
-      betaBanner.classList.add('hidden');
-      try { localStorage.setItem('duatBetaDismissed', '1'); } catch (e) {}
-    });
-  }
 });
 </script>
 
