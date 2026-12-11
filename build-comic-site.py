@@ -27,6 +27,11 @@ SUBSCRIBE_ACTION = ''
 # The Substack sign-up form, shown in a frame when set.
 SUBSTACK = 'https://underreviewcomic.substack.com'
 LINKEDIN = 'https://www.linkedin.com/in/ericnvaz/'
+MOBILE_CSS = ('<style>.topbar a.brand{white-space:nowrap;font-weight:700}'
+              '@media(max-width:760px){.topbar .wrap{letter-spacing:.08em}.topbar nav{gap:10px}'
+              '.topbar a.shop,.topbar a.coffee{font-size:14px;padding:2px 8px 1px;box-shadow:2px 2px 0 var(--ink)}'
+              '#subscribe .wrap{padding-left:16px;padding-right:16px}}'
+              '@media(max-width:360px){.topbar a.shop span[aria-hidden],.topbar a.coffee span[aria-hidden]{display:none}}</style>\n')
 YOUTUBE = 'https://www.youtube.com/@underreviewbyericvaz'
 
 EPS = sorted(json.load(open(os.path.join(UR, 'episodes.json'))), key=lambda e: e['n'])
@@ -65,7 +70,12 @@ def rewrite(text, is_home):
     text = text.replace(OLD + '/under-review', NEW)
     text = text.replace('https%3A%2F%2Fericvaz.com%2Funder-review%2F', 'https%3A%2F%2F' + DOMAIN + '%2F')
     text = text.replace('"/under-review/', '"/')
-    text = text.replace('Eric Vaz · Home', 'ericvaz.com')
+    # top bar: this site's own name as the home link, and a tighter bar on phones
+    text = text.replace('<a href="%s/">Eric Vaz &middot; Home</a>' % OLD, '<a class="brand" href="/">Under Review</a>', 1)
+    text = text.replace('<a href="/#episodes">Archive</a>', '<a class="lic-link" href="/#episodes">Archive</a>', 1)
+    text = text.replace('</head>', MOBILE_CSS + '</head>', 1)
+    text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
+                        '<a href="/licensing/">Licensing and commissions</a> · <a href="%s/">ericvaz.com</a>' % OLD, 1)
     text = text.replace('<a class="lic-link" href="/licensing/">Licensing</a>',
                         '<a class="lic-link" href="/licensing/">Licensing</a><a href="/#subscribe">Subscribe</a>', 1)
     text = text.replace('<a href="/#about">About</a>', '', 1)
