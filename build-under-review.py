@@ -201,6 +201,25 @@ footer .links{font-family:var(--sans);font-size:13px;letter-spacing:.06em;displa
 .lic li{margin:0 0 6px}
 .lic .sample{margin:22px 0 6px}
 .lic .sample img{display:block;width:100%;height:auto}
+/* next generation form */
+.ng-form{margin:22px 0 8px;background:var(--white);border:2px solid var(--ink);border-radius:6px 9px 7px 8px/8px 6px 9px 7px;box-shadow:6px 6px 0 var(--navy);padding:26px 30px}
+.ng-form label{display:block;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.03em;color:var(--navy);margin:18px 0 6px}
+.ng-form label:first-of-type{margin-top:0}
+.ng-form label small{font-weight:400;color:#555;letter-spacing:0}
+.ng-form input[type=text],.ng-form input[type=email],.ng-form input[type=url],.ng-form textarea{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink)}
+.ng-form textarea{min-height:170px;resize:vertical}
+.ng-form input:focus,.ng-form textarea:focus{outline:3px solid var(--parch);outline-offset:1px}
+.ng-form .count{font-family:var(--sans);font-size:13px;color:#555;text-align:right;margin-top:4px}
+.ng-form .count.over{color:var(--burgundy);font-weight:700}
+.ng-form .check{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;font-size:16px;line-height:1.45}
+.ng-form .check input{flex:none;width:20px;height:20px;margin-top:3px;accent-color:var(--navy)}
+.ng-form .check span{font-family:inherit;font-weight:400;letter-spacing:0;color:var(--ink)}
+.ng-form button{margin-top:22px;font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;border:2px solid var(--ink);border-radius:999px;padding:11px 24px;color:var(--paper);background:var(--navy);box-shadow:3px 3px 0 var(--ink);cursor:pointer}
+.ng-form button:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.ng-form button[disabled]{opacity:.6;cursor:default;transform:none}
+.ng-form .err{color:var(--burgundy);font-family:var(--sans);font-size:14px;margin-top:12px}
+.ng-form .hp{position:absolute;left:-9999px}
+.ng-done{display:none}
 .cta{margin:44px 0 8px;background:var(--white);border:2px solid var(--ink);border-radius:6px 9px 7px 8px/8px 6px 9px 7px;box-shadow:6px 6px 0 var(--navy);padding:26px 30px}
 .cta h2{margin:0 0 6px}
 .cta .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
@@ -594,9 +613,171 @@ def build_licensing():
     open(os.path.join(d, 'index.html'), 'w').write(page)
 
 
+NG_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSefnZRyULxjCtBv4z_soWRUwYzLdo_kkbpTOE6yig-fU93yTw/formResponse'
+NG_CONSENT = 'v2 2026-12-11 LinkedIn photo'
+
+
+def build_next_generation():
+    d = os.path.join(UR, 'next-generation')
+    os.makedirs(d, exist_ok=True)
+    url = SITE + '/under-review/next-generation/'
+    desc = ('Under Review: The Next Generation features a student or recent graduate looking for their next step, '
+            'with a personal cartoon and an introduction to the readers of the strip. Applying is free.')
+    page = f"""{head('Under Review: The Next Generation', desc, url, SITE + '/under-review/art/next-generation.jpg')}
+<body>
+{topbar()}
+<header class="mast" style="padding:34px 0 26px"><div class="wrap" style="grid-template-columns:1fr"><div>
+<div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; The Next Generation</div>
+<h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">Let us get you noticed</h1>
+<p class="sub">Talent should not need a 47-page CV to get noticed.</p>
+<p style="margin:18px 0 0"><a href="#apply" style="font-family:var(--sans);font-weight:700;font-size:15px;letter-spacing:.04em;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;color:var(--paper);background:var(--navy);box-shadow:3px 3px 0 var(--ink);display:inline-block">Apply now</a></p>
+</div></div></header>
+<main class="wrap"><div class="lic">
+<div class="frame sample"><img src="/under-review/art/next-generation.jpg" width="1448" height="1086" alt="The professor tells a student holding a one-page CV, beside a towering stack of paper, that talent should not need a 47-page CV to get noticed. He then makes a heart with his hands and says: one talent every week, let us get you noticed." /></div>
+<p class="lead" style="margin-top:26px">I pick one student or recent graduate who is looking for their next step, draw them as an Under Review cartoon, and introduce them to the readers of the strip, most of whom are professors, researchers, and people who hire. The strip drew close to 150,000 views on LinkedIn in the past four weeks, and a single episode passed 100,000 on its own.</p>
+<p>The Next Generation starts as a pilot, with one person featured a month in January, February, and March 2027. If the pilot goes well, the feature becomes weekly, as the professor promises above.</p>
+
+<h2>How it works</h2>
+<ul>
+<li>You fill in the form below and tell me, in up to 200 words, why Under Review should feature you.</li>
+<li>I choose one person a month during the pilot, for what they have done, how they tell it, and what they are looking for.</li>
+<li>If I choose you, I draw your cartoon from the photograph on your LinkedIn profile, and send you the cartoon and the text for approval. You have nothing to upload.</li>
+<li>Once you approve, the feature appears here and on LinkedIn with a link to your profile.</li>
+</ul>
+<p>Applying is free, and so is being featured. Undergraduates, graduate students, postdoctoral fellows, and graduates of the last two years are welcome, from any field and any country, provided you are 18 or older.</p>
+
+<h2 id="apply">Apply</h2>
+<form class="ng-form" id="ngf" action="{NG_FORM}" method="post" target="ngsink" novalidate>
+<label for="ng1">Full name</label>
+<input type="text" id="ng1" name="entry.101183980" required maxlength="120" autocomplete="name" />
+<label for="ng2">Email address <small>(only used to reply to you)</small></label>
+<input type="email" id="ng2" name="entry.805959046" required maxlength="160" autocomplete="email" />
+<label for="ng3">University and field of study</label>
+<input type="text" id="ng3" name="entry.335205206" required maxlength="200" />
+<label for="ng4">LinkedIn profile <small>(the full link)</small></label>
+<input type="url" id="ng4" name="entry.1141207771" required maxlength="300" placeholder="https://www.linkedin.com/in/" />
+<label for="ng5">What kind of work are you looking for?</label>
+<input type="text" id="ng5" name="entry.1805969750" required maxlength="300" />
+<label for="ng6">Why should Under Review feature you? <small>(up to 200 words)</small></label>
+<textarea id="ng6" name="entry.586325945" required></textarea>
+<div class="count" id="ngc">0 of 200 words</div>
+<label class="check"><input type="checkbox" id="ng7" required /><span>I am 18 or older. If I am selected, I agree that Under Review may draw an AI-assisted cartoon of me from the photograph on my LinkedIn profile, and publish the cartoon, my name, a short profile, and my LinkedIn link on this website and on its social media channels, once I have approved them.</span></label>
+<input type="hidden" name="entry.109249950" id="ng8" value="" />
+<input class="hp" type="text" id="ng9" tabindex="-1" autocomplete="off" aria-hidden="true" />
+<div class="err" id="nge" role="alert"></div>
+<button type="submit" id="ngb">Send my application</button>
+</form>
+<iframe name="ngsink" id="ngsink" title="Form submission" style="display:none"></iframe>
+<div class="cta ng-done" id="ngd" role="status">
+<h2>Application received</h2>
+<p>Thank you. I read every application myself. If you are selected, I will write to the email address you gave.</p>
+<div class="btns"><a class="primary" href="/under-review/">Read the strip</a></div>
+</div>
+
+<h2>What happens to your information</h2>
+<ul>
+<li>Your application is read only by me and is never published. Only the person selected is featured, and only after approving the cartoon and the text.</li>
+<li>I use a LinkedIn profile photograph only for the person selected, only to draw the cartoon, and I keep no copy once the cartoon is approved.</li>
+<li>Applications that are not selected are deleted after twelve months. You can ask me to delete yours sooner.</li>
+<li>If you are featured and later want the feature taken down, I remove it from this website and from my own channels. Copies shared by other people may stay online.</li>
+</ul>
+
+<p class="fine" style="margin-top:30px">Under Review: The Next Generation is my own independent initiative. It is not affiliated with or endorsed by any university, and a feature is not a job offer or a promise of employment. To keep the selection fair, I do not feature students who are currently in my courses or under my supervision.</p>
+</div></main>
+{footer()}
+{SCRIPT}
+<script>
+(function(){{
+var f=document.getElementById('ngf'),t=document.getElementById('ng6'),c=document.getElementById('ngc'),e=document.getElementById('nge'),b=document.getElementById('ngb'),sent=false;
+function words(){{var v=t.value.trim();return v?v.split(/\\s+/).length:0}}
+t.addEventListener('input',function(){{var n=words();c.textContent=n+' of 200 words';c.className='count'+(n>200?' over':'')}});
+f.addEventListener('submit',function(ev){{
+ e.textContent='';
+ var bad='';
+ ['ng1','ng2','ng3','ng4','ng5','ng6'].forEach(function(id){{if(!bad&&!document.getElementById(id).value.trim())bad='Please fill in every field.'}});
+ if(!bad&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(document.getElementById('ng2').value.trim()))bad='Please check your email address.';
+ if(!bad&&!/linkedin\\.com\\//i.test(document.getElementById('ng4').value))bad='Please paste the full link to your LinkedIn profile.';
+ if(!bad&&words()>200)bad='Please keep your answer to 200 words.';
+ if(!bad&&!document.getElementById('ng7').checked)bad='Please tick the consent box.';
+ if(bad||document.getElementById('ng9').value){{ev.preventDefault();e.textContent=bad;return}}
+ document.getElementById('ng8').value='Agreed, {NG_CONSENT}, '+new Date().toISOString();
+ sent=true;b.disabled=true;b.textContent='Sending';
+}});
+document.getElementById('ngsink').addEventListener('load',function(){{
+ if(!sent)return;f.style.display='none';var d=document.getElementById('ngd');d.style.display='block';d.scrollIntoView({{behavior:'smooth',block:'center'}});
+}});
+}})();
+</script>
+</body>
+</html>
+"""
+    open(os.path.join(d, 'index.html'), 'w').write(page)
+
+
+# Stripe payment links; while one is empty its button falls back to an email enquiry
+PAY_SPOTLIGHT = ''
+PAY_STRIP = ''
+STUDIO = [
+    ('A personal cartoon', 'You, or someone you want to celebrate, drawn as an Under Review character in one panel, ready to print and frame.', '$295'),
+    ('A personal four-panel strip', 'A full Under Review strip that tells a funny true story about one person: a thesis defence, a retirement, a first grant, a new job.', '$595'),
+    ('A date of your choice', 'Work is normally delivered in the next open week. A fixed date, such as a convocation or a retirement party, adds 25%.', '+25%'),
+]
+
+
+def build_studio():
+    d = os.path.join(UR, 'studio')
+    os.makedirs(d, exist_ok=True)
+    url = SITE + '/under-review/studio/'
+    desc = ('Commission a personal Under Review cartoon or a four-panel strip about a graduate, a colleague, '
+            'a supervisor, or yourself, drawn by Eric Vaz.')
+    enquiry = ENQUIRY.replace('licensing%20enquiry', 'personal%20cartoon')
+    def pay(link, label):
+        return f'<a class="primary" href="{link}">{label}</a>' if link else f'<a class="primary" href="{enquiry}">{label} by email</a>'
+    page = f"""{head('Under Review Studio: personal cartoons and strips', desc, url, SITE + '/under-review/og.jpg')}
+<body>
+{topbar()}
+<header class="mast" style="padding:34px 0 26px"><div class="wrap" style="grid-template-columns:1fr"><div>
+<div class="kicker"><a href="/under-review/" style="color:inherit;text-decoration:none">Under Review</a> &middot; Studio</div>
+<h1 style="font-size:clamp(40px,6.4vw,72px);margin:.18em 0 .1em">Put someone in the strip</h1>
+<p class="sub">A personal cartoon or a full strip, for a graduation, a defence, a retirement, or a new hire.</p>
+</div></div></header>
+<main class="wrap"><div class="lic">
+<p class="lead">A commission suits a department celebrating its graduates, a supervisor marking the day a student finally submitted, or a family with its first doctor in the house. I draw the person in the same pen-and-ink style as the weekly strip, and the piece is theirs to print, frame, and share.</p>
+{rate_table('Personal commission', STUDIO)}
+<p class="fine">Fees are in Canadian dollars, plus applicable taxes. I take one cartoon and one strip a week, so places are booked in the order payments arrive.</p>
+
+<h2>How it works</h2>
+<ul>
+<li>You pay to book the next open place, then send me a photograph and a few lines about the person. For a strip, you also send the story.</li>
+<li>I send the drawing for approval, with one round of changes included.</li>
+<li>You receive print and screen files, yours to frame, give, and share.</li>
+<li>If I cannot take the work, I refund the payment in full.</li>
+</ul>
+
+<div class="cta">
+<h2>Book a place</h2>
+<p>{'Payment is by card through Stripe. I write to you within two working days to collect the photograph and the details.' if PAY_SPOTLIGHT and PAY_STRIP else 'Write to me with the occasion and the date. I reply within two working days with the next open place and a payment link.'}</p>
+<div class="btns">{pay(PAY_SPOTLIGHT, 'Book a personal cartoon, $295')}{pay(PAY_STRIP, 'Book a four-panel strip, $595')}<a href="{enquiry}">Ask about a fixed date</a></div>
+</div>
+
+<h2>For departments, associations, and employers</h2>
+<p>A strip for a whole graduating class, an award, or a conference is a commission under an organizational licence. Fees for those are on the <a href="/under-review/licensing/">licensing and commissions</a> page.</p>
+
+<p class="fine" style="margin-top:30px">A personal commission is a drawing made as a gift or a keepsake. It does not include promotion on my channels, and it is separate from <a href="/under-review/next-generation/">The Next Generation</a>, whose selection is free, made on merit, and cannot be bought. The personal-use licence covers printing and sharing by the person drawn and the buyer; advertising and merchandise need a separate agreement. Under Review is my own work, offered through my private practice, and I do not take commissions from students in my courses or under my supervision.</p>
+</div></main>
+{footer()}
+{SCRIPT}
+</body>
+</html>
+"""
+    open(os.path.join(d, 'index.html'), 'w').write(page)
+
+
 if __name__ == '__main__':
     for i, e in enumerate(EPS):
         build_episode(e, EPS[i - 1] if i else None, EPS[i + 1] if i + 1 < len(EPS) else None)
     build_index()
     build_licensing()
+    build_next_generation()
+    build_studio()
     print('built', len(EPS), 'episodes; art:', ART)
