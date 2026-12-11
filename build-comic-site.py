@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Build the standalone Under Review site for underreviewcomic.com.
+
+Run build-under-review.py first. This script copies the pages it wrote under
+/under-review/ to the root of a second site, rewrites the links, and adds a
+subscribe block, an RSS feed, a sitemap and the CNAME file.
+
+    python3 build-under-review.py && python3 build-comic-site.py
+"""
+import html
+import json
+import os
+import shutil
+import sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+UR = os.path.join(ROOT, 'under-review')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(ROOT), 'underreviewcomic.com')
+DOMAIN = 'underreviewcomic.com'
+NEW = 'https://' + DOMAIN
+OLD = 'https://ericvaz.com'
+
+# Set this to the form address of the mailing-list service once one exists
+# (the form must accept a field called "email"). While it is empty, the
+# block offers the RSS feed and LinkedIn instead of an email box.
+SUBSCRIBE_ACTION = ''
+LINKEDIN = 'https://www.linkedin.com/in/ericnvaz/'
+YOUTUBE = 'https://www.youtube.com/@underreviewbyericvaz'
+
+EPS = sorted(json.load(open(os.path.join(UR, 'episodes.json'))), key=lambda e: e['n'])
+KEEP = ('.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico')
+SKIP = {'episodes.json', 'email-signature.png', 'signature-button.png'}
+
+
+def subscribe_block():
+    if SUBSCRIBE_ACTION:
+        text = 'One new strip a week, sent to your inbox the morning it comes out. No other email, and you can leave any time.'
+        form = ('<form action="%s" method="post" target="_blank" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'
+                '<input type="email" name="email" required placeholder="you@university.edu" aria-label="Email address" '
+                'style="flex:1 1 240px;padding:12px 14px;border:2px solid #1b2440;border-radius:10px;font:inherit;background:#fff" />'
+                '<button type="submit" class="primary" style="cursor:pointer;font:inherit">Subscribe</button></form>'
+                '<div class="btns"><a href="%s">Under Review TV on YouTube</a><a href="/feed.xml">RSS feed</a></div>'
+                % (html.escape(SUBSCRIBE_ACTION), YOUTUBE))
+    else:
+        text = 'One new strip a week. Follow along on LinkedIn or YouTube, or add the feed to your reader.'
+        form = ('<div class="btns"><a class="primary" href="%s">Follow on LinkedIn</a>'
+                '<a href="%s">Under Review TV on YouTube</a>'
+                '<a href="/feed.xml">RSS feed</a></div>' % (LINKEDIN, YOUTUBE))
+    return ('<section id="subscribe"><div class="wrap lic" style="padding-top:8px;padding-bottom:8px"><div class="cta">'
+            '<h2>Get the strip every Wednesday</h2><p>' + text + '</p>' + form + '</div></div></section>\n')
+
+
+def rewrite(text, is_home):
+    text = text.replace('href="/"', 'href="%s/"' % OLD)
+    text = text.replace('href="/speaking/"', 'href="%s/speaking/"' % OLD)
+    text = text.replace(OLD + '/under-review/', NEW + '/')
+    text = text.replace(OLD + '/under-review', NEW)
+    text = text.replace('https%3A%2F%2Fericvaz.com%2Funder-review%2F', 'https%3A%2F%2F' + DOMAIN + '%2F')
+    text = text.replace('"/under-review/', '"/')
+    text = text.replace('Eric Vaz · Home', 'ericvaz.com')
+    text = text.replace('<a class="lic-link" href="/licensing/">Licensing</a>',
+                        '<a class="lic-link" href="/licensing/">Licensing</a><a href="/#subscribe">Subscribe</a>', 1)
+    text = text.replace('<a href="/#about">About</a>', '', 1)
+    text = text.replace('</head>', '<link rel="alternate" type="application/rss+xml" title="Under Review" href="/feed.xml" />\n</head>', 1)
+    text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
+                        '<a href="/licensing/">Licensing and commissions</a> · <a href="%s">YouTube</a>' % YOUTUBE, 1)
+    if is_home:
+        marker = '<section class="index">'
+        assert marker in text, 'home page layout changed'
+        text = text.replace(marker, subscribe_block() + marker, 1)
+    return text
+
+
+def copy_site():
+    if os.path.isdir(OUT):
+        for name in os.listdir(OUT):
+            if name in ('.git', '.gitignore'):
+                continue
+            p = os.path.join(OUT, name)
+            shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    os.makedirs(OUT, exist_ok=True)
+    pages = []
+    for base, _dirs, files in os.walk(UR):
+        for f in files:
+            if f in SKIP or not f.lower().endswith(KEEP):
+                continue
+            src = os.path.join(base, f)
+            rel = os.path.relpath(src, UR)
+            dst = os.path.join(OUT, rel)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if f.endswith('.html'):
+                open(dst, 'w').write(rewrite(open(src).read(), rel == 'index.html'))
+                pages.append(rel)
+            else:
+                shutil.copy2(src, dst)
+    shutil.copytree(os.path.join(ROOT, 'cartoons', 'img'), os.path.join(OUT, 'cartoons', 'img'))
+    return pages
+
+
+def write_extras(pages):
+    open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
+    open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+    open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % NEW)
+    urls = ['  <url><loc>%s/%s</loc></url>' % (NEW, rel.replace('index.html', '')) for rel in sorted(pages)]
+    open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + '\n'.join(urls) + '\n</urlset>\n')
+    items = []
+    for e in reversed(EPS):
+        link = '%s/%s/' % (NEW, e['slug'])
+        body = ''.join('<p><img src="%s%s" alt="%s" /></p>' % (NEW, p['src'], html.escape(p['alt'], quote=True))
+                       for p in e['panels'])
+        items.append('<item><title>%s</title><link>%s</link><guid isPermaLink="true">%s</guid>'
+                     '<description>%s</description></item>'
+                     % (html.escape('Episode %d: %s' % (e['n'], e['title'])), link, link, html.escape(body)))
+    open(os.path.join(OUT, 'feed.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel>'
+        '<title>Under Review</title><link>%s/</link>'
+        '<description>A weekly comic strip about academic life, by Eric Vaz.</description><language>en-ca</language>\n%s\n'
+        '</channel></rss>\n' % (NEW, '\n'.join(items)))
+    open(os.path.join(OUT, '404.html'), 'w').write(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Page not found, Under Review</title>'
+        '<meta name="viewport" content="width=device-width, initial-scale=1" /></head>'
+        '<body style="font-family:Georgia,serif;max-width:34em;margin:18vh auto;padding:0 20px;color:#1b2440">'
+        '<h1>This page was desk rejected.</h1><p>It does not exist, or it has moved. '
+        '<a href="/">Read the latest strip</a>.</p></body></html>\n')
+
+
+if __name__ == '__main__':
+    pages = copy_site()
+    write_extras(pages)
+    print('wrote %d pages to %s' % (len(pages), OUT))
