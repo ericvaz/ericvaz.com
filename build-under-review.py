@@ -536,7 +536,7 @@ def build_episode(ep, prev, nxt):
     d = os.path.join(UR, ep['slug'])
     os.makedirs(d, exist_ok=True)
     og = og_image(ep)
-    desc = f"Episode {ep['n']} of Under Review, a comic strip about academic life by Eric Vaz."
+    desc = ep.get('desc') or f"Episode {ep['n']} of Under Review, a comic strip about academic life by Eric Vaz."
     nav = '<div class="single-nav">'
     nav += f'<a href="/under-review/{prev["slug"]}/">&larr; Episode {prev["n"]}: {esc(prev["title"])}</a>' if prev else '<span></span>'
     nav += f'<a href="/under-review/{nxt["slug"]}/">Episode {nxt["n"]}: {esc(nxt["title"])} &rarr;</a>' if nxt else '<a href="/under-review/archive/">All episodes &rarr;</a>'

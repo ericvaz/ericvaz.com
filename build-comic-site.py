@@ -69,6 +69,7 @@ def structured_data(rel):
                 'url': '%s/%s/' % (NEW, slug), 'position': e['n'], 'inLanguage': 'en',
                 'author': author, 'creator': author, 'isPartOf': series, 'genre': 'Humour',
                 'image': [NEW + p['src'] for p in e['panels']],
+                'description': e.get('desc', ''),
                 'text': ' '.join(p['alt'] for p in e['panels'])}
     else:
         return ''

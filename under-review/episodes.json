@@ -4,6 +4,7 @@
   "slug": "revise-and-resubmit",
   "title": "Revise and Resubmit",
   "date": "November 2026",
+  "desc": "The secret to an academic career is persistence: submit, get rejected, improve, repeat. A comic strip about revise and resubmit, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/rr-1-persistence.webp",
@@ -28,6 +29,7 @@
   "slug": "committee-of-one",
   "title": "Committee of One",
   "date": "November 2026",
+  "desc": "We formed a committee to decide whether we had too many committees. A comic strip about academic meetings, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/c1-1-appreciate.webp",
@@ -52,6 +54,7 @@
   "slug": "the-research-grant",
   "title": "The Research Grant",
   "date": "December 2026",
+  "desc": "Three months writing a grant application for six months of research. A comic strip about research funding, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/rg-1-essential.webp",
@@ -76,6 +79,7 @@
   "slug": "the-sabbatical",
   "title": "The Sabbatical",
   "date": "December 2026",
+  "desc": "I made one mistake on my sabbatical: I told my colleagues about it. A comic strip about academic leave, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/sb-1-privilege.webp",
@@ -100,6 +104,7 @@
   "slug": "the-editor",
   "title": "The Editor",
   "date": "December 2026",
+  "desc": "A journal editor needs two reviewers for each paper. For this one, I invited fourteen. A comic strip about peer review, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/ed-1-simple.webp",
@@ -124,6 +129,7 @@
   "slug": "reviewer-two",
   "title": "Reviewer Two",
   "date": "December 2026",
+  "desc": "Reviewer One found three typos. Reviewer Two wants eleven papers cited, all by the same author. A comic strip about peer review, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/r2-1-cornerstone.webp",
@@ -148,6 +154,7 @@
   "slug": "the-conference",
   "title": "The Conference",
   "date": "December 2026",
+  "desc": "Fourteen hours in the air for a twelve-minute slot and forty slides. A comic strip about academic conferences, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/cf-1-gate.webp",
@@ -172,6 +179,7 @@
   "slug": "artificial-intelligence",
   "title": "Artificial Intelligence",
   "date": "January 2027",
+  "desc": "I use AI to turn three bullet points into a two-page email. My colleague uses it to turn them back. A comic strip about AI in academia, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/ai-1-transforming.webp",
@@ -196,6 +204,7 @@
   "slug": "the-student-email",
   "title": "The Student Email",
   "date": "January 2027",
+  "desc": "Everything is in the syllabus. A student still emailed to ask when the final exam is. A comic strip about teaching, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/se-1-syllabus.webp",
@@ -220,6 +229,7 @@
   "slug": "the-citation",
   "title": "The Citation",
   "date": "January 2027",
+  "desc": "My wife is a nurse on a twelve-hour shift. I have been looking for one reference since Tuesday. A comic strip about academic writing, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/ct-1-nurse.webp",
@@ -244,6 +254,7 @@
   "slug": "academic-romance",
   "title": "Academic Romance",
   "date": "February 2027",
+  "desc": "Some people bring roses on Valentine's Day. I brought a red pen and offered to read her thesis. A comic strip about academic romance, by Eric Vaz.",
   "panels": [
    {
     "src": "/cartoons/img/ar-1-professions.webp",
