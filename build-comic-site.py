@@ -9,6 +9,7 @@ scripts together.
 
     python3 build-under-review.py && python3 build-comic-site.py
 """
+import datetime
 import html
 import json
 import os
@@ -43,6 +44,30 @@ MOBILE_CSS = ('<style>.topbar a.brand{white-space:nowrap;font-weight:700;margin-
               '#subscribe .wrap{padding-left:16px;padding-right:16px}}'
               '@media(max-width:360px){.topbar a.shop span[aria-hidden],.topbar a.coffee span[aria-hidden]{display:none}}</style>\n')
 YOUTUBE = 'https://www.youtube.com/@underreviewbyericvaz'
+
+# The printed collections on Amazon (KDP). Covers are cropped from the KDP cover previews.
+BOOKS = [
+    {'asin': 'B0HW8R138W', 'img': 'out-of-office.jpg', 'tag': 'New for the holidays',
+     'title': 'Under Review: Out of Office', 'sub': "A Professor's Christmas in Comics",
+     'blurb': 'The professor tries to take Christmas off. He sets up an automatic reply, then makes exceptions '
+              'for anything that may become urgent. Twelve new Christmas strips.'},
+    {'asin': 'B0HW5YJ3VQ', 'img': 'volume-one.jpg', 'tag': 'The first collection',
+     'title': 'Under Review, Volume One', 'sub': 'Comics from Academic Life',
+     'blurb': 'The strips that started it, from Reviewer Two to the editor who invited fourteen reviewers, '
+              'in a small landscape paperback.'},
+]
+# The holiday banner on the home page shows only when the site is built on or before this date.
+HOLIDAY_UNTIL = datetime.date(2027, 1, 6)
+BOOKS_CSS = ('<style>.books .wrap{padding-top:8px;padding-bottom:8px}.books .cta{padding:26px 30px 30px}'
+             '.books .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px}'
+             '.book{display:flex;flex-direction:column;gap:10px}'
+             '.book img{width:100%;height:auto;border:1.5px solid var(--ink);border-radius:4px;box-shadow:4px 4px 0 var(--ink);background:var(--paper)}'
+             '.book .tag{font-family:var(--sans);font-weight:700;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--burgundy);margin-top:6px}'
+             '.book h3{font-family:var(--display);font-size:22px;line-height:1.15;margin:0}.book .sub{font-style:italic;margin:0}'
+             '.book p{margin:0}.book .btns{margin-top:6px}'
+             '.holiday{background:var(--burgundy);color:var(--paper);text-align:center;font-family:var(--sans);font-size:14.5px;'
+             'padding:9px 16px;border-bottom:1.5px solid var(--ink)}.holiday a{color:var(--paper);font-weight:700}'
+             '#books{scroll-margin-top:70px}@media(max-width:760px){.books .grid{grid-template-columns:1fr}.books .cta{padding:22px 18px}}</style>\n')
 
 EPS = sorted(json.load(open(os.path.join(UR, 'episodes.json'))), key=lambda e: e['n'])
 KEEP = ('.html', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico')
@@ -99,6 +124,32 @@ def subscribe_block():
             '<h2>Get the strip every Wednesday</h2><p>' + text + '</p>' + form + '</div></div></section>\n')
 
 
+def books_block():
+    cards = []
+    for b in BOOKS:
+        com = 'https://www.amazon.com/dp/' + b['asin']
+        ca = 'https://www.amazon.ca/dp/' + b['asin']
+        cards.append(
+            '<div class="book"><a href="%s" target="_blank" rel="noopener"><img src="/books/%s" alt="Cover of %s" loading="lazy" width="900" height="672" /></a>'
+            '<div class="tag">%s</div><h3>%s</h3><p class="sub">%s</p><p>%s</p>'
+            '<div class="btns"><a class="primary" href="%s" target="_blank" rel="noopener">Amazon.com</a>'
+            '<a href="%s" target="_blank" rel="noopener">Amazon.ca</a></div></div>'
+            % (com, b['img'], html.escape(b['title']), b['tag'], html.escape(b['title']), html.escape(b['sub']),
+               html.escape(b['blurb']), com, ca))
+    return ('<section id="books" class="books"><div class="wrap lic"><div class="cta">'
+            '<h2>The professor in print</h2><p>Two paperbacks for the colleague who deserves a laugh, or for yourself.</p>'
+            '<div class="grid">' + ''.join(cards) + '</div></div></div></section>\n')
+
+
+def books_data():
+    author = {'@type': 'Person', 'name': 'Eric Vaz', 'url': OLD + '/'}
+    data = [{'@context': 'https://schema.org', '@type': 'Book', 'name': '%s: %s' % (b['title'], b['sub']),
+             'author': author, 'bookFormat': 'https://schema.org/Paperback', 'inLanguage': 'en',
+             'image': '%s/books/%s' % (NEW, b['img']), 'url': 'https://www.amazon.com/dp/' + b['asin'],
+             'genre': 'Comics'} for b in BOOKS]
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+
+
 def rewrite(text, rel):
     is_home = rel == 'index.html'
     text = text.replace('href="/"', 'href="%s/"' % OLD)
@@ -125,10 +176,21 @@ def rewrite(text, rel):
     text = text.replace('</head>', structured_data(rel) + '</head>', 1)
     text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
                         '<a href="/next-generation/">The Next Generation</a> · <a href="/studio/">Studio</a> · <a href="/licensing/">Licensing and commissions</a>', 1)
+    # books: a link in the top bar on every page, the full block on the home page and under every strip
+    text = text.replace('<a href="/#subscribe">Subscribe</a>',
+                        '<a class="lic-link" href="/#books">Books</a><a href="/#subscribe">Subscribe</a>', 1)
+    text = text.replace('</head>', BOOKS_CSS + '</head>', 1)
     if is_home:
         marker = '<section class="index">'
         assert marker in text, 'home page layout changed'
-        text = text.replace(marker, subscribe_block() + marker, 1)
+        text = text.replace(marker, subscribe_block() + books_block() + marker, 1)
+        text = text.replace('</head>', books_data() + '</head>', 1)
+        if datetime.date.today() <= HOLIDAY_UNTIL:
+            banner = ('<div class="holiday">New for the holidays: <a href="/#books">Under Review: Out of Office</a>, '
+                      'twelve Christmas strips in print.</div>\n')
+            text = text.replace('<header class="mast', banner + '<header class="mast', 1)
+    elif os.path.dirname(rel) in BY_SLUG and '</main>' in text:
+        text = text.replace('</main>', '</main>\n' + books_block(), 1)
     return text
 
 
@@ -163,6 +225,7 @@ def write_extras(pages):
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % NEW)
     shutil.copy2(os.path.join(ROOT, GOOGLE_VERIFY), os.path.join(OUT, GOOGLE_VERIFY))
+    shutil.copytree(os.path.join(ROOT, 'under-review-books'), os.path.join(OUT, 'books'))
     urls = []
     for rel in sorted(pages):
         e = BY_SLUG.get(os.path.dirname(rel))
