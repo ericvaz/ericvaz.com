@@ -571,9 +571,9 @@ LICENCES = [
 ]
 
 COMMISSIONS = [
-    ('A strip for your association or conference', 'An original four-panel strip on your theme, yours to print, project, and share.', '$750'),
-    ('A strip for your company', 'An original four-panel strip for your campaign, newsletter, or event.', '$1,500'),
-    ('A three-strip campaign', 'Three original strips that run as a series.', '$4,000'),
+    ('A strip for your association or conference', 'An original four-panel strip on your theme, yours to print, project, and share.', '$1,500'),
+    ('A strip for your company', 'An original four-panel strip for your campaign, newsletter, or event.', '$2,500'),
+    ('A three-strip campaign', 'Three original strips that run as a series.', 'from $4,000'),
 ]
 
 
