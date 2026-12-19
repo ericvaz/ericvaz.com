@@ -142,13 +142,11 @@ def books_block():
 
 
 def event_block():
-    """One line under every strip that points event organizers and talk bookers to the paid offers."""
+    """One box under every strip that points event organizers to commissioned strips."""
     return ('<section id="events"><div class="wrap lic" style="padding-top:8px;padding-bottom:8px"><div class="cta">'
-            '<h2>Book Under Review for your event or keynote</h2>'
-            '<p>I draw original strips for conferences, associations, and campus events, and I give talks '
-            'where the professor comes along.</p>'
-            '<div class="btns"><a class="primary" href="/licensing/">Commission a strip</a>'
-            '<a href="%s/speaking/">Book a talk</a></div></div></div></section>\n' % OLD)
+            '<h2>An Under Review strip for your event</h2>'
+            '<p>I draw original strips for conferences, associations, and campus events, on your theme and with the same professor.</p>'
+            '<div class="btns"><a class="primary" href="/licensing/">Commission a strip</a></div></div></div></section>\n')
 
 
 def books_data():

@@ -464,15 +464,11 @@ def build_index():
     welcome_img = ('<img src="/under-review/art/welcome.png" alt="The professor welcoming readers" />'
                    if ART['welcome'] else '<img src="/under-review/professor-icon.png" alt="" />')
     chips = ''.join(f'<li><a href="#{e["slug"]}"><b>{e["n"]:03d}</b>{esc(e["title"])}</a></li>' for e in reversed(EPS))
-    promo = ('<aside class="promo" aria-label="Invite Eric to speak">'
-             '<img class="talk" src="/under-review/art/time-to-talk.jpg" alt="Two panels. Dr. Eric Vaz leans back with his feet on the desk while the professor fans him with a paper. Then Eric heads for the door with his briefcase: Alright, Prof, time to go talk! The professor, still fanning: Good luck, Eric!" width="1600" height="800" loading="lazy" />'
+    promo = ('<aside class="promo" aria-label="Shirts, licences and the coffee jar">'
              '<img src="/under-review/art/share-head.png" alt="" width="120" height="120" />'
              '<div><h3>Enjoying Under Review?</h3>'
-             '<p>Wear the joke: the Under Review shirts, including a Christmas collection, are printed to order and shipped to you. The professor in the strip is fictional. His author, Dr. Eric Vaz, is real and speaks on academic life, '
-             'peer review, neurodivergence, hyperfocus, and the future of work, for universities, conferences, and organizations.</p>'
+             '<p>Wear the joke: the Under Review shirts, including a Christmas collection, are printed to order and shipped to you.</p>'
              f'<div class="btns"><a class="shop" href="{SHOP}" target="_blank" rel="noopener">&#128085; Buy the Under Review t-shirt</a>'
-             '<a class="primary" href="https://calendly.com/eric-terrasignal/speaking-workshop-inquiry" target="_blank" rel="noopener">Invite Eric to speak</a>'
-             '<a href="/speaking/">Speaking topics</a>'
              '<a href="/under-review/licensing/">License or commission a strip</a>'
              '<a class="bmc" href="https://buymeacoffee.com/ericvaz" target="_blank" rel="noopener">&#9749; Buy the professor a coffee</a></div></div></aside>')
     body = []
@@ -623,9 +619,6 @@ def build_licensing():
 <li>Copyright, the characters, and the Under Review name stay with me.</li>
 <li>Merchandise, advertising, changes to the artwork, and passing strips to third parties need a separate agreement.</li>
 </ul>
-
-<h2>Talks</h2>
-<p>I also give talks, and a talk can come with a strip drawn for your event. See the <a href="/speaking/">speaking topics</a>.</p>
 
 <div class="cta">
 <h2>Start with an email</h2>
