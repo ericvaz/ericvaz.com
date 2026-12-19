@@ -141,6 +141,16 @@ def books_block():
             '<div class="grid">' + ''.join(cards) + '</div></div></div></section>\n')
 
 
+def event_block():
+    """One line under every strip that points event organizers and talk bookers to the paid offers."""
+    return ('<section id="events"><div class="wrap lic" style="padding-top:8px;padding-bottom:8px"><div class="cta">'
+            '<h2>Book Under Review for your event or keynote</h2>'
+            '<p>I draw original strips for conferences, associations, and campus events, and I give talks '
+            'where the professor comes along.</p>'
+            '<div class="btns"><a class="primary" href="/licensing/">Commission a strip</a>'
+            '<a href="%s/speaking/">Book a talk</a></div></div></div></section>\n' % OLD)
+
+
 def books_data():
     author = {'@type': 'Person', 'name': 'Eric Vaz', 'url': OLD + '/'}
     data = [{'@context': 'https://schema.org', '@type': 'Book', 'name': '%s: %s' % (b['title'], b['sub']),
@@ -190,7 +200,7 @@ def rewrite(text, rel):
                       'twelve Christmas strips in print.</div>\n')
             text = text.replace('<header class="mast', banner + '<header class="mast', 1)
     elif os.path.dirname(rel) in BY_SLUG and '</main>' in text:
-        text = text.replace('</main>', '</main>\n' + books_block(), 1)
+        text = text.replace('</main>', '</main>\n' + subscribe_block() + event_block() + books_block(), 1)
     return text
 
 
