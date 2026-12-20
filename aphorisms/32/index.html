@@ -33,10 +33,11 @@ const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.se
 function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
 const href=id=>'/aphorisms/'+id+'/';
 
-const ID="32",BLOBS=[{"iv":"vA+UHznCB7ghd3DA","ct":"IW52dm3Klziob3eUp9/Efpoi2C1gOTEIk3EGcfd4q1JEcYEFqhDxsJEUdgHuZP4iTWaqAxaWsunbM3qmEdZV0C1he8pPwenvWqhqj6AxrGS5pkxcu9Dsem/LJlj64vR75du+KdWz8vZezToDRZ/oBDcqxlOD6UiZ1b9CoFGBRPDBecNs3tGTEiUMhL56jgFHFDKlBlrByhpnf8AQNqIvIVGHI1VuiYunw5s="}];
+const ID="32",BLOBS=[{"iv":"kxcfYRcVxfvJyOtF","ct":"6d8Boe/Iynr8kCho7Ay9GzFPNC98VX097VKf8cLAnoz2t+Nojr2ANhVOKXc2ouey1tB1VMjdKO1BC78i+2yF0uw6/ldrhaak2Ylm0AolABKp7qXxAfwyV8kY4BL1RKrcK6/hQMKCGzSGR69Y7f9gZkzxBbjOwHLk4T2EklxZHYRHxgq4Zqvj6aCH+T92R42hC863/zQDuNlowrN8DoefJ+59hyIXKAT7cDg="}];
+const SCENE=null;
 const m=document.getElementById('m'),out=document.getElementById('r'),nx=document.getElementById('next');
-function show(p){out.innerHTML='<div class="reveal">'+p.html+'</div>';document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
-async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p)}else{m.textContent='The door stays shut. Try again.'}}
+function show(p,fresh){out.innerHTML=(SCENE?'<canvas class="scene" id="scene"></canvas>':'')+'<div class="reveal">'+p.html+'</div>';if(SCENE)SCENE(document.getElementById('scene'));if(fresh)setTimeout(()=>out.scrollIntoView({behavior:'smooth',block:'start'}),80);document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
+async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p,true)}else{m.textContent='The door stays shut. Try again.'}}
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go(document.getElementById('a').value)});
 const saved=store.get(ID);if(saved)open('aphorisms:'+saved,BLOBS).then(p=>p&&show(p));
 </script>

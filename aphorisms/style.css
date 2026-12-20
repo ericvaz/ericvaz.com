@@ -16,7 +16,9 @@ button.ghost{background:transparent;color:var(--ink)}
 .msg{min-height:1.7em;margin-top:10px;color:var(--ink-faint);font-style:italic}
 details{margin-top:18px;color:var(--ink-soft)}
 summary{cursor:pointer;color:var(--ink-faint)}
-.reveal{border-left:3px solid var(--rust);padding:6px 0 6px 20px;margin:28px 0}
+.reveal{border-left:3px solid var(--rust);padding:6px 0 6px 20px;margin:28px 0;animation:rise .9s ease both}
+.scene{width:100%;display:block;border-radius:10px;margin:28px 0 0;box-shadow:0 6px 24px rgba(30,26,23,.18);animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .reveal p+p{margin-top:12px}
 .nav{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;font-size:15px}
 .sig{font-style:italic;text-align:right}
