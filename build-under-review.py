@@ -610,7 +610,13 @@ def build_licensing():
 <h2>Commissions</h2>
 <p>A commissioned strip is written and drawn for you, on your theme, with the same professor and the same pen-and-ink look.</p>
 {rate_table('Commission', COMMISSIONS)}
-<p class="fine">Each commission includes one round of revisions and the usage we agree on. A 50% deposit confirms the work. Advertising use is quoted separately.</p>
+<p class="fine">Each commission includes one round of revisions and the usage we agree on. Advertising use is quoted separately.</p>
+
+<div class="cta">
+<h2>Book a conference strip</h2>
+<p>Pay by card and I write to you within two working days to agree the theme and the deadline. If your organization needs an invoice, ask for one, and a 50% deposit confirms the work.</p>
+<div class="btns"><a class="primary" href="{PAY_EVENT}">Book by card, $1,500</a><a href="{ENQUIRY}">Ask for an invoice</a></div>
+</div>
 
 <h2>What a licence covers</h2>
 <ul>
@@ -739,8 +745,9 @@ document.getElementById('ngsink').addEventListener('load',function(){{
 
 
 # Stripe payment links; while one is empty its button falls back to an email enquiry
-PAY_SPOTLIGHT = ''
-PAY_STRIP = ''
+PAY_SPOTLIGHT = 'https://buymeacoffee.com/ericvaz/e/612748'
+PAY_STRIP = 'https://buymeacoffee.com/ericvaz/e/612750'
+PAY_EVENT = 'https://buymeacoffee.com/ericvaz/e/612751'
 STUDIO = [
     ('A personal cartoon', 'One person in one panel, ready to print and frame.', '$295'),
     ('A personal four-panel strip', 'A funny true story about one person, in four panels.', '$595'),
@@ -781,7 +788,7 @@ def build_studio():
 
 <div class="cta">
 <h2>Book a place</h2>
-<p>{'Payment is by card through Stripe. I write to you within two working days to collect the photograph and the details.' if PAY_SPOTLIGHT and PAY_STRIP else 'Email me the occasion and the date. I reply within two working days with the next open place and a payment link.'}</p>
+<p>{'Payment is by card. I write to you within two working days to collect the photograph and the details.' if PAY_SPOTLIGHT and PAY_STRIP else 'Email me the occasion and the date. I reply within two working days with the next open place and a payment link.'}</p>
 <div class="btns">{pay(PAY_SPOTLIGHT, 'Book a cartoon, $295', 'personal%20cartoon')}{pay(PAY_STRIP, 'Book a strip, $595', 'personal%20strip')}</div>
 </div>
 
