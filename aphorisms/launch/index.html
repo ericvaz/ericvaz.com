@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>The last door</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">The last door</p>
+<h1>Launch</h1>
+<div id="lock">
+<p class="prompt">This door has no number. Its launch code is at the very end of the document, waiting for one missing flag.</p>
+<form id="f"><input id="a" autocomplete="off" spellcheck="false" placeholder="Launch code" aria-label="Launch code" /><button>Open</button></form>
+<p class="msg" id="m"></p>
+</div>
+<div id="game" hidden>
+<p>A table full of things. Most of them stay where they are. A few can be moved. Put those in the right order.</p>
+<div id="stage">
+<div id="slots"></div>
+<div id="table"></div>
+</div>
+<p class="msg" id="g"></p>
+<div id="win"></div>
+</div>
+<div class="nav"><a href="/aphorisms/">All the riddles</a><span></span></div>
+</main>
+<style>
+main{max-width:980px}
+#stage{position:relative;margin:20px 0 10px;user-select:none;-webkit-user-select:none}
+#slots{display:flex;gap:6px;justify-content:center;padding:14px 0 18px;flex-wrap:nowrap}
+.slot{width:clamp(26px,7.5vw,62px);height:clamp(34px,9vw,72px);border:1.5px dashed var(--ink-faint);border-radius:4px;background:rgba(255,255,255,.25)}
+.slot.hot{border-color:var(--rust);background:rgba(154,59,34,.08)}
+#table{position:relative;height:clamp(420px,62vh,620px);background:radial-gradient(ellipse at 50% 40%,#e9dcc4 0%,#dccbb0 70%,#cdb99a 100%);border-radius:10px;box-shadow:inset 0 0 40px rgba(60,40,20,.25);overflow:hidden}
+.trinket{position:absolute;line-height:1;cursor:default;transition:transform .25s;filter:drop-shadow(0 2px 2px rgba(40,25,10,.25))}
+.trinket.wig{animation:wig .4s}
+@keyframes wig{0%,100%{rotate:0deg}25%{rotate:-12deg}75%{rotate:12deg}}
+.tile{position:absolute;z-index:5;width:clamp(26px,7.5vw,62px);height:clamp(34px,9vw,72px);display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,5.5vw,46px);color:#2a1d10;background:linear-gradient(160deg,#e9c77b,#c49a45 60%,#a77c2e);border-radius:5px;box-shadow:0 3px 6px rgba(40,25,10,.35),inset 0 1px 0 rgba(255,255,255,.5);cursor:grab;touch-action:none}
+.tile.drag{cursor:grabbing;z-index:20;box-shadow:0 10px 18px rgba(40,25,10,.4)}
+.tile.done{background:linear-gradient(160deg,#f3d48a,#d9a94b);box-shadow:0 0 18px rgba(230,170,60,.9)}
+#slots.shake{animation:shake .45s}
+@keyframes shake{20%{translate:-8px}40%{translate:8px}60%{translate:-5px}80%{translate:5px}}
+.big{font-family:'Instrument Serif',Georgia,serif;font-size:56px;line-height:1.1;text-align:center}
+.rocket{position:absolute;font-size:64px;left:50%;bottom:-80px;translate:-50% 0;transition:bottom 3.2s cubic-bezier(.5,0,.9,.4);z-index:30}
+.fly{transition:transform 2.6s cubic-bezier(.5,0,.9,.4),opacity 2.6s!important;opacity:0}
+</style>
+<script>
+const ORDER=["sushi","3","5","7","32","34","35","36","38","39"];
+const dec=new TextDecoder(),te=new TextEncoder();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'')}
+async function key(str){const h=await crypto.subtle.digest('SHA-256',te.encode(str));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}
+async function open(str,blobs){const k=await key(str);for(const b of blobs){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct));return JSON.parse(dec.decode(pt))}catch(e){}}return null}
+const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.setItem('aph:'+id,v)};
+function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
+const href=id=>'/aphorisms/'+id+'/';
+
+const BLOBS=[{"iv":"EyZaG/D4XDDIgYSn","ct":"EpItA7ndK754f0UuD5ZMRiTG078fCjoEZ/R893cmvIrPB+g1kBEaN1zjvw4BeD57L2VRgHwKlJccB8k/z4VUJoQMyZrjgBzQ5o3fqA=="}];
+const TRINKETS=["🍣","🍶","🦉","🐟","🐘","🐹","🦜","🐦‍⬛","🌸","🐕","🦢","🐺","🕯️","🐁","🐉","🐢","🐦","🕷️","🐿️","🦀","🐝","🦎","🪶","🗝️","🧭","🐚","🎲","📎","🧵","🪙","🌙","⭐","🥔","🌰","🪺","🌾","🍂","⏳","🔭","🪐","✉️","🎻","🕰️","🧪","🪁","🌊"];
+const m=document.getElementById('m');
+async function unlock(s){const p=await open('aphorisms:launch:'+norm(s),BLOBS);if(!p){m.textContent='Wrong launch code. Check your flags.';return}store.set('launch',norm(s));document.getElementById('lock').hidden=true;document.getElementById('game').hidden=false;play(p)}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();unlock(document.getElementById('a').value)});
+if(store.get('launch'))unlock(store.get('launch'));
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function play(P){
+ const WORD=P.word,stage=document.getElementById('stage'),slotsEl=document.getElementById('slots'),table=document.getElementById('table'),g=document.getElementById('g');
+ const slots=[...WORD].map(()=>{const d=document.createElement('div');d.className='slot';slotsEl.appendChild(d);return d});
+ const R=rnd(4242),spots=[];
+ function free(x,y,r){return spots.every(s=>Math.hypot(s[0]-x,s[1]-y)>r)}
+ for(const t of TRINKETS){let x,y,k=0;do{x=4+R()*88;y=5+R()*82;k++}while(!free(x,y,9)&&k<40);spots.push([x,y]);
+  const e=document.createElement('div');e.className='trinket';e.textContent=t;e.style.left=x+'%';e.style.top=y+'%';e.style.fontSize=(26+R()*22)+'px';e.style.transform='rotate('+(R()*50-25)+'deg)';
+  e.addEventListener('pointerdown',()=>{e.classList.remove('wig');void e.offsetWidth;e.classList.add('wig');g.textContent='That one stays where it is.'});table.appendChild(e)}
+ const letters=[...WORD].sort(()=>Math.random()-.5);
+ const tiles=letters.map(ch=>{const t=document.createElement('div');t.className='tile';t.textContent=ch;t.si=-1;stage.appendChild(t);
+  let x,y,k=0;do{x=6+Math.random()*84;y=8+Math.random()*78;k++}while(!free(x,y,7)&&k<60);spots.push([x,y]);t.home=[x,y];return t});
+ function rel(el){const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();return[a.left-b.left,a.top-b.top]}
+ function place(t){if(t.si>=0){const[x,y]=rel(slots[t.si]);t.style.left=x+'px';t.style.top=y+'px'}else{const[tx,ty]=rel(table);t.style.left=(tx+t.home[0]/100*table.clientWidth)+'px';t.style.top=(ty+t.home[1]/100*table.clientHeight)+'px'}}
+ tiles.forEach(place);addEventListener('resize',()=>tiles.forEach(place));
+ let won=false;
+ tiles.forEach(t=>{let ox,oy;
+  t.addEventListener('pointerdown',e=>{if(won)return;t.setPointerCapture(e.pointerId);t.classList.add('drag');const r=t.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;if(t.si>=0){t.si=-1}});
+  t.addEventListener('pointermove',e=>{if(!t.classList.contains('drag'))return;const b=stage.getBoundingClientRect();t.style.left=(e.clientX-b.left-ox)+'px';t.style.top=(e.clientY-b.top-oy)+'px';slots.forEach((s,i)=>s.classList.toggle('hot',near(s,e)&&!taken(i)))});
+  t.addEventListener('pointerup',e=>{if(!t.classList.contains('drag'))return;t.classList.remove('drag');slots.forEach(s=>s.classList.remove('hot'));
+   const i=slots.findIndex((s,i)=>near(s,e)&&!taken(i));
+   if(i>=0){t.si=i}else{const tb=table.getBoundingClientRect(),r=t.getBoundingClientRect();const x=(r.left-tb.left)/tb.width*100,y=(r.top-tb.top)/tb.height*100;t.home=[Math.max(0,Math.min(92,x)),Math.max(0,Math.min(88,y))]}
+   place(t);check()})});
+ function near(s,e){const r=s.getBoundingClientRect();return e.clientX>r.left-18&&e.clientX<r.right+18&&e.clientY>r.top-22&&e.clientY<r.bottom+22}
+ function taken(i){return tiles.some(t=>t.si===i&&!t.classList.contains('drag'))}
+ function check(){const word=slots.map((s,i)=>{const t=tiles.find(t=>t.si===i);return t?t.textContent:'_'}).join('');
+  if(word.includes('_')){g.textContent='';return}
+  if(word!==WORD){slotsEl.classList.remove('shake');void slotsEl.offsetWidth;slotsEl.classList.add('shake');g.textContent='Not quite. It is fuel for something that leaves the ground.';return}
+  won=true;tiles.forEach(t=>t.classList.add('done'));g.textContent='';
+  const rk=document.createElement('div');rk.className='rocket';rk.textContent='🚀';table.appendChild(rk);
+  setTimeout(()=>{rk.style.bottom='120%';table.querySelectorAll('.trinket').forEach(e=>{e.classList.add('fly');e.style.transform='translate('+(Math.random()*200-100)+'px,-'+(500+Math.random()*400)+'px) rotate('+(Math.random()*720-360)+'deg)'})},300);
+  setTimeout(()=>{document.getElementById('win').innerHTML='<div class="reveal">'+P.win+'</div>'},2600)}
+ setTimeout(()=>{if(!won&&!g.textContent)g.textContent='Only ten things on this table can move.'},45000);
+}
+</script>
+</body>
+</html>

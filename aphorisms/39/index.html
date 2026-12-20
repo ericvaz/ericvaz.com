@@ -33,7 +33,7 @@ const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.se
 function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
 const href=id=>'/aphorisms/'+id+'/';
 
-const ID="39",BLOBS=[{"iv":"z194ApFr2eswyV0G","ct":"gg36RHmDUZjxDA5SYxMuBML8b7NME0ZS5BnDnN7UPqlABZVvQbd1Myp8HkTy6NeD6PywEM2vmjFRfdet3hCcU2ak4HOtQLfIjW0e2M5sdaqXH3EfPSnbTRZ5BqxOuUWvf4KO/dufLIfOGqCtx8njWYLdT07WXMw8pgixZsSl8O/f3WPdQ8fLNfXxRo6dYdvcMxwZt62OGu2HCf+SHZwkp22PpBWerNS37Tjv3XlpvlQNo0FkQoDxvmP1sftZ"}];
+const ID="39",BLOBS=[{"iv":"J56hRzgex/vNqX2C","ct":"51aFWYrateAvdFNoF6OK9biUbiuKiPq2YgNG0BYK1SnGLM9qOuzOm5q9eIYKXJA7uVprwhzLcGBFTWR7OKF2qvNXDlUsvY7K3Tfd6EX9/002szvV/umsPHPbyqEpem22nOc/dHxkIfTuYUJiOFT3qWLo9AbDBA/4SNGHXCYFklr5ANzcWzojWKdprhtTGeWH11wkQNkneSWqYQ6HBcVhip3Nl/JloTmTCtj7Qfa/VurmkhK2YPkHnhr10ZSK"}];
 const m=document.getElementById('m'),out=document.getElementById('r'),nx=document.getElementById('next');
 function show(p){out.innerHTML='<div class="reveal">'+p.html+'</div>';document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
 async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p)}else{m.textContent='The door stays shut. Try again.'}}
