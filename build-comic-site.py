@@ -141,6 +141,25 @@ def books_block():
             '<div class="grid">' + ''.join(cards) + '</div></div></div></section>\n')
 
 
+NUDGE_CSS = ('<style>.nudge{display:flex;flex-wrap:wrap;gap:10px 12px;justify-content:center;align-items:center;margin:18px 0 4px}'
+             '.nudge a{font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;'
+             'border:2px solid var(--ink);border-radius:999px;padding:9px 18px;color:var(--ink);background:var(--paper);'
+             'box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}'
+             '.nudge a:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}'
+             '.nudge a.primary{background:var(--navy);color:var(--paper)}'
+             '@media(max-width:760px){.nudge a{font-size:13px;padding:8px 14px;text-align:center}}</style>')
+
+
+def nudge_block(ep):
+    """Sign-up and forward line right under the panels, where readers from LinkedIn land."""
+    from urllib.parse import quote
+    url = '%s/%s/' % (NEW, ep['slug'])
+    subject = quote('Under Review: %s' % ep['title'])
+    body = quote('I thought you would enjoy this one: %s\n\nA new strip arrives free by email every Wednesday: %s/#subscribe' % (url, NEW))
+    return ('<div class="nudge"><a class="primary" href="#subscribe">Get it free by email every Wednesday</a>'
+            '<a href="mailto:?subject=%s&amp;body=%s">Forward to a colleague</a></div>' % (subject, body))
+
+
 def event_block():
     """One box under every strip that points event organizers to commissioned strips."""
     return ('<section id="events"><div class="wrap lic" style="padding-top:8px;padding-bottom:8px"><div class="cta">'
@@ -199,6 +218,10 @@ def rewrite(text, rel):
             text = text.replace('<header class="mast', banner + '<header class="mast', 1)
     elif os.path.dirname(rel) in BY_SLUG and '</main>' in text:
         text = text.replace('</main>', '</main>\n' + subscribe_block() + event_block() + books_block(), 1)
+        ep = BY_SLUG[os.path.dirname(rel)]
+        assert '</article>' in text, 'strip page layout changed'
+        text = text.replace('</article>', nudge_block(ep) + '</article>', 1)
+        text = text.replace('</head>', NUDGE_CSS + '</head>', 1)
     return text
 
 
