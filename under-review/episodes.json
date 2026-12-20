@@ -273,5 +273,105 @@
     "alt": "Seated at his desk with the thesis open at the bibliography and a red pen in hand, deadpan, he says: Then I offered to reformat every reference by hand. That, apparently, was too intimate."
    }
   ]
+ },
+ {
+  "n": 12,
+  "slug": "a-day-at-the-zoo",
+  "title": "A Day at the Zoo",
+  "date": "February 2027",
+  "desc": "The professor spends a day at the zoo on fieldwork, studying institutional behaviour. The monkeys seem better organised. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/zo-1-zookeeper.webp",
+    "alt": "At the zoo gates, a smiling zookeeper asks: Are you a zoologist? The professor, holding a clipboard, replies: No. I'm conducting a comparative study of institutional behaviour."
+   },
+   {
+    "src": "/cartoons/img/zo-2-networking.webp",
+    "alt": "Taking notes in front of two chimpanzees grooming each other, the professor says: Strategic networking."
+   },
+   {
+    "src": "/cartoons/img/zo-3-funding.webp",
+    "alt": "As two monkeys tug angrily at the same banana, the professor writes in his notebook: Competition for research funding."
+   },
+   {
+    "src": "/cartoons/img/zo-4-organised.webp",
+    "alt": "The zookeeper asks: Any new findings? The professor, notebook under his arm, says: The monkeys seem better organised."
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "slug": "the-ponzi-scheme",
+  "title": "The Ponzi Scheme",
+  "date": "February 2027",
+  "desc": "A student asks what you can do with a PhD. The professor's answer sounds suspiciously like a pyramid. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/pz-1-phd.webp",
+    "alt": "Across the desk from the professor, a student asks: Professor, what can I do with a PhD?"
+   },
+   {
+    "src": "/cartoons/img/pz-2-professor.webp",
+    "alt": "Holding a mug, the professor answers: You can become a professor."
+   },
+   {
+    "src": "/cartoons/img/pz-3-recruit.webp",
+    "alt": "The student asks: And what do professors do? The professor, gesturing, replies: Recruit more PhD students."
+   },
+   {
+    "src": "/cartoons/img/pz-4-chart.webp",
+    "alt": "Looking at an organisational chart shaped like a pyramid on the desk, the student asks: Isn't that a pyramid scheme? The professor says: Only if you draw the organisational chart."
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "slug": "the-dating-interview",
+  "title": "The Dating Interview",
+  "date": "March 2027",
+  "desc": "The professor tries a dating app and treats the first match like a journal submission. Desk rejection. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/di-1-attraction.webp",
+    "alt": "At his desk, holding a phone with a dating app open, the professor thinks: Perhaps it's time to understand human attraction."
+   },
+   {
+    "src": "/cartoons/img/di-2-screening.webp",
+    "alt": "A message pops up on his phone: I'm looking for a lifelong relationship. I have a very selective screening process."
+   },
+   {
+    "src": "/cartoons/img/di-3-blind.webp",
+    "alt": "Adjusting his glasses as he types, the professor asks: Single-blind or double-blind?"
+   },
+   {
+    "src": "/cartoons/img/di-4-desk.webp",
+    "alt": "A notification with a broken heart reads: You have been unmatched. The professor says: Desk rejection."
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "slug": "spirituality",
+  "title": "Spirituality",
+  "date": "March 2027",
+  "desc": "The professor takes up meditation and is told he is not his h-index. He has one question about enlightenment. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/sp-1-enlightenment.webp",
+    "alt": "Sitting cross-legged on a cushion across from a meditation teacher who asks: What brings you here? The professor, in his tweed jacket and tie, replies: I seek enlightenment."
+   },
+   {
+    "src": "/cartoons/img/sp-2-ego.webp",
+    "alt": "Eyes closed, the teacher says: First, let go of your ego. The professor looks doubtful."
+   },
+   {
+    "src": "/cartoons/img/sp-3-h-index.webp",
+    "alt": "The teacher continues: You are not your title. You are not your h-index. The professor looks alarmed."
+   },
+   {
+    "src": "/cartoons/img/sp-4-cv.webp",
+    "alt": "Raising a finger, the professor asks: Can I put enlightenment on my CV?"
+   }
+  ]
  }
 ]
