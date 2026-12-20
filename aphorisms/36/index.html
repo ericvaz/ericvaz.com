@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aphorism 36</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">Aphorism 36</p>
+<h1>The squirrel</h1>
+<div class="puzzle mono">53 61 79 20 79 65 73 20 61 73 20 74 68 65 20 73 71 75 69 72 72 65 6C 20 62 75 72 69 65 73 20 61 6E 20 61 63 6F 72 6E 3A 20 …</div>
+<p class="prompt">Aphorism 36 is hexadecimal. In which season will the acorn be found?</p>
+<form id="f"><input id="a" autocomplete="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer" /><button>Open</button></form>
+<p class="msg" id="m"></p>
+<details><summary>A small hint</summary><p>Two hex digits per character. 53 is S.</p></details>
+<div id="r"></div>
+<div class="nav"><a href="/aphorisms/">All the riddles</a><a id="next" href="/aphorisms/"></a></div>
+</main>
+<script>
+const ORDER=["sushi","3","5","7","32","34","35","36","38","39"];
+const dec=new TextDecoder(),te=new TextEncoder();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'')}
+async function key(str){const h=await crypto.subtle.digest('SHA-256',te.encode(str));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}
+async function open(str,blobs){const k=await key(str);for(const b of blobs){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct));return JSON.parse(dec.decode(pt))}catch(e){}}return null}
+const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.setItem('aph:'+id,v)};
+function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
+const href=id=>'/aphorisms/'+id+'/';
+
+const ID="36",BLOBS=[{"iv":"WLRgdtEmMRymorfl","ct":"QEUV8+hZStalZWwwWQf9om1RUWQraKKXmVjAg+pbYxDDS14bnZ4Zo1WCXYwU1+2VV17UXO4Iz+6GPH23ecGX3eIgsbqzBsWHoV/n639EpCdUkE55+w1C20+oUd+enVne8bEM/NTN+w2Ffk0AdK+mqUM7iZrliymoI5XYgeN/5K2CyanSMb43f0aDLmvUtpPY4y+NwqD7fOkdrwHx5g1BBJ/tIdXxbuLciAvudSZ/9XA30M7sxUr/zlqdtjC7kjfZ3vvGVm9hwhtlSQHJUme5WxM="},{"iv":"ed9yTzqZ8TsyE82w","ct":"KeGsvqFeXDXpl1kNT+yf2uMiHU3ufLza0GnBb1HUopL2FwDbggPvexZlZg5ZhcSZ+YzvIUQlXd8GaFFKo/NtZbpaBfFo7mIlWYuwZjIWzzYbA516LxXEUlDBjSRrsh/iNXzR9oOJMuL9NjOIcBrS55klNo4EAcuzQf9jKl/sTznWDJ77BLNpmytLDbi6WRbStMtDUW1VV5zwtrgdS51cycz0PIa2DytZzjkanou17igAhjIHwTmEiFZzL9BkSBsCqRS7bumiDxwdmgFWaLlG9Ok="}];
+const m=document.getElementById('m'),out=document.getElementById('r'),nx=document.getElementById('next');
+function show(p){out.innerHTML='<div class="reveal">'+p.html+'</div>';document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
+async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p)}else{m.textContent='The door stays shut. Try again.'}}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go(document.getElementById('a').value)});
+const saved=store.get(ID);if(saved)open('aphorisms:'+saved,BLOBS).then(p=>p&&show(p));
+</script>
+</body>
+</html>

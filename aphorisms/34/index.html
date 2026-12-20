@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aphorism 34</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">Aphorism 34</p>
+<h1>The cuckoo</h1>
+<div class="puzzle mono">Gur phpxbb ynlf vgf rtt va nabgure oveq'f arfg. Orjner gur pbyyrnthr jub nfxf bayl gb nqq n cnentencu, sbe ol gur guveq erivfvba lbh jvyy or srrqvat n puvpx gjvpr lbhe fvmr gung ornef nabgure'f anzr.</div>
+<p class="prompt">This aphorism has been turned halfway round the alphabet. By which revision are you feeding the chick?</p>
+<form id="f"><input id="a" autocomplete="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer" /><button>Open</button></form>
+<p class="msg" id="m"></p>
+<details><summary>A small hint</summary><p>Thirteen letters forward is the same as thirteen back.</p></details>
+<div id="r"></div>
+<div class="nav"><a href="/aphorisms/">All the riddles</a><a id="next" href="/aphorisms/"></a></div>
+</main>
+<script>
+const ORDER=["sushi","3","5","7","32","34","35","36","38","39"];
+const dec=new TextDecoder(),te=new TextEncoder();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'')}
+async function key(str){const h=await crypto.subtle.digest('SHA-256',te.encode(str));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}
+async function open(str,blobs){const k=await key(str);for(const b of blobs){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct));return JSON.parse(dec.decode(pt))}catch(e){}}return null}
+const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.setItem('aph:'+id,v)};
+function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
+const href=id=>'/aphorisms/'+id+'/';
+
+const ID="34",BLOBS=[{"iv":"7BakZ4MhPItJHJbN","ct":"AlwhCSox+phfj3rJlQSwRkWJC1uhA+ZuB73c3eZfQiPNbVGO778FlCb5SQbPYU2VblTOubYpCwXA202OIkcmWhOtvjp0CRwCjNsP5MN1ZLn38eG7KnBKQEYds1WCl9joyeVNe8OnTFZvSnZGJtHtQe3RgArc4tMXmMsIc/kh5IxBiILXoqVrKg0IN6KyIEjzyLT7ocxqG+XAcHqB10eDG5Ql1T96sfKR3X2bc4FyqCXFUmb7Y4/yVxBK/vXBCOrIFkHoF0ff+WBf9IJXQ4lJ87956Efs9GRzj4//kaxRxe2XUxJ2XaD49eNQu3nSG7udertfG+c6TSh/"},{"iv":"en2Uv2n5MzZKGf50","ct":"crTUpUtzLfIlr2+8vEC7OCRwUiD0PuL1earxDqbGU8G1u6B4pd6S3gvfFk4apWEqHpOgCM+Xl4zuUx9/6X+AIh8D0oCHhT+Kjk6GTo71ngklYMPjIY+GxLyycdfXCA0x31gAB6pa5hxiwZor2OgQmD74haYkr77RvU0vIXH6idY2dz/aLwxtDyX+1rGzcwmce7Us7wSzYMIxHqZFz+xR3y+ioE8CyRqwws6H+UGZROkUL1xY7RRUJ/pS9qtpQs4ZXyvR5/a71mAjw+xkO/4BRjyCZZPeIZPD0Np3feWRga8joZ7Gpeu0d9CdUdT3hVURnQWEt5NNrvAv"},{"iv":"mNianFkl5R779VpN","ct":"exJ/0FJCVIdUVsXq3FtuQfrwDxDBoRF9GbU+Df53Ku0NzRqJGb8JGir3Hiowyv2HX6P89dZOdNOJI4Qe497zzgliCbCg1DhIqmdEMg9PaH7OU7pmrWdAFdcQO9GLSo2yRN9XFbzDvJ9O8wNH6f73moxuAOaIYxO7Q6Qf3NwZda2kThENp1/ssH8f4iBxyzl9hA4w2vDorQjcwj3Tn4aNnR2ccOh8SheCCHTMiIMeEGmSNk7hs/BLEMFg0lJKTaoRfhYjt2GAWhkaD56qMuETLjJ4CbSELgkgRI/PfzkIa23+ckk4xP3urNtsKQcgcacAzb+YBjuMe1rr"},{"iv":"5aaR/mlD4VtIqHvK","ct":"iR07Mu5wCtMbU9A736T9aoxCSUnU65MtaX4PdZiemvB62s1zyMvBhMiwtECOOfHb7gsizxOz5yq/qshm/scQpKDMRFIFG31ZavwKwbYhRBTFnYeqcqpz+tC/PkDQ/j/jfp2czmMNMrUvqs79hu7q825wJtZoJXnfoRwildj5J+2vsfJLRWsHdfim8hs01SZmem3b3hcqJtyWv2DbLYavhVXUAMPUYucqeZzb8R30ZOmKJtLrGOsOJ0ZEWUYMdH6FNveAtITqSlqe5KZmnYgaHZo3J96TSiZLFrlyAtYwUUUp0IDEJej9y6KqDPfb0QzJPOLSEVxuXJ3T"},{"iv":"asMOFY5PnEzd4nX/","ct":"mhS7xG9+Fk+xZ+gdtYoV/Cy1g8DWP/qqYuPqfBrIrXcepSEpLTcFmyDwHr2LHCj1oKibYNrye9mf1ULMvnzYxQI7OgPPpHiumPLpjAIAt2MBKKQ5QdN3PZTub3/45faPvKVMQQtb0WdSH4h4yuuwrQSf3N3XUGLHHtO81xHhJP7zpkVnclydz2s//gwJb2XAzsJAcvkITGkxyZnfwS21qpumn0Wg1DFDVtXedOdz+xnSd7QYmTFllXBNrbOCktFuGg69OJjdsnlA2qZAGPM9A4+OBKQIDHSdk+Qbt5zhdJEu2+LCLpcfCxlXvUs+3Pr903x8cXsJPT8P"}];
+const m=document.getElementById('m'),out=document.getElementById('r'),nx=document.getElementById('next');
+function show(p){out.innerHTML='<div class="reveal">'+p.html+'</div>';document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
+async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p)}else{m.textContent='The door stays shut. Try again.'}}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go(document.getElementById('a').value)});
+const saved=store.get(ID);if(saved)open('aphorisms:'+saved,BLOBS).then(p=>p&&show(p));
+</script>
+</body>
+</html>

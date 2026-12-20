@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aphorism 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">Aphorism 7</p>
+<h1>The uncultivated field</h1>
+<div class="puzzle mono">01010100 01101000 01100101 00100000 01111001 01101111 01110101 01101110 01100111 00100000 …</div>
+<p class="prompt">Aphorism 7 is written in 8-bit ASCII. Decode it. What does the young scholar resemble?</p>
+<form id="f"><input id="a" autocomplete="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer" /><button>Open</button></form>
+<p class="msg" id="m"></p>
+<details><summary>A small hint</summary><p>Eight bits make one character. 01010100 is T.</p></details>
+<div id="r"></div>
+<div class="nav"><a href="/aphorisms/">All the riddles</a><a id="next" href="/aphorisms/"></a></div>
+</main>
+<script>
+const ORDER=["sushi","3","5","7","32","34","35","36","38","39"];
+const dec=new TextDecoder(),te=new TextEncoder();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'')}
+async function key(str){const h=await crypto.subtle.digest('SHA-256',te.encode(str));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}
+async function open(str,blobs){const k=await key(str);for(const b of blobs){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct));return JSON.parse(dec.decode(pt))}catch(e){}}return null}
+const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.setItem('aph:'+id,v)};
+function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
+const href=id=>'/aphorisms/'+id+'/';
+
+const ID="7",BLOBS=[{"iv":"6VUkwZc0VRBEZ4X2","ct":"WjyFI5/48KNLaeQhgLT39k+Lt/nLXpa+5HBmgK+SnOcOQu2MuZwhubLQw66b2RiBARcgsiRVIgrGRNPCmo+NyxndLl/VGKb0+oE1u4haLON/6oiyh2/vF7e9FL66DbuWBfwZVz4uDNaCbkqAi3rChA80eOw317D2F8DH52fhP1t0AQ97n22fjBUcFSmE5LKl4qtn48TuLLot7NCwlvBBPjrsO5XnHMICoPdoP17dhi1r/rs0+/mR650kCsQJOUSGU1a5JLQIjfs0T7RMpAKMy2p5zrwzcNWFbsZQtnF8e5IzV9qH4ckk/zfYI+uTq3hiAO9WDFANLl7qz5fyNr+OPRlCZI3iwyialMwZvKnDghoIPV8sytOrBOqmdtslRLNgG3/LuwAaLLy9udF3CfF1njE2WByGlBSD5dWcwneSRN45FZdtME4sRPO4Xc94v2INxXqXc8DgVoO3qhzN6j2VZ5IIoFCSP0MVLwZ+9nagLQe4MQwveppl6g3R3TYsTJtHK4kpbDVTJamvroJrrvuD"}];
+const m=document.getElementById('m'),out=document.getElementById('r'),nx=document.getElementById('next');
+function show(p){out.innerHTML='<div class="reveal">'+p.html+'</div>';document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
+async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p)}else{m.textContent='The door stays shut. Try again.'}}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go(document.getElementById('a').value)});
+const saved=store.get(ID);if(saved)open('aphorisms:'+saved,BLOBS).then(p=>p&&show(p));
+</script>
+</body>
+</html>

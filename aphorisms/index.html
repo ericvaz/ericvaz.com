@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aphorisms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">A field of riddles</p>
+<h1>Aphorisms</h1>
+<p>Each aphorism with a secret has a door here. Every answer you find is a key, and the keys together open one more aphorism that is written nowhere else.</p>
+<div class="bar"><i id="bar"></i></div>
+<p class="msg" id="count"></p>
+<ol class="list">
+<li><a href="/aphorisms/sushi/"><span class="num">1.</span>The banquet</a><span id="s-sushi"></span></li>
+<li><a href="/aphorisms/3/"><span class="num">3.</span>The masher</a><span id="s-3"></span></li>
+<li><a href="/aphorisms/5/"><span class="num">5.</span>The salmon</a><span id="s-5"></span></li>
+<li><a href="/aphorisms/7/"><span class="num">7.</span>The uncultivated field</a><span id="s-7"></span></li>
+<li><a href="/aphorisms/32/"><span class="num">32.</span>The sealed envelope</a><span id="s-32"></span></li>
+<li><a href="/aphorisms/34/"><span class="num">34.</span>The cuckoo</a><span id="s-34"></span></li>
+<li><a href="/aphorisms/35/"><span class="num">35.</span>The river</a><span id="s-35"></span></li>
+<li><a href="/aphorisms/36/"><span class="num">36.</span>The squirrel</a><span id="s-36"></span></li>
+<li><a href="/aphorisms/38/"><span class="num">38.</span>The tenure process</a><span id="s-38"></span></li>
+<li><a href="/aphorisms/39/"><span class="num">39.</span>The torn thread</a><span id="s-39"></span></li>
+</ol>
+<div id="final"></div>
+</main>
+<script>
+const ORDER=["sushi","3","5","7","32","34","35","36","38","39"];
+const dec=new TextDecoder(),te=new TextEncoder();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'')}
+async function key(str){const h=await crypto.subtle.digest('SHA-256',te.encode(str));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}
+async function open(str,blobs){const k=await key(str);for(const b of blobs){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct));return JSON.parse(dec.decode(pt))}catch(e){}}return null}
+const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.setItem('aph:'+id,v)};
+function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
+const href=id=>'/aphorisms/'+id+'/';
+
+const FINAL=[{"iv":"0lJB9YEhzc0ZC2EQ","ct":"GWbzkszMKAr6y0NjRiF9Uo7MG8CASCF1BpCUAurYUbWx7HVM0/pLYwWiF0o/PkF3UQUtFDO77aiPoHhYXaVdAoZF4RKykGbx5h70+7BTO2lY/dS5Fha/uqrMIwM/xfFnWdhoWjnBHRQzPS0S7OZFfUt6Omx9ZM9wmCdEIBnMfOH1b9+veMCpTLq9xH3uGTwvmeBfj1HRiy6uxynTB2TZ3EH+TwnXoWG6qB+h439z8G7na/Rjry3yDYzPoqVIbvDN5MyjL+5tTQ+xKSAd8FpCLyCUWA5GXO0OmTPIIJ9tmmBUjvnMY8+8xPLfrKGH0OnrshlDSaMxwmO1K6LQfyhpxZeBeSm8TnltM8JWCR3EwXWM1eId3W1rbQuP6JgrZ7YIjTt9fIH7d/nIYcBvh2aECTSfTVX8wpYSjXVZ4qp26vRZAskfpDi23V4PVte3AftdFaStyV7SzJbbV6f/am/d0zxr5g=="}];
+const q=new URLSearchParams(location.search);
+if(q.get('sushi')){store.set('sushi',norm(q.get('sushi')));history.replaceState(null,'','/aphorisms/')}
+let n=0;for(const id of ORDER){if(store.get(id)){n++;const s=document.getElementById('s-'+id);s.textContent='opened';s.className='done'}}
+document.getElementById('count').textContent=n+' of '+ORDER.length+' doors open';
+document.getElementById('bar').style.width=(100*n/ORDER.length)+'%';
+if(n===ORDER.length){open('aphorisms:final:'+ORDER.map(id=>store.get(id)).join('|'),FINAL).then(p=>{if(p)document.getElementById('final').innerHTML='<div class="reveal">'+p.html+'</div>'})}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>The banquet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">Aphorism 1</p>
+<h1>The banquet</h1>
+<p>To invite too many co-authors is to divide a single piece of sushi among a banquet of guests.</p>
+<canvas id="c" style="width:100%;display:block;margin:28px 0 14px;touch-action:none;cursor:crosshair" aria-label="The print New Year's Sake and Sushi, breaking into pieces"></canvas>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+<label for="co" style="white-space:nowrap">Co-authors: <strong id="cv">1</strong></label>
+<input id="co" type="range" min="1" max="1000" value="1" style="flex:1;min-width:180px;padding:0;border:0;background:none" />
+<button id="read" class="ghost">Read it</button>
+</div>
+<p class="msg" id="note">Move through the banquet to scatter it. Hold still and it gathers itself again. Invite a thousand co-authors and watch very closely.</p>
+<p style="font-size:13px;color:var(--ink-faint);margin-top:24px">Ryūryūkyo Shinsai, <em>New Year's Sake and Sushi</em>, ca. 1810. The Metropolitan Museum of Art, H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929. Public domain.</p>
+<div class="nav"><a href="/aphorisms/">All the riddles</a><span></span></div>
+</main>
+<script>
+const QR=["111111101110101010000010001111111","100000101001100011010110101000001","101110101010000011110011001011101","101110100101100000000000101011101","101110101110111101101101101011101","100000100100011001101011101000001","111111101010101010101010101111111","000000000110010000111010000000000","100111111110100101010000010010111","100000011011100100110001000011110","011001111001101111100101001011111","000111001001001001011000110100110","100100100000011011101111001100001","111111010100010011010111010100100","010011111001111010100010001101000","001000001011111100110010010011101","000001110110101000011001111111000","101000000101111100110110001010111","001111100010110100010001000101101","110011010100100101110100110011100","000100111011101100001101100101010","101101010111100011101111010110000","100101110100110110000011011001111","100011010100110011000011010100100","111110110001100100011001111111000","000000001101111110000000100010100","111111101101110100111111101010100","100000101000100010010001100011110","101110101110101001111101111110010","101110101100010001001001010101001","101110100000101010101011100110111","100000100101011110100011011110111","111111101000011011000001100111000"];
+const TEXT=['To invite too many','co-authors is to divide','a single piece of sushi','among a banquet of guests'];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const slider=document.getElementById('co'),cvOut=document.getElementById('cv'),note=document.getElementById('note');
+const img=new Image();img.src='sushi.jpg';
+let W,H,S=1,parts=[],col,mode='home',mouse={x:-1e4,y:-1e4,moved:0},c=1,qrTimer=0,intro=true;
+const PAPER='#f2ebdf';
+function size(){const r=cv.getBoundingClientRect();S=r.width/W;cv.width=Math.round(r.width*devicePixelRatio);cv.height=Math.round(H*S*devicePixelRatio);cv.style.height=(H*S)+'px';ctx.setTransform(S*devicePixelRatio,0,0,S*devicePixelRatio,0,0)}
+function sample(){const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.drawImage(img,0,0,W,H);col=x.getImageData(0,0,W,H).data}
+function colourAt(x,y,s){let r=0,g=0,b=0,n=0;const st=Math.max(1,s>>2);for(let j=y;j<Math.min(H,y+s);j+=st)for(let i=x;i<Math.min(W,x+s);i+=st){const k=(j*W+i)*4;r+=col[k];g+=col[k+1];b+=col[k+2];n++}return 'rgb('+(r/n|0)+','+(g/n|0)+','+(b/n|0)+')'}
+function cellFor(c){if(c<=1)return Math.max(W,H);const pieces=Math.pow(c,1.42);return Math.max(4,Math.sqrt(W*H/pieces))}
+function build(scatterFrom){const cell=intro?6:cellFor(c);const old=parts;parts=[];let i=0;
+ for(let y=0;y<H;y+=cell)for(let x=0;x<W;x+=cell){const w=Math.min(cell,W-x),h=Math.min(cell,H-y);const p=old[i%Math.max(1,old.length)];
+  parts.push({hx:x,hy:y,w,h,x:scatterFrom?Math.random()*W:(p?p.x:x),y:scatterFrom?Math.random()*H:(p?p.y:y),vx:0,vy:0,tx:x,ty:y,fill:colourAt(x|0,y|0,Math.ceil(cell)),dark:false});i++}
+ setTargets()}
+function setTargets(){
+ if(mode==='home'){for(const p of parts){p.tx=p.hx;p.ty=p.hy;p.dark=false}}
+ else if(mode==='scatter'){for(const p of parts){p.tx=Math.random()*W;p.ty=Math.random()*H;p.dark=false}}
+ else if(mode==='text'){const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');let fs=Math.floor(H/6.2);const F=z=>'italic '+z+'px "Instrument Serif", Georgia, serif';x.font=F(fs);const mw=Math.max(...TEXT.map(t=>x.measureText(t).width));fs=Math.floor(Math.min(fs,fs*W*0.9/mw));x.font=F(fs);x.textAlign='center';x.textBaseline='middle';
+  TEXT.forEach((t,k)=>x.fillText(t,W/2,H/2+(k-1.5)*fs*1.15));const d=x.getImageData(0,0,W,H).data;const pts=[];const st=3;for(let y=0;y<H;y+=st)for(let i=0;i<W;i+=st)if(d[(y*W+i)*4+3]>128)pts.push([i,y]);
+  pts.sort(()=>Math.random()-.5);parts.forEach((p,k)=>{const q=pts[k%pts.length];p.tx=q[0];p.ty=q[1];p.dark=false})}
+ else if(mode==='qr'){const n=QR.length,side=Math.min(W,H)*0.86,m=side/n,ox=(W-side)/2,oy=(H-side)/2;const dark=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(QR[y][x]==='1')dark.push([ox+x*m,oy+y*m]);
+  parts.forEach((p,k)=>{const q=dark[k%dark.length];p.tx=q[0];p.ty=q[1];p.dark=true;p.m=m})}}
+function step(){const now=performance.now();const still=now-mouse.moved>900;const k=mode==='home'?(still?0.06:0.012):0.09;
+ for(const p of parts){let ax=(p.tx-p.x)*k,ay=(p.ty-p.y)*k;const dx=p.x+p.w/2-mouse.x,dy=p.y+p.h/2-mouse.y,d2=dx*dx+dy*dy,R=70;
+  if(d2<R*R&&mode==='home'){const d=Math.sqrt(d2)||1,f=(R-d)/R*6;ax+=dx/d*f;ay+=dy/d*f}
+  p.vx=(p.vx+ax)*0.82;p.vy=(p.vy+ay)*0.82;p.x+=p.vx;p.y+=p.vy}}
+function draw(){ctx.fillStyle=PAPER;ctx.fillRect(0,0,W,H);
+ const gap=(intro||c<=1)?0:0.5*Math.log(c)/Math.log(1000);
+ for(const p of parts){if(p.dark){const m=p.m*1.02;ctx.fillStyle='#14110f';ctx.fillRect(p.x,p.y,m,m);continue}
+  const sw=p.w*(1-gap),sh=p.h*(1-gap);
+  if(p.w>=14)ctx.drawImage(img,p.hx/W*img.naturalWidth,p.hy/H*img.naturalHeight,p.w/W*img.naturalWidth,p.h/H*img.naturalHeight,p.x,p.y,sw,sh);
+  else{ctx.fillStyle=p.fill;ctx.fillRect(p.x,p.y,Math.max(1.2,sw),Math.max(1.2,sh))}}}
+function loop(t){
+ if(c>=1000&&mode!=='text'){if(!qrTimer)qrTimer=t;const ph=((t-qrTimer)/1000)%10,want=ph<3?'home':ph<5?'scatter':ph<6.4?'qr':ph<8?'scatter':'home';if(want!==mode){mode=want;setTargets()}}
+ step();draw();requestAnimationFrame(loop)}
+function setC(v){intro=false;c=+v;cvOut.textContent=c;note.textContent=c===1?'One author, one piece of sushi. Everyone is fed.':c<50?'Each receives a fragment.':c<400?'None is nourished.':c<1000?'And all insist they have contributed to the meal.':'A thousand co-authors. Watch very closely.';if(c<1000&&mode!=='text'){qrTimer=0;mode='home'}build(false)}
+img.onload=()=>{W=img.naturalWidth>900?900:img.naturalWidth;H=Math.round(W*img.naturalHeight/img.naturalWidth);size();sample();c=1;build(true);setTimeout(()=>{intro=false;if(c===1)build(false)},3800);note.textContent='Move through the banquet to scatter it. Hold still and it gathers itself again. Invite a thousand co-authors and watch very closely.';requestAnimationFrame(loop)};
+let rt;slider.addEventListener('input',e=>{clearTimeout(rt);cvOut.textContent=e.target.value;rt=setTimeout(()=>setC(e.target.value),60)});
+document.getElementById('read').addEventListener('click',e=>{if(mode==='text'){mode='home';e.target.textContent='Read it'}else{if(c<600){slider.value=600;setC(600)}mode='text';e.target.textContent='Return it'}setTargets()});
+function pt(e){const r=cv.getBoundingClientRect(),s=e.touches?e.touches[0]:e;mouse.x=(s.clientX-r.left)/S;mouse.y=(s.clientY-r.top)/S;mouse.moved=performance.now()}
+cv.addEventListener('mousemove',pt);cv.addEventListener('touchmove',e=>{pt(e)},{passive:true});
+cv.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-1e4});cv.addEventListener('touchend',()=>{mouse.x=mouse.y=-1e4});
+addEventListener('resize',()=>{if(W)size()});
+</script>
+</body>
+</html>

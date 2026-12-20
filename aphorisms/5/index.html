@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aphorism 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">Aphorism 5</p>
+<h1>The salmon</h1>
+<div class="puzzle mono">50.9178, -119.6251</div>
+<p class="prompt">Follow these coordinates upstream. Which river do the salmon return to?</p>
+<form id="f"><input id="a" autocomplete="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer" /><button>Open</button></form>
+<p class="msg" id="m"></p>
+<details><summary>A small hint</summary><p>Paste them into Google Maps.</p></details>
+<div id="r"></div>
+<div class="nav"><a href="/aphorisms/">All the riddles</a><a id="next" href="/aphorisms/"></a></div>
+</main>
+<script>
+const ORDER=["sushi","3","5","7","32","34","35","36","38","39"];
+const dec=new TextDecoder(),te=new TextEncoder();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'')}
+async function key(str){const h=await crypto.subtle.digest('SHA-256',te.encode(str));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}
+async function open(str,blobs){const k=await key(str);for(const b of blobs){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct));return JSON.parse(dec.decode(pt))}catch(e){}}return null}
+const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.setItem('aph:'+id,v)};
+function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
+const href=id=>'/aphorisms/'+id+'/';
+
+const ID="5",BLOBS=[{"iv":"FlwpXg/ZSso18R++","ct":"hIgbHQ1nFw1f8AS9dw77GR+EFBVhZ3immwzz+BQ+VYpUl7Y6GbswctYicsVNtqukpuIE//DWB1RhIiPvn4Q6CfIhPHv7i6g/YaGDtJUhkCgdJYYOJuCxf8UBE/WB1Qq3r4yPVNuPCWT2TFUm02jzwl1bq5BS3s6oMy25YLLSiJGoxPb1soHO0oC7nAlTxoMqUmcMiMqoMiEWwvxuKvEsHuoqBAXj3JRJF8sp2T2IiAZXeKjr07Qe1+wn1HSMkq7ZXEk9QiGfdSR5l6hgDq2O9+qcqE7m7lDdCugCKDC88vEBeo+o4H49zr6WB53qi4g4xzpGO+t/+Hfr//nY5WsNECjJKG1zQMYzk8jKkQwqTe51lzGiAniDz7oglAc="},{"iv":"uqtLOMl80csVLHsx","ct":"HaxHkOyyVxfFJRNesHBRJEVuBqMup5lDsRVw1aYB6k/NxwYVi6R98kG+QF4TfpCZWIkIaWnUUvQEt7TT9gSNcnC2o0B/uty7Poy/ANpFJI3vzFdHffsVS9dJLv6pWp3bZUNxCsehEFt077MustsEulgf21EJJUFfBe1wQeYU62emCGHteEr+eSvGSxeFIFiURjmSvYlARpouQ1su+eYDwL8Rr3zm/kumzhL7dMtlOpKFlf0lW1wOjRS2Xlgwgj//8+JFK1BeK87G4jplgaoVLvrAY1VgTaZ5Lrt7anTmwsPeK+JJeHYfIaZkaCKPckAimCI+mBf6kfCo2qSDmQoECnIJpjuRXAurXVQGOmmuJOcuWrIfh7BXeGGKTV4="},{"iv":"5SyK9Be6mKNHrSZI","ct":"dzphCcsK9SxbGkNIXI+wt5rBCOU4SjSZMz+qcSoZXzmztAekPP+LxFBStRIUqdW89MxMZoahF/56AwxZLIdVVKtIOMBHdJuwwtp6nkpOY666ZmGrOh0O6CDvhXftQ+wmcs2TkZim1J4PNfvvv9prPEu9vLC1b+0E44bziZs9eoIBgxkQ+svX/wFewYB3wVDk8Z7n0gN/f0SSTfCZ25f/xjCxp/21ZECYYbMJGPDjAfOWDyVOGFkH/R0Qv9d271zcJvdsv1z1Rpk3APBLHdVBY77MyE5YBkCOB9WgcSDqrRspfOlNmp7W3l1bt2gA04YsRs0XkpgQ8H+1FuRCVpDTbb+QfkwEHzdtM/pqM7RzY8a/l+3imsZqjkAtZOM="}];
+const m=document.getElementById('m'),out=document.getElementById('r'),nx=document.getElementById('next');
+function show(p){out.innerHTML='<div class="reveal">'+p.html+'</div>';document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
+async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p)}else{m.textContent='The door stays shut. Try again.'}}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go(document.getElementById('a').value)});
+const saved=store.get(ID);if(saved)open('aphorisms:'+saved,BLOBS).then(p=>p&&show(p));
+</script>
+</body>
+</html>

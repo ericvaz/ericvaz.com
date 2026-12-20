@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aphorism 38</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/aphorisms/style.css" />
+</head>
+<body>
+<main>
+<p class="eyebrow">Aphorism 38</p>
+<h1>The tenure process</h1>
+<div class="puzzle">To understand the tenure process, see aphorism 38.</div>
+<p class="prompt">What is this called?</p>
+<form id="f"><input id="a" autocomplete="off" spellcheck="false" placeholder="Your answer" aria-label="Your answer" /><button>Open</button></form>
+<p class="msg" id="m"></p>
+<details><summary>A small hint</summary><p>A function that calls itself.</p></details>
+<div id="r"></div>
+<div class="nav"><a href="/aphorisms/">All the riddles</a><a id="next" href="/aphorisms/"></a></div>
+</main>
+<script>
+const ORDER=["sushi","3","5","7","32","34","35","36","38","39"];
+const dec=new TextDecoder(),te=new TextEncoder();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/^(the|a|an)\s+/,'').replace(/[^a-z0-9]/g,'')}
+async function key(str){const h=await crypto.subtle.digest('SHA-256',te.encode(str));return crypto.subtle.importKey('raw',h,'AES-GCM',false,['decrypt'])}
+async function open(str,blobs){const k=await key(str);for(const b of blobs){try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(b.iv)},k,ub(b.ct));return JSON.parse(dec.decode(pt))}catch(e){}}return null}
+const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.setItem('aph:'+id,v)};
+function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
+const href=id=>'/aphorisms/'+id+'/';
+
+const ID="38",BLOBS=[{"iv":"JGnMsQ3KCmeheSA5","ct":"AlM/5uuE0a4xQQ9MfF321F8XgWioQ/v6sz6WWjzL9wORjf3d3wBGP4nkN5KL8Bcr/7qjYBaX+eMBY1skQbU2B7Imx8Lf0Eicsu+ZdzmhqZbPIOym2FX/iPeQkWuGrmB/Ou4kRf2pbytpVNJzAw5E57dk62j4NI+XHa4c5YVx3UGr5F5CrsRvCmXIX9aEgUas0oR99eRyZOZ8ut6N7853FRz7CxHyYCM46ePxOVig3XU4uepNJrCykLpnYEeH4l6CjQu+qRxCXeuP3BA5i/7eqq7kI8NaE4J+w39X"},{"iv":"nHYRkl5lsk50lgN7","ct":"LMTLKAi+3ys8+/atpiJ/3wWk8H9JR6qSrteq02xFJ0x5Sv8pV4yGoA19OnxSsN0xDNsecZrM2twupg9d8rCRKfm9QoA9bp4i3I06Q9RQRZM/grQWoapg45XwwXtVD8vkZ2/uY8pf70eTKq9EKhqr/CgDO0FUext0UowYRmFtfl1J1PElCIAufFjQaC4f8HV1su2QZi4puUv/4S36yNHrcvyNqTWBr6fEQvIyPGQLL/CA77LT9F5heJVyOPTJ+G0UWi829sRBoXYLyAEjcFMF6eHptHMbdSOzfG2D"},{"iv":"tJmPDb6ybUCCzT+s","ct":"MYrdpWT3v+yUkBKbqB+4+fWEd8e7x0zNsfnJSqMAHHZjhdAGBATKW7lUvqOf6f5vf5cfQMos9LtEHXrV109CgesW/LxFEly/UBlMZOBufGqi/Vy9cKASOefYxyugQJ/uuEHnVuX+XojCygnSRr+HGEG6ZtlYhUvK5On+UfMihUoUBtvuLQ1pQhGGRAJbPXhugqkDl1VeLawM6DOqC2n3XFzOIvTchlfKg5fdW2EdJkXIfQYX66hZMdFZgte1xpvlUy1tnum/mmI419J4NHEe5BfB/5BLg5G28YYY"},{"iv":"mEOWwFS5Ww0ed/Oq","ct":"QojxtfgmhmOTaTGR7N7bPaPh+MSMeK66hrRIJp10GrUVhrV5EZoDQZLu0dVC8q6MZgHzzjiefnQCN0/3Pygv010/9Hd7Wq9qV8O5DwMc6vxgKVRYIWB3qz/YUiVjgvt/0IlE9DVBgGXjcSA/h1HDwXv4bsgOl7W6OfdBpHmeu9ajSvbog59e2Izw6jgzQk3pA/IQR2zBESfynRNYSQZ9EHt0EnlTjHIueebjnpsSzF/LrSMR9KDJi3h2AQP7OzG9zpD7f9ECk/Q0PI5RX6XFveT+sAz6VkwJ+t4K"}];
+const m=document.getElementById('m'),out=document.getElementById('r'),nx=document.getElementById('next');
+function show(p){out.innerHTML='<div class="reveal">'+p.html+'</div>';document.getElementById('f').style.display='none';m.textContent='Opened.';const n=nextUnsolved(ID);if(n){nx.href=href(n);nx.textContent=n==='sushi'?'Next: the banquet':'Next: aphorism '+n}else{nx.href='/aphorisms/';nx.textContent='Every door is open'}}
+async function go(s){const p=await open('aphorisms:'+norm(s),BLOBS);if(p){store.set(ID,p.canon);show(p)}else{m.textContent='The door stays shut. Try again.'}}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go(document.getElementById('a').value)});
+const saved=store.get(ID);if(saved)open('aphorisms:'+saved,BLOBS).then(p=>p&&show(p));
+</script>
+</body>
+</html>
