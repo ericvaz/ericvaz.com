@@ -60,7 +60,7 @@ const store={get:id=>localStorage.getItem('aph:'+id),set:(id,v)=>localStorage.se
 function nextUnsolved(after){const i=ORDER.indexOf(after);for(let j=1;j<=ORDER.length;j++){const id=ORDER[(i+j)%ORDER.length];if(!store.get(id))return id}return null}
 const href=id=>'/aphorisms/'+id+'/';
 
-const BLOBS=[{"iv":"M49sHXh3a/BGETst","ct":"J1QlNuyT30+q9J8jynWjNec88z91Nzpmcq8l99ZkhCQ5jIVA5Gba2L9v2FgZ/dB0WXW09im6I006eVX7vxdQHuXumdTSCH8ix2j9OA=="}];
+const BLOBS=[{"iv":"xymzMnPymlbnJwPj","ct":"8gjs0F6BLaNcu5kKt8VqjirfYlbukiSqtCHYI2Pr4taGmaW+PLlTe2bL4N6MmmVvsmU3Y+ovGWcOT50H0tmIJDiouHSjdSdXfIsdSA=="}];
 const TRINKETS=["🍣","🍶","🦉","🐟","🐘","🐹","🦜","🐦‍⬛","🌸","🐕","🦢","🐺","🕯️","🐁","🐉","🐢","🐦","🕷️","🐿️","🦀","🐝","🦎","🪶","🗝️","🧭","🐚","🎲","📎","🧵","🪙","🌙","⭐","🥔","🌰","🪺","🌾","🍂","⏳","🔭","🪐","✉️","🎻","🕰️","🧪","🪁","🌊"];
 const m=document.getElementById('m');
 async function unlock(s){const p=await open('aphorisms:launch:'+norm(s),BLOBS);if(!p){m.textContent='Wrong launch code. Check your flags.';return}store.set('launch',norm(s));document.getElementById('lock').hidden=true;document.getElementById('game').hidden=false;play(p)}
