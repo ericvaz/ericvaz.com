@@ -21,17 +21,17 @@
 <meta name="twitter:image" content="https://ericvaz.com/fiction/og.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --paper: #f2ebdf;
-    --paper-deep: #e8dfcf;
-    --ink: #1e1a17;
-    --ink-soft: #4b433c;
-    --ink-faint: #8a7f73;
-    --rust: #9a3b22;
-    --lake: #3f5560;
-    --rule: rgba(30, 26, 23, 0.16);
+    --paper: #f5f1e8;
+    --paper-deep: #e9e3d6;
+    --ink: #1a2233;
+    --ink-soft: #3a4356;
+    --ink-faint: #5b6478;
+    --rust: #7a1f2b;
+    --lake: #8b753d;
+    --rule: rgba(11, 38, 82, 0.14);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -57,7 +57,7 @@
   }
   .bar a { text-decoration: none; color: var(--ink-soft); }
   .bar a:hover { color: var(--rust); }
-  .bar .name { font-family: 'Instrument Serif', serif; font-size: 22px; letter-spacing: .02em; text-transform: none; color: var(--ink); }
+  .bar .name { font-family: 'Cormorant Garamond', serif; font-size: 22px; letter-spacing: .02em; text-transform: none; color: var(--ink); }
 
   .hero {
     max-width: 1080px; margin: 0 auto; padding: 90px 32px 70px;
@@ -65,7 +65,7 @@
     border-bottom: 1px solid var(--rule);
   }
   .hero h1 {
-    font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic;
+    font-family: 'Cormorant Garamond', serif; font-weight: 400; font-style: italic;
     font-size: clamp(84px, 13vw, 168px); line-height: .85; letter-spacing: -.02em;
   }
   .hero h1 span { color: var(--rust); font-style: normal; }
@@ -80,8 +80,8 @@
     padding: 16px 0; border-top: 1px solid var(--rule); text-decoration: none;
   }
   .contents li:last-child a, .contents li:last-child .row { border-bottom: 1px solid var(--rule); }
-  .contents .n { font-family: 'Instrument Serif', serif; font-size: 20px; color: var(--rust); }
-  .contents .t { font-family: 'Instrument Serif', serif; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; transition: color .2s, padding-left .25s; }
+  .contents .n { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--rust); }
+  .contents .t { font-family: 'Cormorant Garamond', serif; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; transition: color .2s, padding-left .25s; }
   .contents .ext { font-size: .6em; color: var(--ink-faint); }
   .contents .v { font-size: 14px; font-style: italic; color: var(--ink-faint); text-align: right; }
   .contents li a:hover .t { color: var(--rust); padding-left: 10px; }
@@ -93,15 +93,15 @@
     font-size: 26px; margin: -40px 0 70px;
   }
   .story header { text-align: center; margin-bottom: 48px; }
-  .story .num { font-family: 'Instrument Serif', serif; font-size: 22px; color: var(--rust); letter-spacing: .1em; }
+  .story .num { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--rust); letter-spacing: .1em; }
   .story h2 {
-    font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic;
+    font-family: 'Cormorant Garamond', serif; font-weight: 400; font-style: italic;
     font-size: clamp(44px, 6.5vw, 72px); line-height: 1; margin: 10px 0 18px; letter-spacing: -.01em;
   }
   .story .byline { font-size: 14px; color: var(--ink-faint); }
   .prose p { margin-bottom: 1.25em; text-align: justify; hyphens: auto; }
   .prose p:first-child::first-letter {
-    font-family: 'Instrument Serif', serif; float: left; font-size: 5.2em; line-height: .78;
+    font-family: 'Cormorant Garamond', serif; float: left; font-size: 5.2em; line-height: .78;
     padding: .06em .1em 0 0; color: var(--rust);
   }
   .prose p:first-child::first-line { font-variant: small-caps; letter-spacing: .04em; }
@@ -112,7 +112,7 @@
     background: var(--ink); color: var(--paper-deep);
     padding: 64px 32px; text-align: center; font-size: 15px;
   }
-  footer .sig { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 34px; margin-bottom: 10px; }
+  footer .sig { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 34px; margin-bottom: 10px; }
   footer a { color: var(--paper); text-decoration: none; border-bottom: 1px solid rgba(242,235,223,.35); }
   footer a:hover { border-bottom-color: var(--paper); }
   footer p { opacity: .8; }
@@ -127,6 +127,13 @@
     .prose p { text-align: left; }
     body { font-size: 17px; }
   }
+
+  /* brand alignment: navy headings, Cormorant display, navy footer */
+  .bar .name, .hero h1, .story h2, .contents .t { color: #0b2652; }
+  .hero h1, .story h2 { font-weight: 500; }
+  .contents .t { font-weight: 600; }
+  .bar .name { font-weight: 500; letter-spacing: .18em; text-transform: uppercase; font-size: 20px; }
+  footer { background: #0a1628; }
 </style>
 </head>
 <body>
