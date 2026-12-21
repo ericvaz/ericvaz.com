@@ -373,5 +373,80 @@
     "alt": "Raising a finger, the professor asks: Can I put enlightenment on my CV?"
    }
   ]
+ },
+ {
+  "n": 16,
+  "slug": "reply-all",
+  "title": "Reply All",
+  "date": "February 2027",
+  "desc": "The department announces a policy to reduce unnecessary email, and everyone replies to all. The professor finds his own solution. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/ra-1-policy.webp",
+    "alt": "At his desk, reading his laptop with a hand on his chin, the professor says: A new policy to reduce unnecessary email."
+   },
+   {
+    "src": "/cartoons/img/ra-2-thanks.webp",
+    "alt": "His laptop and phone buzz as replies pour in: Thanks! Agreed! Thank you, everyone! The professor looks alarmed."
+   },
+   {
+    "src": "/cartoons/img/ra-3-stop.webp",
+    "alt": "A message marked Reply All fills the screen: Please stop replying to everyone. The professor stares at it."
+   },
+   {
+    "src": "/cartoons/img/ra-4-working.webp",
+    "alt": "Calmly drinking tea beside a laptop that shows Inbox 312 unread, the professor says: It's working. I've stopped reading emails."
+   }
+  ]
+ },
+ {
+  "n": 17,
+  "slug": "office-hours",
+  "title": "Office Hours",
+  "date": "February 2027",
+  "desc": "Nobody comes to office hours, until the night before the exam. The professor responds to demand. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/oh-1-open.webp",
+    "alt": "At his desk beside an open door with a sign reading Office Hours: Tuesday 2-3 PM, the professor says: My door is always open."
+   },
+   {
+    "src": "/cartoons/img/oh-2-empty.webp",
+    "alt": "Alone in his office as the clock shows 2:55, the professor says: Perhaps everyone understands the material."
+   },
+   {
+    "src": "/cartoons/img/oh-3-midnight.webp",
+    "alt": "At home in striped pyjamas at 11:58 pm, his laptop showing 47 new messages, the professor says: Of course. The exam is tomorrow."
+   },
+   {
+    "src": "/cartoons/img/oh-4-demand.webp",
+    "alt": "Taping a new sign reading Office Hours: Midnight over the old one, the professor says: Midnight, by popular demand."
+   }
+  ]
+ },
+ {
+  "n": 18,
+  "slug": "marking-season",
+  "title": "Marking Season",
+  "date": "February 2027",
+  "desc": "A hundred and twenty essays, one week. The feedback gets shorter as the pile goes down. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/ms-1-pile.webp",
+    "alt": "Peering over an enormous tower of essays, the professor says: A hundred and twenty essays. One week."
+   },
+   {
+    "src": "/cartoons/img/ms-2-feedback.webp",
+    "alt": "Holding up the first essay, covered in handwritten comments, the professor says: I do pride myself on detailed feedback."
+   },
+   {
+    "src": "/cartoons/img/ms-3-good.webp",
+    "alt": "Late at night, slumped among empty coffee cups, the professor has written a single word on essay 120: Good."
+   },
+   {
+    "src": "/cartoons/img/ms-4-elaborate.webp",
+    "alt": "A student at the office door holding the essay asks: Could you elaborate? The professor replies: Very good."
+   }
+  ]
  }
 ]
