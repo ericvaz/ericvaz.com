@@ -448,5 +448,155 @@
     "alt": "A student at the office door holding the essay asks: Could you elaborate? The professor replies: Very good."
    }
   ]
+ },
+ {
+  "n": 19,
+  "slug": "reading-week",
+  "title": "Reading Week",
+  "date": "February 2027",
+  "desc": "The students go home and the professor finally has a week for research. The essays have other plans. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/rw-1-goodbye.webp",
+    "alt": "A student leaving with a backpack and suitcase waves and says: Have a good Reading Week! At his office door, the professor waves back: You too!"
+   },
+   {
+    "src": "/cartoons/img/rw-2-research.webp",
+    "alt": "At his tidy desk with a fresh coffee, opening a thick book, the professor says: Finally, some uninterrupted research time."
+   },
+   {
+    "src": "/cartoons/img/rw-3-buried.webp",
+    "alt": "The week is crossed off on the calendar. The professor types wearily among piles of essays and empty mugs, the thick book closed on the desk."
+   },
+   {
+    "src": "/cartoons/img/rw-4-menu.webp",
+    "alt": "At night, still behind the same piles, the professor reads a takeaway menu and says: At least I got some reading done."
+   }
+  ]
+ },
+ {
+  "n": 20,
+  "slug": "the-strategic-plan",
+  "title": "The Strategic Plan",
+  "date": "February 2027",
+  "desc": "The university has a new strategic plan, and the professor would like to know what it means for him. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/pl-1-launch.webp",
+    "alt": "At a faculty meeting, the dean holds up a glossy Strategic Plan 2027-2032 and says: Our new strategic plan will transform the university."
+   },
+   {
+    "src": "/cartoons/img/pl-2-words.webp",
+    "alt": "Reading the plan at his desk with a frown, the professor says: Excellence. Synergy. Transformation. Impact."
+   },
+   {
+    "src": "/cartoons/img/pl-3-question.webp",
+    "alt": "In the corridor outside the dean's office, the professor holds up the plan and asks: What does this mean for my daily work?"
+   },
+   {
+    "src": "/cartoons/img/pl-4-working-group.webp",
+    "alt": "Handing him a thick document titled Working Group Terms of Reference, the smiling dean says: We're forming a working group to find out."
+   }
+  ]
+ },
+ {
+  "n": 21,
+  "slug": "course-evaluations",
+  "title": "Course Evaluations",
+  "date": "February 2027",
+  "desc": "The professor opens his course evaluations, hoping to become a better teacher. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/ce-1-improve.webp",
+    "alt": "Leaning toward a laptop that shows Course Evaluations, in a cable-knit sweater vest, the professor says: Let's see how I can improve my teaching."
+   },
+   {
+    "src": "/cartoons/img/ce-2-cold.webp",
+    "alt": "The first comment on the screen reads: The classroom was too cold. The professor looks puzzled."
+   },
+   {
+    "src": "/cartoons/img/ce-3-chairs.webp",
+    "alt": "The next comment reads: The chairs were uncomfortable. The professor adjusts his glasses and peers at the screen."
+   },
+   {
+    "src": "/cartoons/img/ce-4-sweater.webp",
+    "alt": "The last comment reads: Nice sweater. Smiling down at his sweater vest, the professor says: Finally, something within my control."
+   }
+  ]
+ },
+ {
+  "n": 22,
+  "slug": "open-access",
+  "title": "Open Access",
+  "date": "February 2027",
+  "desc": "He wrote it for free, they reviewed it for free, and everyone can read it for free. Somebody still has to pay. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/oa-1-manuscript.webp",
+    "alt": "Holding up a thick manuscript, the professor says: Two years of research. I wrote the article for free."
+   },
+   {
+    "src": "/cartoons/img/oa-2-accepted.webp",
+    "alt": "His laptop shows an email that reads Accepted. The professor says: Three reviewers reviewed it for free."
+   },
+   {
+    "src": "/cartoons/img/oa-3-everyone.webp",
+    "alt": "Arms spread in front of a page headed Open Access, the professor says: And now everyone can read it for free!"
+   },
+   {
+    "src": "/cartoons/img/oa-4-privilege.webp",
+    "alt": "The screen reads Article Processing Charge: $3,500. Holding his credit card, expressionless, the professor says: And I pay for the privilege."
+   }
+  ]
+ },
+ {
+  "n": 23,
+  "slug": "you-are-on-mute",
+  "title": "You Are on Mute",
+  "date": "March 2027",
+  "desc": "The professor makes the best argument of his career in a video meeting. Nobody hears it. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/mu-1-suggestions.webp",
+    "alt": "The professor listens to a video meeting on his laptop. A colleague asks: Does anyone have any suggestions?"
+   },
+   {
+    "src": "/cartoons/img/mu-2-argument.webp",
+    "alt": "Gesturing with both hands, the professor says: The fundamental problem is that we have confused measurement with meaning! His video tile shows a muted microphone."
+   },
+   {
+    "src": "/cartoons/img/mu-3-mute.webp",
+    "alt": "He leans back with folded arms, very pleased. A voice from the laptop says: You're on mute."
+   },
+   {
+    "src": "/cartoons/img/mu-4-agree.webp",
+    "alt": "Reaching over to unmute himself, sheepish, the professor says: I agree with everyone."
+   }
+  ]
+ },
+ {
+  "n": 24,
+  "slug": "the-academic-bio",
+  "title": "The Academic Bio",
+  "date": "March 2027",
+  "desc": "Fifty words to sum up thirty years of academic life. The professor starts to cut. A comic strip about academic life, by Eric Vaz.",
+  "panels": [
+   {
+    "src": "/cartoons/img/ab-1-request.webp",
+    "alt": "The professor reads a message on his laptop: Please provide a short biography of no more than 50 words."
+   },
+   {
+    "src": "/cartoons/img/ab-2-thirty-years.webp",
+    "alt": "Typing happily among tall stacks of books and papers, the professor says: Thirty years of academic life..."
+   },
+   {
+    "src": "/cartoons/img/ab-3-cut.webp",
+    "alt": "His screen overflows with tiny text. Hand on his forehead, the professor says: Surely I can cut something."
+   },
+   {
+    "src": "/cartoons/img/ab-4-teaches.webp",
+    "alt": "The professor sits expressionless in front of an almost empty screen. The finished biography reads: He teaches."
+   }
+  ]
  }
 ]

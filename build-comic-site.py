@@ -43,7 +43,8 @@ MOBILE_CSS = ('<style>.topbar a.brand{white-space:nowrap;font-weight:700;margin-
               '.topbar a.shop,.topbar a.coffee{font-size:14px;padding:2px 8px 1px;box-shadow:2px 2px 0 var(--ink)}'
               '#subscribe .wrap{padding-left:16px;padding-right:16px}}'
               '@media(max-width:360px){.topbar a.shop span[aria-hidden],.topbar a.coffee span[aria-hidden]{display:none}}</style>\n')
-YOUTUBE = 'https://www.youtube.com/@underreviewbyericvaz'
+YOUTUBE = 'https://www.youtube.com/@UnderReviewComic'
+TIKTOK = 'https://www.tiktok.com/@underreviewcomic'
 
 # The printed collections on Amazon (KDP). Covers are cropped from the KDP cover previews.
 BOOKS = [
@@ -197,7 +198,7 @@ def rewrite(text, rel):
     text = text.replace('<a href="/#about">About</a>', '', 1)
     text = text.replace('</head>', '<link rel="alternate" type="application/rss+xml" title="Under Review" href="/feed.xml" />\n</head>', 1)
     text = text.replace('<a href="/licensing/">Licensing and commissions</a>',
-                        '<a href="/licensing/">Licensing and commissions</a> · <a href="%s">YouTube</a>' % YOUTUBE, 1)
+                        '<a href="/licensing/">Licensing and commissions</a> · <a href="%s" target="_blank" rel="noopener">YouTube</a> · <a href="%s" target="_blank" rel="noopener">TikTok</a>' % (YOUTUBE, TIKTOK), 1)
     text = text.replace('</head>', JUMP_CSS + '</head>', 1)
     text = text.replace('<meta property="og:site_name" content="Eric Vaz" />', '<meta property="og:site_name" content="Under Review" />', 1)
     text = text.replace('</head>', structured_data(rel) + '</head>', 1)
